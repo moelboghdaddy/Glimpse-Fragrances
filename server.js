@@ -129,6 +129,9 @@ app.get('/api/analytics/dashboard-stats', async (req, res) => {
         if (cleanName.includes('portofino')) cleanName = 'Portofino';
         else if (cleanName.includes('tropical-chill')) cleanName = 'Tropical Chill';
         else if (cleanName.includes('cold-fire')) cleanName = 'Cold Fire';
+        else if (cleanName.includes('oud-al-ameer')) cleanName = 'Oud Al-Ameer';
+        else if (cleanName.includes('chilled-apple')) cleanName = 'Chilled Apple';
+        else if (cleanName.includes('bold-and-sweet')) cleanName = 'Bold & Sweet';
         else if (cleanName.includes('effective')) cleanName = 'Effective';
         else if (cleanName.includes('checkout')) cleanName = 'Checkout';
         else if (cleanName.includes('index') || cleanName === '/') cleanName = 'Home Page';

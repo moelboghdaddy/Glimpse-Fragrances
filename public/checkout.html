@@ -479,6 +479,18 @@
       box-shadow: 0 14px 30px -10px rgba(255, 255, 255, 0.3);
     }
 
+    .checkout-error {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border: 1px solid rgba(226, 100, 90, 0.45);
+      border-radius: 4px;
+      background: rgba(226, 100, 90, 0.1);
+      color: #f0b3ad;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
     /* ---------- ORDER SUMMARY ---------- */
     .summary-box {
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1154,6 +1166,7 @@
         </div>
       </div>
 
+      <div id="checkout-error" class="checkout-error" role="alert"></div>
       <button type="submit" class="btn-confirm" style="width: 100%; margin-top: 16px;">Confirm Order</button>
     </form>
 
@@ -1340,12 +1353,30 @@
         payment_method: paymentMethodFormatted
       };
 
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const errorBox = document.getElementById('checkout-error');
+
+      if (errorBox) {
+        errorBox.style.display = 'none';
+        errorBox.textContent = '';
+      }
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Placing Order…';
+      }
+
       // Prepare payload matching your Cloudflare backend fields
       const backendPayload = {
         fullName: nameInput.value.trim(),
         phone: phoneInput.value.trim(),
         secondaryPhone: altPhoneInput?.value.trim() || 'None provided',
         address: addressInput.value.trim(),
+        items: cartItems.map(item => ({
+          id: item.id,
+          name: item.name,
+          price: Number(item.price) || 0,
+          quantity: Number(item.quantity || item.qty) || 1
+        })),
         product: cartItems.map(item => `${item.name || 'Fragrance'} (x${item.quantity || item.qty || 1})`).join(', ') || 'N/A',
         totalPrice: totalAmount + ' EGP',
         paymentMethod: paymentMethodFormatted
@@ -1358,12 +1389,57 @@
           body: JSON.stringify(backendPayload)
         });
 
-        const result = await response.json();
-        if (result.success && result.orderNumber) {
+        let result = {};
+        try {
+          result = await response.json();
+        } catch (parseErr) {
+          result = {};
+        }
+
+        if (!response.ok || !result.success) {
+          let message = 'Sorry, we could not place your order. Please try again.';
+
+          if (result.error === 'out_of_stock') {
+            const names = (result.outOfStock || [])
+              .map(item => item && item.name)
+              .filter(Boolean);
+
+            message = names.length
+              ? `Sorry — ${names.join(', ')} ${names.length > 1 ? 'are' : 'is'} out of stock now. Please remove ${names.length > 1 ? 'them' : 'it'} from your cart and try again.`
+              : 'Sorry — one of your items just went out of stock. Please review your cart and try again.';
+          }
+
+          if (errorBox) {
+            errorBox.textContent = message;
+            errorBox.style.display = 'block';
+          } else {
+            alert(message);
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Confirm Order';
+          }
+          return;
+        }
+
+        if (result.orderNumber) {
           finalOrderNum = result.orderNumber; // Overwrite with server-assigned order number
         }
       } catch (err) {
         console.error('Order submission failed:', err);
+
+        const message = 'Sorry, we could not reach the server. Please check your connection and try again.';
+        if (errorBox) {
+          errorBox.textContent = message;
+          errorBox.style.display = 'block';
+        } else {
+          alert(message);
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Order';
+        }
+        return;
       }
 
       // Display Success Messages

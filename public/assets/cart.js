@@ -12,7 +12,10 @@
   const PRODUCT_IMAGES = {
     'portofino': 'assets/Portofino no notes.webp',
     'tropical-chill': 'assets/tc no notes.webp',
-    'cold-fire': 'assets/cold fire.webp'
+    'cold-fire': 'assets/cold fire.webp',
+    'oud-al-ameer': 'assets/Oud Al-Ameer.png',
+    'chilled-apple': 'assets/Chilled Apple.png',
+    'bold-and-sweet': 'assets/Bold & Sweet.png'
   };
 
   function getDisplayImage(item) {
