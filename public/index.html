@@ -579,6 +579,72 @@
       transform: none;
     }
 
+    /* ---------- QUICK ADD ---------- */
+    .quick-add {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(18, 18, 18, 0.86);
+      color: #fff;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: background .25s ease, color .25s ease, transform .25s ease, border-color .25s ease;
+    }
+
+    .quick-add svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .quick-add:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #121212;
+      transform: scale(1.06);
+    }
+
+    .quick-add:active {
+      transform: scale(0.94);
+    }
+
+    .quick-add:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .quick-add.is-added {
+      background: #1e7d3f;
+      border-color: #1e7d3f;
+      color: #fff;
+    }
+
+    .quick-add.is-added svg {
+      display: none;
+    }
+
+    .quick-add.is-added::after {
+      content: '\2713';
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .product-card.out-of-stock .quick-add {
+      display: none;
+    }
+
     /* ---------- BUNDLE ---------- */
     .bundle {
       padding: 100px 0;
@@ -1090,6 +1156,22 @@
         left: 8px;
         font-size: 8px;
         padding: 4px 8px;
+      }
+
+      .quick-add {
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+      }
+
+      .quick-add svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .quick-add.is-added::after {
+        font-size: 16px;
       }
 
       .why-grid {
@@ -1876,6 +1958,99 @@
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ---------- QUICK ADD (homepage cards) ---------- */
+    (function () {
+      const grid = document.querySelector('.products');
+      if (!grid) return;
+
+      const bagIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M6 7h12l-1 13H7L6 7z"/>' +
+        '<path d="M9 7V5a3 3 0 016 0v2"/>' +
+        '<path d="M12 11.2v5M9.5 13.7h5"/>' +
+        '</svg>';
+
+      function injectButtons() {
+        Array.prototype.forEach.call(grid.querySelectorAll('.product-card'), function (card) {
+          const photo = card.querySelector('.product-photo');
+          if (!photo || photo.querySelector('.quick-add')) return;
+          const nameEl = card.querySelector('h3');
+          const name = nameEl ? nameEl.textContent.trim() : 'this perfume';
+          const btn = document.createElement('span');
+          btn.className = 'quick-add';
+          btn.setAttribute('role', 'button');
+          btn.setAttribute('tabindex', '0');
+          btn.setAttribute('aria-label', 'Add ' + name + ' to cart');
+          btn.title = 'Add to cart';
+          btn.innerHTML = bagIcon;
+          photo.appendChild(btn);
+        });
+      }
+
+      function readCard(card) {
+        const href = card.getAttribute('href') || '';
+        const match = href.match(/[?&]id=([^&]+)/);
+        if (!match) return null;
+
+        let id = match[1];
+        try { id = decodeURIComponent(id); } catch (e) { /* keep raw */ }
+
+        const nameEl = card.querySelector('h3');
+        const priceEl = card.querySelector('.price-now');
+        const imgEl = card.querySelector('.product-photo img');
+        const price = priceEl ? parseInt(priceEl.textContent.replace(/[^\d]/g, ''), 10) : 0;
+
+        return {
+          id: id,
+          name: nameEl ? nameEl.textContent.trim() : id,
+          price: isNaN(price) ? 0 : price,
+          image: imgEl ? (imgEl.getAttribute('src') || '') : '',
+          qty: 1
+        };
+      }
+
+      function addFromButton(btn) {
+        const card = btn.closest('.product-card');
+        if (!card || card.classList.contains('out-of-stock')) return;
+        if (!window.GlimpseCart) return;
+
+        const item = readCard(card);
+        if (!item) return;
+
+        window.GlimpseCart.addToCart(item);
+
+        btn.classList.add('is-added');
+        setTimeout(function () { btn.classList.remove('is-added'); }, 1200);
+
+        const photo = card.querySelector('.product-photo');
+        const imgEl = photo ? photo.querySelector('img') : null;
+        if (imgEl && window.GlimpseCart.flyToCart) {
+          window.GlimpseCart.flyToCart(
+            imgEl.getAttribute('src') || imgEl.src,
+            (photo || imgEl).getBoundingClientRect()
+          );
+        }
+      }
+
+      injectButtons();
+
+      grid.addEventListener('click', function (e) {
+        const btn = e.target.closest ? e.target.closest('.quick-add') : null;
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        addFromButton(btn);
+      });
+
+      grid.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        const btn = e.target.closest ? e.target.closest('.quick-add') : null;
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        addFromButton(btn);
+      });
+    })();
 
     if (window.GlimpseStock) window.GlimpseStock.applyToCards();
   </script>
