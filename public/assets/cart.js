@@ -14,8 +14,8 @@
     'tropical-chill': 'assets/tc no notes.webp',
     'cold-fire': 'assets/cold fire.webp',
     'oud-al-ameer': 'assets/Oud Al-Ameer.png',
-    'chilled-apple': 'assets/Chilled Apple.png',
-    'bold-and-sweet': 'assets/Bold & Sweet.png'
+    'chilled-apple': 'assets/Chilled Apple.png?v=2',
+    'bold-and-sweet': 'assets/Bold & Sweet.png?v=2'
   };
 
   function getDisplayImage(item) {
