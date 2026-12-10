@@ -7,7 +7,7 @@
 
 export const STOCK_LIMITS = {
   'chilled-apple': 9,
-  'bold-and-sweet': 7,
+  'bold-and-sweet': 8,
   'oud-al-ameer': 2,
   'tropical-chill': 2
 };
