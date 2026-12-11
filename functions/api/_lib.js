@@ -237,7 +237,10 @@ export function timingSafeEqual(a, b) {
   return diff === 0;
 }
 
-export async function hashPassword(password, saltB64 = null, iterations = 150000) {
+// Cloudflare Workers caps PBKDF2 at 100,000 iterations.
+const PBKDF2_ITERATIONS = 100000;
+
+export async function hashPassword(password, saltB64 = null, iterations = PBKDF2_ITERATIONS) {
   const salt = saltB64 ? base64ToBytes(saltB64) : crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey('raw', enc.encode(String(password)), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits(
@@ -252,7 +255,8 @@ export async function verifyPassword(password, stored) {
   if (!stored || typeof stored !== 'string') return false;
   const parts = stored.split('$');
   if (parts.length !== 4 || parts[0] !== 'pbkdf2') return false;
-  const iterations = parseInt(parts[1], 10) || 150000;
+  const iterations = parseInt(parts[1], 10) || PBKDF2_ITERATIONS;
+  if (iterations > PBKDF2_ITERATIONS) return false;
   const candidate = await hashPassword(password, parts[2], iterations);
   return timingSafeEqual(candidate, stored);
 }
@@ -376,6 +380,7 @@ export async function ensureSchema(db) {
 }
 
 async function initSchema(db) {
+  await migrateLegacyOrders(db);
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS products (
       id TEXT PRIMARY KEY,
@@ -484,6 +489,108 @@ async function initSchema(db) {
     await seedDatabase(db);
     await setSetting(db, 'schema_version', String(SCHEMA_VERSION));
   }
+}
+
+/*
+ * Older deployments created an `orders` table with `items` / `total_amount`
+ * TEXT columns. Rebuild it into the current shape, preserving every row.
+ */
+async function migrateLegacyOrders(db) {
+  const info = await db.prepare('PRAGMA table_info(orders)').all();
+  const columns = (info.results || []).map((row) => row.name);
+  if (!columns.length || columns.includes('total')) return;
+
+  const legacy = await db.prepare('SELECT * FROM orders ORDER BY id').all();
+  const rows = legacy.results || [];
+
+  await db.batch([
+    db.prepare('DROP INDEX IF EXISTS idx_orders_created'),
+    db.prepare('DROP INDEX IF EXISTS idx_orders_phone'),
+    db.prepare('ALTER TABLE orders RENAME TO orders_legacy'),
+    db.prepare(`CREATE TABLE orders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      order_number TEXT UNIQUE,
+      customer_name TEXT NOT NULL DEFAULT '',
+      phone TEXT NOT NULL DEFAULT '',
+      alt_phone TEXT DEFAULT '',
+      address TEXT DEFAULT '',
+      items TEXT NOT NULL DEFAULT '[]',
+      subtotal INTEGER NOT NULL DEFAULT 0,
+      shipping INTEGER NOT NULL DEFAULT 0,
+      discount_code TEXT DEFAULT '',
+      discount_amount INTEGER NOT NULL DEFAULT 0,
+      total INTEGER NOT NULL DEFAULT 0,
+      payment_method TEXT DEFAULT 'COD',
+      status TEXT NOT NULL DEFAULT 'new',
+      notes TEXT DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`)
+  ]);
+
+  for (const row of rows) {
+    const total = parseLegacyAmount(row.total_amount);
+    const items = parseLegacyItems(row.items, total);
+    const created = normalizeLegacyDate(row.created_at);
+    await db.prepare(`INSERT INTO orders
+      (id, order_number, customer_name, phone, alt_phone, address, items, subtotal,
+       shipping, discount_code, discount_amount, total, payment_method, status, notes, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, '', 0, ?, ?, 'new', '', ?, ?)`)
+      .bind(
+        row.id,
+        row.order_number || '',
+        row.customer_name || '',
+        row.phone || '',
+        row.alt_phone || '',
+        row.address || '',
+        JSON.stringify(items),
+        total,
+        total,
+        row.payment_method || 'COD',
+        created,
+        created
+      ).run();
+    await db.prepare('DELETE FROM order_items WHERE order_id = ?').bind(row.id).run();
+    for (const item of items) {
+      await db.prepare('INSERT INTO order_items (order_id, product_id, name, price, qty) VALUES (?, ?, ?, ?, ?)')
+        .bind(row.id, item.id || '', item.name || '', item.price || 0, item.qty || 1).run();
+    }
+  }
+
+  await db.prepare('DROP TABLE IF EXISTS orders_legacy').run();
+}
+
+function parseLegacyAmount(value) {
+  const digits = String(value == null ? '' : value).replace(/[^\d.]/g, '');
+  const num = parseFloat(digits);
+  return Number.isFinite(num) ? Math.round(num) : 0;
+}
+
+function parseLegacyItems(raw, total) {
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) {
+        return parsed.map((item) => ({
+          id: item.id || item.product_id || '',
+          name: item.name || item.id || 'Item',
+          price: Number(item.price) || 0,
+          qty: Number(item.qty) || 1
+        }));
+      }
+    } catch (err) {
+      // Legacy rows stored a plain text description instead of JSON.
+    }
+  }
+  const label = typeof raw === 'string' && raw.trim() ? raw.trim() : 'Legacy order';
+  return [{ id: '', name: label, price: total, qty: 1 }];
+}
+
+function normalizeLegacyDate(value) {
+  const text = String(value || '').trim();
+  if (!text) return new Date().toISOString();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(text)) return text.replace(' ', 'T') + '.000Z';
+  return text;
 }
 
 async function seedDatabase(db) {
