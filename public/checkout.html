@@ -1188,6 +1188,19 @@
       <span id="summary-shipping">100 EGP</span>
     </div>
 
+    <div class="summary-row" id="summary-discount-row" style="display:none;">
+      <span>Discount <span id="summary-discount-code" style="color:#8a6d3b;"></span></span>
+      <span id="summary-discount">−0 EGP</span>
+    </div>
+
+    <div style="display:flex; gap:8px; margin:12px 0 4px;">
+      <input id="discount-code" type="text" placeholder="Discount code" autocomplete="off"
+        style="flex:1; min-width:0; padding:10px 12px; border:1px solid #d8d0c4; border-radius:8px; font-size:0.85rem; text-transform:uppercase;">
+      <button type="button" id="apply-discount"
+        style="padding:10px 14px; border:0; border-radius:8px; background:#121212; color:#fff; font-size:0.8rem; font-weight:600; cursor:pointer;">Apply</button>
+    </div>
+    <div id="discount-message" style="display:none; font-size:0.78rem; margin-bottom:8px;"></div>
+
     <div class="summary-divider"></div>
 
     <div class="summary-total">
@@ -1275,42 +1288,147 @@
       }
     });
 
-    // 2. Render Order Summary Details
-    (function renderCartSummary() {
-      try {
-        const rawCart = localStorage.getItem('cart') || localStorage.getItem('glimpse_cart') || '[]';
-        const cartData = JSON.parse(rawCart);
+    // 2. Render Order Summary Details (shipping + discounts come from the store settings)
+    (function liveSummary() {
+      const settings = { shipping_fee: 100, free_shipping_threshold: 0 };
+      let appliedDiscount = null;
 
-        let subtotalVal = 0;
-        if (Array.isArray(cartData) && cartData.length > 0) {
-          subtotalVal = cartData.reduce((acc, item) => acc + ((Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1)), 0);
+      function readCart() {
+        try {
+          const raw = localStorage.getItem('cart') || localStorage.getItem('glimpse_cart') || '[]';
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
 
+      function totals() {
+        const cart = readCart();
+        const subtotal = cart.reduce(function (sum, item) {
+          return sum + ((Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1));
+        }, 0);
+        const discount = appliedDiscount ? Math.min(Number(appliedDiscount.amount) || 0, subtotal) : 0;
+        const threshold = Number(settings.free_shipping_threshold) || 0;
+        const shipping = subtotal > 0 && (threshold <= 0 || subtotal - discount < threshold)
+          ? (Number(settings.shipping_fee) || 0)
+          : 0;
+        return { subtotal, discount, shipping, total: Math.max(0, subtotal - discount + shipping) };
+      }
+
+      function render() {
+        try {
+          const cart = readCart();
           const summaryItems = document.getElementById('summary-items');
           if (summaryItems) {
-            summaryItems.innerHTML = cartData.map(item => `
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px;">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <img src="${item.image || item.photo || 'assets/boxes.webp'}" alt="${item.name || 'Item'}" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #eee;">
-                  <div>
-                    <div style="font-weight:600; font-size:0.9rem; color:#111;">${item.name || 'Fragrance'}</div>
-                    <div style="font-size:0.8rem; color:#666;">Qty: ${item.quantity || item.qty || 1}</div>
-                  </div>
-                </div>
-                <div style="font-weight:600; font-size:0.9rem;">${(Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1)} EGP</div>
-              </div>
-            `).join('');
+            summaryItems.innerHTML = cart.map(function (item) {
+              const qty = Number(item.quantity || item.qty) || 1;
+              return '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px;">' +
+                '<div style="display:flex; align-items:center; gap:12px;">' +
+                  '<img src="' + (item.image || item.photo || 'assets/boxes.webp') + '" alt="' + (item.name || 'Item') + '" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #eee;">' +
+                  '<div><div style="font-weight:600; font-size:0.9rem; color:#111;">' + (item.name || 'Fragrance') + '</div>' +
+                  '<div style="font-size:0.8rem; color:#666;">Qty: ' + qty + '</div></div>' +
+                '</div>' +
+                '<div style="font-weight:600; font-size:0.9rem;">' + ((Number(item.price) || 0) * qty) + ' EGP</div>' +
+              '</div>';
+            }).join('');
           }
+
+          const t = totals();
+          document.getElementById('summary-subtotal').textContent = t.subtotal + ' EGP';
+          document.getElementById('summary-shipping').textContent = t.shipping + ' EGP';
+          document.getElementById('summary-total').textContent = t.total + ' EGP';
+
+          const row = document.getElementById('summary-discount-row');
+          const amount = document.getElementById('summary-discount');
+          const code = document.getElementById('summary-discount-code');
+          if (row && amount && code) {
+            row.style.display = appliedDiscount ? 'flex' : 'none';
+            amount.textContent = '−' + t.discount + ' EGP';
+            code.textContent = appliedDiscount ? '(' + appliedDiscount.code + ')' : '';
+          }
+        } catch (err) {
+          console.warn('Summary render skipped:', err);
         }
-
-        const shippingVal = subtotalVal > 0 ? 100 : 0;
-        const totalVal = subtotalVal + shippingVal;
-
-        document.getElementById('summary-subtotal').textContent = subtotalVal + ' EGP';
-        document.getElementById('summary-shipping').textContent = shippingVal + ' EGP';
-        document.getElementById('summary-total').textContent = totalVal + ' EGP';
-      } catch (err) {
-        console.warn('Summary render skipped:', err);
       }
+
+      function message(text, ok) {
+        const box = document.getElementById('discount-message');
+        if (!box) return;
+        if (!text) { box.style.display = 'none'; box.textContent = ''; return; }
+        box.textContent = text;
+        box.style.display = 'block';
+        box.style.color = ok ? '#1f7a4d' : '#b3261e';
+      }
+
+      const applyBtn = document.getElementById('apply-discount');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', async function () {
+          const input = document.getElementById('discount-code');
+          const code = (input && input.value || '').trim().toUpperCase();
+          if (!code) { message('Enter a discount code.', false); return; }
+
+          const t = totals();
+          if (!t.subtotal) { message('Add something to your cart first.', false); return; }
+
+          applyBtn.disabled = true;
+          applyBtn.textContent = 'Checking…';
+          try {
+            const response = await fetch('/api/discount', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code: code, subtotal: t.subtotal })
+            });
+            const result = await response.json().catch(function () { return {}; });
+            if (!response.ok || !result.success) {
+              appliedDiscount = null;
+              render();
+              message(result.message || result.error || 'That code is not valid.', false);
+              return;
+            }
+            appliedDiscount = { code: result.code, amount: result.amount };
+            render();
+            message(result.amount + ' EGP off applied.', true);
+          } catch (err) {
+            appliedDiscount = null;
+            render();
+            message('Could not check that code. Try again.', false);
+          } finally {
+            applyBtn.disabled = false;
+            applyBtn.textContent = 'Apply';
+          }
+        });
+      }
+
+      const codeInput = document.getElementById('discount-code');
+      if (codeInput) {
+        codeInput.addEventListener('input', function () {
+          if (appliedDiscount) {
+            appliedDiscount = null;
+            render();
+            message('', true);
+          }
+        });
+      }
+
+      window.glimpseCheckout = {
+        totals: totals,
+        getDiscount: function () { return appliedDiscount; },
+        render: render
+      };
+
+      fetch('/api/settings', { headers: { 'Accept': 'application/json' } })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          if (data && data.settings) {
+            settings.shipping_fee = data.settings.shipping_fee;
+            settings.free_shipping_threshold = data.settings.free_shipping_threshold;
+          }
+          render();
+        })
+        .catch(function () { render(); });
+
+      render();
     })();
 
     // 3. Form Submission Logic
@@ -1336,7 +1454,13 @@
       const rawCart = localStorage.getItem('cart') || localStorage.getItem('glimpse_cart') || '[]';
       const cartItems = JSON.parse(rawCart);
       const subtotal = cartItems.reduce((acc, item) => acc + ((Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1)), 0);
-      const totalAmount = subtotal > 0 ? subtotal + 100 : 0;
+      const liveTotals = window.glimpseCheckout && typeof window.glimpseCheckout.totals === 'function'
+        ? window.glimpseCheckout.totals()
+        : null;
+      const appliedDiscount = window.glimpseCheckout && typeof window.glimpseCheckout.getDiscount === 'function'
+        ? window.glimpseCheckout.getDiscount()
+        : null;
+      const totalAmount = liveTotals ? liveTotals.total : (subtotal > 0 ? subtotal + 100 : 0);
 
       // Submit Payload (Sends paymentMethod under both key options for backend compatibility)
       const orderPayload = {
@@ -1379,6 +1503,7 @@
         })),
         product: cartItems.map(item => `${item.name || 'Fragrance'} (x${item.quantity || item.qty || 1})`).join(', ') || 'N/A',
         totalPrice: totalAmount + ' EGP',
+        discountCode: appliedDiscount ? appliedDiscount.code : '',
         paymentMethod: paymentMethodFormatted
       };
 
@@ -1407,6 +1532,14 @@
             message = names.length
               ? `Sorry — ${names.join(', ')} ${names.length > 1 ? 'are' : 'is'} out of stock now. Please remove ${names.length > 1 ? 'them' : 'it'} from your cart and try again.`
               : 'Sorry — one of your items just went out of stock. Please review your cart and try again.';
+          }
+
+          if (result.error === 'invalid_discount') {
+            message = result.message || 'That discount code is no longer valid. Please remove it and try again.';
+          }
+
+          if (result.error === 'discount_not_applicable') {
+            message = result.message || 'That discount code cannot be used for this order.';
           }
 
           if (errorBox) {

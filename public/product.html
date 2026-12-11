@@ -1595,6 +1595,7 @@
     </div>
   </footer>
 
+  <script src="/api/products?format=js"></script>
   <script src="assets/cart.js"></script>
   <script src="assets/inspired-zoom.js"></script>
   <script src="assets/stock.js"></script>
@@ -1611,7 +1612,7 @@
           "assets/portofino 3.webp"
         ],
         inspired: "Inspired by Louis Vuitton Imagination",
-        inspiredImage: "assets/originals/imagination.jpg",
+        inspiredImage: "assets/originals/imagination.webp",
         smellSimilarity: 96,
         price: "799 EGP",
         priceValue: 799,
@@ -1649,7 +1650,7 @@
           "assets/tc beach.webp"
         ],
         inspired: "Inspired by Louis Vuitton Pacific Chill",
-        inspiredImage: "assets/originals/pacific-chill.jpg",
+        inspiredImage: "assets/originals/pacific-chill.webp",
         smellSimilarity: 95,
         price: "799 EGP",
         priceValue: 799,
@@ -1687,7 +1688,7 @@
           "assets/cold fire in studio.webp"
         ],
         inspired: "Inspired by Bvlgari Tygar",
-        inspiredImage: "assets/originals/tygar.jpg",
+        inspiredImage: "assets/originals/tygar.webp",
         smellSimilarity: 94,
         price: "799 EGP",
         priceValue: 799,
@@ -1721,12 +1722,12 @@
         id: "oud-al-ameer",
         name: "Oud Al-Ameer",
         images: [
-          "assets/Oud Al-Ameer.png",
-          "assets/Oud Al-Ameer notes.png",
-          "assets/Oud Al-Ameer vibe.png"
+          "assets/Oud Al-Ameer.webp",
+          "assets/Oud Al-Ameer notes.webp",
+          "assets/Oud Al-Ameer vibe.webp"
         ],
         inspired: "Inspired by Maison Crivelli Oud Maracujá",
-        inspiredImage: "assets/originals/oud-maracuja.jpg",
+        inspiredImage: "assets/originals/oud-maracuja.webp",
         smellSimilarity: 97,
         price: "799 EGP",
         priceValue: 799,
@@ -1759,12 +1760,12 @@
         id: "chilled-apple",
         name: "Chilled Apple",
         images: [
-          "assets/Chilled Apple.png?v=2",
-          "assets/Chilled Apple notes.png",
-          "assets/Chilled Apple vibe.png"
+          "assets/Chilled Apple.webp?v=3",
+          "assets/Chilled Apple notes.webp",
+          "assets/Chilled Apple vibe.webp"
         ],
         inspired: "Inspired by KILIAN PARIS Apple Brandy on the Rocks",
-        inspiredImage: "assets/originals/apple-brandy.jpg",
+        inspiredImage: "assets/originals/apple-brandy.webp",
         smellSimilarity: 96,
         price: "799 EGP",
         priceValue: 799,
@@ -1797,12 +1798,12 @@
         id: "bold-and-sweet",
         name: "Bold & Sweet",
         images: [
-          "assets/Bold & Sweet.png?v=2",
-          "assets/Bold & Sweet notes.png",
-          "assets/Bold & Sweet vibe.png"
+          "assets/Bold & Sweet.webp?v=3",
+          "assets/Bold & Sweet notes.webp",
+          "assets/Bold & Sweet vibe.webp"
         ],
         inspired: "Inspired by Parfums de Marly Althaïr",
-        inspiredImage: "assets/originals/althair.jpg",
+        inspiredImage: "assets/originals/althair.webp",
         smellSimilarity: 98,
         price: "799 EGP",
         priceValue: 799,
@@ -1832,6 +1833,22 @@
         }
       }
     };
+
+    /* Merge the live D1 catalogue over the built-in fallback data. */
+    (function mergeLiveProducts() {
+      var incoming = window.GLIMPSE_PRODUCTS;
+      var order = window.GLIMPSE_PRODUCT_ORDER;
+      if (!incoming || typeof incoming !== 'object') return;
+
+      Object.keys(incoming).forEach(function (id) {
+        PRODUCTS[id] = Object.assign({}, PRODUCTS[id] || {}, incoming[id]);
+      });
+
+      if (Array.isArray(order) && order.length) {
+        PRODUCT_ORDER.length = 0;
+        order.forEach(function (id) { PRODUCT_ORDER.push(id); });
+      }
+    })();
 
     function getParam(name) {
       return new URLSearchParams(window.location.search).get(name);

@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Glimpse — Admin</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17130f; --ink-soft:#3d3731; --muted:#7a7269; --line:#e7e0d6;
+    --cream:#f7f4ee; --paper:#fff; --gold:#a98753; --gold-soft:#f0e7d8;
+    --green:#1f7a4d; --green-soft:#e6f3ec; --red:#b3261e; --red-soft:#fbe9e7;
+    --blue:#356a9e; --blue-soft:#e8f0f9; --amber:#9a6b00; --amber-soft:#fdf1d6;
+    --shadow:0 12px 34px rgba(32,24,15,.08); --shadow-sm:0 4px 14px rgba(32,24,15,.07);
+    --radius:16px; --sidebar:246px;
+    --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --serif:'Fraunces',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body.modal-open{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  [hidden]{display:none !important}
+  ::selection{background:var(--gold-soft)}
+
+  /* ---------- login ---------- */
+  .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 15% -10%,#2c241b 0%,#17130f 55%,#100d0a 100%)}
+  .login-card{width:min(420px,100%);background:var(--paper);border-radius:22px;padding:38px 34px;box-shadow:var(--shadow)}
+  .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .login-brand .mark{width:42px;height:42px;border-radius:12px;background:var(--ink);color:#f6e9cf;display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+  .login-brand b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.02em}
+  .login-brand span{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .login h1{font-family:var(--serif);font-size:26px;margin:0 0 6px;font-weight:600}
+  .login p{color:var(--muted);margin:0 0 22px;font-size:13px}
+  .login label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:7px}
+  .login input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font-size:15px;background:#fbf9f5;outline:none}
+  .login input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,135,83,.16)}
+  .login button{width:100%;margin-top:16px;padding:13px 16px;border:0;border-radius:11px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+  .login button:hover{background:#2a241d}
+  .login-error{margin-top:14px;padding:10px 12px;border-radius:9px;background:var(--red-soft);color:var(--red);font-size:12.5px;font-weight:600}
+  .login-foot{margin-top:22px;text-align:center;font-size:11.5px;color:var(--muted)}
+
+  /* ---------- shell ---------- */
+  .shell{display:flex;min-height:100vh}
+  .sidebar{width:var(--sidebar);flex:0 0 var(--sidebar);background:#17130f;color:#cfc7bc;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:40}
+  .brand{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:11px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;background:#f3e5c9;color:#17130f;display:grid;place-items:center;font-family:var(--serif);font-size:19px;flex:0 0 auto}
+  .brand b{display:block;color:#fff;font-family:var(--serif);font-size:17px;line-height:1.1}
+  .brand span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#8d8377;margin-top:3px}
+  .nav{padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
+  .nav-label{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6f665b;padding:12px 12px 6px}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:#cfc7bc;font-size:13px;font-weight:600;transition:background .15s,color .15s}
+  .nav-item svg{width:17px;height:17px;flex:0 0 auto;opacity:.8}
+  .nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+  .nav-item.active{background:#f3e5c9;color:#17130f}
+  .nav-item.active svg{opacity:1}
+  .nav-item .count{margin-left:auto;font-size:10px;font-weight:800;background:rgba(255,255,255,.12);border-radius:20px;padding:1px 7px}
+  .nav-item.active .count{background:rgba(23,19,15,.12)}
+  .side-foot{padding:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px}
+  .side-foot a,.side-foot button{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;font-size:12px;color:#a99f93;background:none;border:0;cursor:pointer;text-align:left}
+  .side-foot a:hover,.side-foot button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .main{flex:1;min-width:0;margin-left:var(--sidebar);display:flex;flex-direction:column;min-height:100vh}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 30px;display:flex;align-items:center;gap:16px;min-height:66px}
+  .menu-btn{display:none;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:16px;cursor:pointer}
+  .topbar h1{font-family:var(--serif);font-size:23px;margin:0;font-weight:600;line-height:1.1}
+  .topbar p{margin:3px 0 0;color:var(--muted);font-size:12px}
+  .top-actions{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  main#view{padding:24px 30px 60px;max-width:1500px;width:100%;margin:0 auto}
+
+  /* ---------- generic ui ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .12s,background .15s}
+  .btn:hover{background:#2a241d}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.ghost{background:var(--paper);border-color:var(--line);color:var(--ink)}
+  .btn.ghost:hover{background:#faf8f4;border-color:#d7cdbf}
+  .btn.gold{background:var(--gold);color:#fff}
+  .btn.gold:hover{background:#967844}
+  .btn.danger{background:var(--red-soft);color:var(--red);border-color:#f2cfcc}
+  .btn.danger:hover{background:#f7dcd9}
+  .btn.small{padding:6px 10px;font-size:11.5px;border-radius:8px}
+  .btn.icon{padding:6px 8px;font-size:12px}
+  .link{color:var(--blue);font-weight:600;cursor:pointer}
+  .link:hover{text-decoration:underline}
+  .muted{color:var(--muted)}
+  .tiny{font-size:11.5px}
+  .right{text-align:right}
+  .nowrap{white-space:nowrap}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  .page-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .page-actions .spacer{flex:1}
+  .seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{border:0;background:none;padding:6px 11px;border-radius:7px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seg button.active{background:var(--ink);color:#fff}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 18px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .card-head h2{font-size:14px;font-weight:800;margin:0;letter-spacing:.01em}
+  .card-head .muted{font-size:11.5px}
+  .card-sub{color:var(--muted);font-size:12px;margin:-8px 0 14px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px;box-shadow:var(--shadow-sm)}
+  .kpi .k-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .kpi .k-value{font-family:var(--serif);font-size:26px;font-weight:600;margin-top:7px;line-height:1.1}
+  .kpi .k-foot{margin-top:7px;display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+  .delta{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:20px;font-weight:800;font-size:10.5px}
+  .delta.pos{background:var(--green-soft);color:var(--green)}
+  .delta.neg{background:var(--red-soft);color:var(--red)}
+  .delta.flat{background:#f1ede7;color:var(--muted)}
+
+  .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-bottom:14px}
+  .grid-2.even{grid-template-columns:1fr 1fr}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .grid-2>*,.grid-3>*{min-width:0}
+
+  .chart-wrap{width:100%;overflow:hidden}
+  .chart{width:100%;height:auto;display:block}
+  .chart text{font-family:var(--font);font-size:9.5px;fill:var(--muted)}
+  .chart .grid-line{stroke:#eee7dd;stroke-width:1}
+  .chart .zero-line{stroke:#dcd3c6;stroke-width:1}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+  .legend item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600}
+  .legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:12.5px}
+
+  table.data{width:100%;border-collapse:collapse}
+  table.data th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.data td{padding:10px;border-bottom:1px solid #f1ece4;font-size:12.5px;vertical-align:middle}
+  table.data tr:last-child td{border-bottom:0}
+  table.data tbody tr.clickable{cursor:pointer}
+  table.data tbody tr.clickable:hover{background:#fbf8f3}
+  table.data td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .table-scroll{overflow-x:auto;margin:0 -4px}
+
+  .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+  .badge.new{background:var(--blue-soft);color:var(--blue)}
+  .badge.confirmed{background:var(--amber-soft);color:var(--amber)}
+  .badge.shipped{background:#ece9fb;color:#5a48b3}
+  .badge.delivered{background:var(--green-soft);color:var(--green)}
+  .badge.cancelled{background:#f1ece4;color:var(--muted)}
+  .badge.active{background:var(--green-soft);color:var(--green)}
+  .badge.draft{background:var(--amber-soft);color:var(--amber)}
+  .badge.archived{background:#f1ece4;color:var(--muted)}
+  .badge.out{background:var(--red-soft);color:var(--red)}
+  .badge.low{background:var(--amber-soft);color:var(--amber)}
+  .badge.live{background:var(--green-soft);color:var(--green)}
+  .badge.off{background:#f1ece4;color:var(--muted)}
+
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar .search{position:relative;flex:1;min-width:190px;max-width:380px}
+  .toolbar .search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:12.5px;outline:none}
+  .toolbar .search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,135,83,.14)}
+  .toolbar .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted)}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:0}
+  .tabs button{border:0;background:none;padding:8px 11px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs button.active{color:var(--ink);border-bottom-color:var(--ink)}
+  .tabs button .n{font-size:10px;color:var(--muted);margin-left:4px}
+
+  .thumb{width:40px;height:40px;border-radius:9px;object-fit:cover;background:#f3efe8;border:1px solid var(--line)}
+  .prod-cell{display:flex;align-items:center;gap:10px;min-width:170px}
+  .prod-cell b{display:block;font-size:12.5px}
+  .prod-cell span{display:block;color:var(--muted);font-size:10.5px}
+  .row-actions{display:flex;gap:5px;justify-content:flex-end}
+  .stock-pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:11.5px}
+  .stock-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .stock-pill.low .dot{background:#d18a00}
+  .stock-pill.out .dot{background:var(--red)}
+
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--ink-soft)}
+  .field label .muted{font-weight:500;letter-spacing:0}
+  .field input,.field select,.field textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12.5px;font-family:inherit;outline:none;color:var(--ink)}
+  .field textarea{resize:vertical;min-height:70px;line-height:1.55}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,135,83,.14)}
+  .field .hint{font-size:10.5px;color:var(--muted)}
+  .field-row{display:flex;gap:10px;align-items:flex-end}
+  .field-row .field{flex:1}
+
+  .editor-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:16px;align-items:start}
+  .editor-main,.editor-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .section-title h2{font-size:13px;font-weight:800;margin:0}
+  .img-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .img-tile{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7f3ec;aspect-ratio:1/1}
+  .img-tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .img-tile .img-actions{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;gap:2px;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .img-tile .img-actions button{border:0;background:rgba(255,255,255,.9);border-radius:6px;width:24px;height:22px;font-size:11px;cursor:pointer;line-height:1}
+  .img-tile .primary{position:absolute;top:5px;left:5px;background:rgba(23,19,15,.78);color:#fff;font-size:9px;font-weight:700;border-radius:5px;padding:2px 6px}
+  .dropzone{border:1.5px dashed #d7cdbf;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:12px;background:#fbf9f5;margin-top:10px}
+  .dropzone.drag{border-color:var(--gold);background:var(--gold-soft)}
+  .dropzone input{display:none}
+  .dropzone .btn{margin-top:8px}
+
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:34px 16px;overflow-y:auto}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(18,14,10,.52);backdrop-filter:blur(2px)}
+  .modal-panel{position:relative;background:var(--paper);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.3);width:min(640px,100%);padding:22px 22px 20px;z-index:1}
+  .modal-panel.wide{width:min(880px,100%)}
+  .modal-close{position:absolute;top:12px;right:12px;border:0;background:#f3efe8;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;color:var(--ink)}
+  .modal-head{margin:0 30px 16px 0}
+  .modal-head h2{font-family:var(--serif);font-size:21px;margin:0 0 3px}
+  .modal-head p{margin:0;color:var(--muted);font-size:12px}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .modal-actions .spacer{flex:1}
+
+  .order-items{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:6px 0 14px}
+  .order-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f1ece4;font-size:12.5px}
+  .order-item:last-child{border-bottom:0}
+  .order-item .name{flex:1;min-width:0}
+  .order-item .qty{color:var(--muted);font-size:11.5px}
+  .totals{margin-left:auto;width:min(320px,100%);display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+  .totals .t-row{display:flex;justify-content:space-between;gap:16px}
+  .totals .t-row.grand{font-weight:800;font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+
+  .mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .mini{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fcfaf6}
+  .mini .m-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+  .mini .m-value{font-size:18px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+
+  .list-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1ece4;font-size:12.5px}
+  .list-row:last-child{border-bottom:0}
+  .list-row .rank{width:18px;height:18px;border-radius:50%;background:#f3efe8;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .list-row .l-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .list-row .l-value{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar-track{height:5px;border-radius:4px;background:#f1ece4;overflow:hidden;margin-top:4px}
+  .bar-fill{height:100%;border-radius:4px;background:var(--gold)}
+  .list-row .l-wrap{flex:1;min-width:0}
+
+  .funnel{display:flex;flex-direction:column;gap:9px}
+  .funnel-step{display:flex;align-items:center;gap:12px}
+  .funnel-step .f-label{width:110px;font-size:11.5px;font-weight:700;flex:0 0 auto}
+  .funnel-step .f-track{flex:1;height:24px;border-radius:7px;background:#f3efe8;overflow:hidden}
+  .funnel-step .f-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#c4a875,#a98753);display:flex;align-items:center;padding:0 8px;color:#fff;font-size:10.5px;font-weight:800;min-width:32px}
+  .funnel-step .f-val{width:78px;text-align:right;font-size:11.5px;font-weight:800;flex:0 0 auto}
+
+  .toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;max-width:min(360px,90vw)}
+  .toast{padding:11px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;box-shadow:var(--shadow);animation:toastIn .18s ease-out}
+  .toast.error{background:var(--red)}
+  .toast.success{background:var(--green)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:70px 20px;color:var(--muted);font-size:13px}
+  .spinner{width:18px;height:18px;border:2px solid #e2d9cc;border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .notice{display:flex;gap:10px;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.5;background:var(--amber-soft);color:#6b4a00;border:1px solid #f0dfb4}
+  .notice.info{background:var(--blue-soft);color:#2c5580;border-color:#cbdcf0}
+  .notice.danger{background:var(--red-soft);color:var(--red);border-color:#f2cfcc}
+
+  .stat-row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #f1ece4;font-size:12.5px}
+  .stat-row:last-child{border-bottom:0}
+  .stat-row b{font-variant-numeric:tabular-nums}
+
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .settings-grid .card{margin:0}
+
+  .csv-btn{display:inline-flex;align-items:center;gap:6px}
+
+  @media (max-width:1180px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2,.grid-2.even,.grid-3{grid-template-columns:1fr}
+    .editor-layout{grid-template-columns:1fr}
+    .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .sidebar{transform:translateX(-100%);transition:transform .2s ease}
+    body.side-open .sidebar{transform:none;box-shadow:0 0 60px rgba(0,0,0,.4)}
+    .main{margin-left:0}
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+    main#view{padding:18px 16px 50px}
+    .topbar{padding:12px 16px}
+    .topbar h1{font-size:20px}
+    .form-grid,.settings-grid{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+    .modal{padding:14px 10px}
+  }
+  @media (max-width:560px){
+    .kpis{grid-template-columns:1fr}
+    .mini-grid{grid-template-columns:1fr 1fr}
+    .img-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .topbar p{display:none}
+    .kpi .k-value{font-size:23px}
+  }
+</style>
+</head>
+<body>
+
+<div id="login" class="login">
+  <form class="login-card" id="login-form">
+    <div class="login-brand">
+      <div class="mark">G</div>
+      <div><b>Glimpse</b><span>Store admin</span></div>
+    </div>
+    <h1>Welcome back</h1>
+    <p>Sign in to manage products, orders, stock and analytics.</p>
+    <label for="login-password">Admin password</label>
+    <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+    <button type="submit" id="login-btn">Sign in</button>
+    <div class="login-error" id="login-error" hidden></div>
+    <div class="login-foot">Glimpse Parfums · Internal use only</div>
+  </form>
+</div>
+
+<div id="app" hidden></div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" id="modal-panel">
+    <button class="modal-close" data-close-modal aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* =====================================================================
+   Glimpse admin — dependency-free SPA
+   ===================================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const state = {
+  authed: false,
+  section: 'dashboard',
+  range: 30,
+  overview: null,
+  products: null,
+  productFilter: 'all',
+  productQuery: '',
+  orders: null,
+  orderStatus: 'all',
+  orderQuery: '',
+  customers: null,
+  customerQuery: '',
+  discounts: null,
+  settings: null,
+  editor: null,
+  editorIsNew: false,
+  openOrder: null,
+  busy: false
+};
+
+const ICONS = {
+  dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  orders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  products: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 7.4 12 2 3.4 7.4v9.2L12 22l8.6-5.4V7.4z"/><path d="M3.4 7.4 12 13l8.6-5.6M12 13v9"/></svg>',
+  inventory: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M3 7l2-4h14l2 4M9 11h6"/></svg>',
+  discounts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12l-8 8-8-8V4h8l8 8z"/><circle cx="8.5" cy="8.5" r="1.3"/><path d="M9 15l6-6"/></svg>',
+  customers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17.5 20a5.7 5.7 0 0 0-2.2-4.5"/></svg>',
+  analytics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.36a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64 1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.22.63.82 1.06 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>'
+};
+
+const NAV = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'orders', label: 'Orders' },
+  { id: 'products', label: 'Products' },
+  { id: 'inventory', label: 'Inventory' },
+  { id: 'discounts', label: 'Discounts' },
+  { id: 'customers', label: 'Customers' },
+  { id: 'analytics', label: 'Analytics' },
+  { id: 'settings', label: 'Settings' }
+];
+
+const TITLES = {
+  dashboard: ['Dashboard', 'Store performance at a glance'],
+  orders: ['Orders', 'Every order, customer and fulfilment status'],
+  products: ['Products', 'Create, edit and publish your catalogue'],
+  inventory: ['Inventory', 'Hidden stock control — never shown to customers'],
+  discounts: ['Discounts', 'Promo codes applied at checkout'],
+  customers: ['Customers', 'Everyone who has ordered from the store'],
+  analytics: ['Analytics', 'Traffic, behaviour and conversion'],
+  settings: ['Settings', 'Store, shipping, stock and security']
+};
+
+/* ---------- helpers ---------- */
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function money(n) {
+  return Number(n || 0).toLocaleString('en-US') + ' EGP';
+}
+
+function num(n) {
+  return Number(n || 0).toLocaleString('en-US');
+}
+
+function pct(n) {
+  const v = Number(n || 0);
+  return (Math.round(v * 10) / 10).toLocaleString('en-US') + '%';
+}
+
+function deltaHtml(n) {
+  if (n === null || n === undefined || Number.isNaN(Number(n))) return '';
+  const v = Number(n);
+  const cls = v > 0 ? 'pos' : v < 0 ? 'neg' : 'flat';
+  const arrow = v > 0 ? '▲' : v < 0 ? '▼' : '•';
+  return '<span class="delta ' + cls + '">' + arrow + ' ' + Math.abs(v).toLocaleString('en-US') + '%</span>';
+}
+
+function shortDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return esc(iso);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit' });
+}
+
+function dateTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return esc(iso);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + ' · ' +
+    d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+
+function dayLabel(key) {
+  const d = new Date(key + 'T00:00:00');
+  if (isNaN(d.getTime())) return key;
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+}
+
+function secondsText(sec) {
+  const s = Number(sec || 0);
+  if (!s) return '0s';
+  const m = Math.floor(s / 60);
+  const r = Math.round(s % 60);
+  return m ? m + 'm ' + r + 's' : r + 's';
+}
+
+function slugify(value) {
+  return String(value || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'product';
+}
+
+function debounce(fn, wait) {
+  let t;
+  return function () {
+    const args = arguments;
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(null, args), wait);
+  };
+}
+
+function statusBadge(status) {
+  const label = status === 'new' ? 'New' : status === 'confirmed' ? 'Confirmed' : status === 'shipped' ? 'Shipped' : status === 'delivered' ? 'Delivered' : status === 'cancelled' ? 'Cancelled' : status;
+  return '<span class="badge ' + esc(status) + '">' + esc(label) + '</span>';
+}
+
+function productStatusBadge(status) {
+  const label = status === 'active' ? 'Active' : status === 'draft' ? 'Draft' : 'Archived';
+  return '<span class="badge ' + esc(status) + '">' + esc(label) + '</span>';
+}
+
+function downloadCsv(filename, rows) {
+  const csv = rows.map(row => row.map(cell => {
+    const text = String(cell == null ? '' : cell);
+    return '"' + text.replace(/"/g, '""') + '"';
+  }).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+}
+
+function toast(message, type) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || 'success');
+  el.textContent = message;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; }, 3000);
+  setTimeout(() => el.remove(), 3350);
+}
+
+function loading(label) {
+  return '<div class="loading"><span class="spinner"></span>' + esc(label || 'Loading…') + '</div>';
+}
+
+function errorCard(err) {
+  return '<div class="card"><div class="notice danger">' + esc(err && err.message ? err.message : 'Something went wrong.') + '</div></div>';
+}
+
+/* ---------- API ---------- */
+async function api(path, options) {
+  const opts = options || {};
+  const method = (opts.method || 'GET').toUpperCase();
+  const headers = Object.assign({ 'Accept': 'application/json' }, opts.headers || {});
+  if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  if (method !== 'GET' && method !== 'HEAD') headers['X-Admin'] = '1';
+
+  const res = await fetch(path, Object.assign({}, opts, {
+    method,
+    headers,
+    credentials: 'same-origin'
+  }));
+
+  if (res.status === 401) {
+    showLogin('Your session expired. Please sign in again.');
+    const err = new Error('Unauthorized');
+    err.status = 401;
+    throw err;
+  }
+
+  let data = {};
+  try { data = await res.json(); } catch (err) { data = {}; }
+
+  if (!res.ok || data.success === false) {
+    const err = new Error(data.message || data.error || ('Request failed (' + res.status + ')'));
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+/* ---------- auth ---------- */
+function showLogin(message) {
+  state.authed = false;
+  $('#app').hidden = true;
+  $('#login').hidden = false;
+  const err = $('#login-error');
+  if (message) { err.textContent = message; err.hidden = false; }
+  else { err.hidden = true; err.textContent = ''; }
+  setTimeout(() => { const input = $('#login-password'); if (input) input.focus(); }, 60);
+}
+
+function signOut() {
+  api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+  state.authed = false;
+  state.products = null;
+  state.overview = null;
+  showLogin();
+}
+
+$('#login-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const input = $('#login-password');
+  const btn = $('#login-btn');
+  const err = $('#login-error');
+  const password = input.value;
+  if (!password) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Signing in…';
+  err.hidden = true;
+
+  try {
+    await api('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
+    input.value = '';
+    state.authed = true;
+    showApp();
+    if (!location.hash) location.hash = '#/dashboard';
+  } catch (e) {
+    err.textContent = e.message || 'Sign in failed.';
+    err.hidden = false;
+    input.select();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+  }
+});
+
+/* ---------- shell ---------- */
+function showApp() {
+  state.authed = true;
+  $('#login').hidden = true;
+  const app = $('#app');
+  app.hidden = false;
+
+  const navHtml = NAV.map(item =>
+    '<a class="nav-item" data-nav="' + item.id + '" href="#/' + item.id + '">' +
+    ICONS[item.id] + '<span>' + item.label + '</span>' +
+    (item.id === 'orders' ? '<span class="count" id="nav-orders-count"></span>' : '') +
+    '</a>'
+  ).join('');
+
+  app.innerHTML =
+    '<div class="shell">' +
+      '<aside class="sidebar" id="sidebar">' +
+        '<div class="brand"><div class="mark">G</div><div><b>Glimpse</b><span>Store admin</span></div></div>' +
+        '<nav class="nav"><div class="nav-label">Manage</div>' + navHtml + '</nav>' +
+        '<div class="side-foot">' +
+          '<a href="/" target="_blank" rel="noopener">↗ View storefront</a>' +
+          '<button type="button" data-logout>⏻ Sign out</button>' +
+        '</div>' +
+      '</aside>' +
+      '<div class="main">' +
+        '<header class="topbar">' +
+          '<button class="menu-btn" type="button" data-menu aria-label="Menu">☰</button>' +
+          '<div><h1 id="page-title">Dashboard</h1><p id="page-sub"></p></div>' +
+          '<div class="top-actions" id="top-actions"></div>' +
+        '</header>' +
+        '<main id="view">' + loading('Loading…') + '</main>' +
+      '</div>' +
+    '</div>';
+
+  $('[data-logout]').addEventListener('click', signOut);
+  $('[data-menu]').addEventListener('click', () => document.body.classList.toggle('side-open'));
+  route();
+}
+
+function setHeader(title, sub) {
+  $('#page-title').textContent = title;
+  $('#page-sub').textContent = sub || '';
+}
+
+function setTopActions(html) {
+  $('#top-actions').innerHTML = html || '';
+}
+
+/* ---------- router ---------- */
+const RENDERERS = {
+  dashboard: () => renderDashboard(),
+  orders: () => renderOrders(),
+  products: (param) => param ? renderProductEditor(param) : renderProducts(),
+  inventory: () => renderInventory(),
+  discounts: () => renderDiscounts(),
+  customers: () => renderCustomers(),
+  analytics: () => renderAnalytics(),
+  settings: () => renderSettings()
+};
+
+async function route() {
+  if (!state.authed) return;
+  const hash = location.hash.replace(/^#\/?/, '');
+  const parts = hash.split('/').filter(Boolean);
+  const section = parts[0] || 'dashboard';
+  const param = parts[1] || '';
+  const valid = NAV.some(item => item.id === section) ? section : 'dashboard';
+
+  state.section = valid;
+  $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === valid));
+  document.body.classList.remove('side-open');
+
+  const title = TITLES[valid] || TITLES.dashboard;
+  setHeader(title[0], param && valid === 'products' ? (param === 'new' ? 'New product' : 'Edit product') : title[1]);
+  setTopActions('');
+
+  try {
+    await RENDERERS[valid](param);
+  } catch (err) {
+    if (err.status === 401) return;
+    $('#view').innerHTML = errorCard(err);
+  }
+}
+
+window.addEventListener('hashchange', () => { if (state.authed) route(); });
+
+/* ---------- modal ---------- */
+function openModal(html, wide) {
+  const modal = $('#modal');
+  $('#modal-panel').classList.toggle('wide', !!wide);
+  $('#modal-body').innerHTML = html;
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  $('#modal').hidden = true;
+  document.body.classList.remove('modal-open');
+  $('#modal-body').innerHTML = '';
+}
+
+document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-close-modal]')) closeModal();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !$('#modal').hidden) closeModal();
+});
+
+/* ---------- charts ---------- */
+function compactNum(value) {
+  const v = Number(value || 0);
+  if (Math.abs(v) >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (Math.abs(v) >= 1000) return (v / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+  return String(Math.round(v));
+}
+
+function chart(series, defs) {
+  if (!series || !series.length) return '<div class="empty">No data in this range yet.</div>';
+
+  const W = 720, H = 250;
+  const pad = { l: 44, r: 14, t: 12, b: 26 };
+  const innerW = W - pad.l - pad.r;
+  const innerH = H - pad.t - pad.b;
+  const max = Math.max(1, ...series.flatMap(row => defs.map(def => Number(row[def.key]) || 0)));
+  const niceMax = Math.pow(10, Math.floor(Math.log10(max))) * Math.ceil(max / Math.pow(10, Math.floor(Math.log10(max))));
+  const stepX = series.length > 1 ? innerW / (series.length - 1) : innerW;
+  const y = value => pad.t + innerH - (Math.max(0, Number(value) || 0) / niceMax) * innerH;
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const gy = pad.t + (innerH / 4) * i;
+    const label = compactNum(niceMax - (niceMax / 4) * i);
+    grid += '<line class="grid-line" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + gy + '" y2="' + gy + '"></line>';
+    grid += '<text x="' + (pad.l - 8) + '" y="' + (gy + 3) + '" text-anchor="end">' + label + '</text>';
+  }
+
+  let labels = '';
+  const labelCount = Math.min(6, series.length);
+  for (let i = 0; i < labelCount; i++) {
+    const idx = Math.round((series.length - 1) * (i / Math.max(1, labelCount - 1)));
+    const x = pad.l + stepX * idx;
+    labels += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + dayLabel(series[idx].date) + '</text>';
+  }
+
+  let marks = '';
+  defs.forEach((def, defIndex) => {
+    if (def.type === 'bar') {
+      const barW = Math.max(2, (innerW / series.length) * 0.55);
+      series.forEach((row, i) => {
+        const x = pad.l + stepX * i - barW / 2;
+        const value = Number(row[def.key]) || 0;
+        const barY = y(value);
+        const height = Math.max(0, pad.t + innerH - barY);
+        marks += '<rect x="' + x + '" y="' + barY + '" width="' + barW + '" height="' + height +
+          '" rx="2" fill="' + def.color + '" opacity="' + (defIndex ? '.65' : '.9') + '">' +
+          '<title>' + esc(dayLabel(row.date) + ' — ' + def.label + ': ' + value) + '</title></rect>';
+      });
+    } else {
+      const points = series.map((row, i) => {
+        const x = pad.l + stepX * i;
+        const value = Number(row[def.key]) || 0;
+        return { x, y: y(value), value, date: row.date };
+      });
+      const path = points.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' ');
+      marks += '<path d="' + path + '" fill="none" stroke="' + def.color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></path>';
+      points.forEach(p => {
+        marks += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (series.length > 45 ? '1.6' : '2.6') +
+          '" fill="#fff" stroke="' + def.color + '" stroke-width="1.8"><title>' +
+          esc(dayLabel(p.date) + ' — ' + def.label + ': ' + p.value) + '</title></circle>';
+      });
+    }
+  });
+
+  const legend = defs.map(def =>
+    '<span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600;margin-right:14px">' +
+    '<i style="width:9px;height:9px;border-radius:3px;background:' + def.color + ';display:inline-block"></i>' + esc(def.label) + '</span>'
+  ).join('');
+
+  return '<div class="chart-wrap"><div class="legend">' + legend + '</div>' +
+    '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img">' + grid + labels + marks + '</svg></div>';
+}
+
+/* ---------- shared bits ---------- */
+function kpiCard(label, value, delta, hint) {
+  return '<div class="kpi"><div class="k-label"><span>' + esc(label) + '</span>' + deltaHtml(delta) + '</div>' +
+    '<div class="k-value">' + value + '</div>' +
+    '<div class="k-foot">' + (hint ? esc(hint) : '') + '</div></div>';
+}
+
+function miniCard(label, value) {
+  return '<div class="mini"><div class="m-label">' + esc(label) + '</div><div class="m-value">' + value + '</div></div>';
+}
+
+function rangeSeg() {
+  return '<div class="seg" data-range>' + [7, 30, 90, 365].map(d =>
+    '<button type="button" data-days="' + d + '" class="' + (d === state.range ? 'active' : '') + '">' +
+    (d === 365 ? '1y' : d + 'd') + '</button>'
+  ).join('') + '</div>';
+}
+
+function bindRange(rerender) {
+  $$('[data-range] [data-days]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.range = Number(btn.dataset.days);
+      rerender();
+    });
+  });
+}
+
+/* =====================================================================
+   DASHBOARD
+   ===================================================================== */
+function setOrderCount(count) {
+  const el = $('#nav-orders-count');
+  if (!el) return;
+  const n = Number(count) || 0;
+  el.textContent = n ? String(n) : '';
+}
+
+async function renderDashboard() {
+  $('#view').innerHTML = loading('Loading dashboard…');
+  setTopActions('<a class="btn ghost small" href="#/orders">All orders</a>');
+
+  const data = await api('/api/admin/overview?days=' + state.range);
+  state.overview = data;
+  const t = data.totals;
+  const c = data.compare;
+  const traffic = data.traffic;
+  setOrderCount(data.statuses.new);
+
+  const topProducts = (data.topProducts || []).slice(0, 6);
+  const maxProductRevenue = Math.max(1, ...topProducts.map(p => Number(p.revenue) || 0));
+  const lowStock = (data.lowStock || []).slice(0, 6);
+  const lowStockThreshold = (state.settings && Number(state.settings.low_stock_threshold)) || 3;
+
+  const statusOrder = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'];
+  const statusTotal = statusOrder.reduce((sum, key) => sum + (Number(data.statuses[key]) || 0), 0);
+
+  const recentOrders = (data.recentOrders || []).map(order => {
+    const items = Array.isArray(order.items) ? order.items : [];
+    const itemCount = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+    return '<tr class="clickable" data-order="' + order.id + '">' +
+      '<td><b class="mono">' + esc(order.order_number) + '</b></td>' +
+      '<td>' + esc(order.customer_name || '—') + '<div class="muted tiny">' + esc(order.phone || '') + '</div></td>' +
+      '<td class="num">' + itemCount + '</td>' +
+      '<td class="num nowrap">' + money(order.total) + '</td>' +
+      '<td>' + statusBadge(order.status) + '</td>' +
+      '<td class="muted tiny nowrap">' + dateTime(order.created_at) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  $('#view').innerHTML =
+    '<div class="page-actions">' + rangeSeg() +
+      '<button class="btn ghost" type="button" id="dash-refresh">Refresh</button>' +
+      '<div class="spacer"></div>' +
+      '<a class="btn ghost" href="#/products/new">+ New product</a>' +
+    '</div>' +
+    '<div class="kpis">' +
+      kpiCard('Revenue', money(t.revenue), c.revenue, 'Compared with previous ' + state.range + ' days') +
+      kpiCard('Orders', num(t.orders), c.orders, num(t.units) + ' units sold') +
+      kpiCard('Average order', money(t.aov), c.aov, 'Revenue ÷ orders') +
+      kpiCard('Sessions', num(traffic.sessions), c.sessions, pct(traffic.conversion) + ' conversion') +
+    '</div>' +
+    '<div class="grid-2">' +
+      '<section class="card"><div class="card-head"><h2>Revenue</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#a98753', label: 'Revenue (EGP)' }]) +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Traffic</h2><span class="muted">Sessions & page views</span></div>' +
+        chart(data.series, [
+          { key: 'sessions', type: 'line', color: '#1f7a4d', label: 'Sessions' },
+          { key: 'views', type: 'line', color: '#356a9e', label: 'Page views' }
+        ]) +
+      '</section>' +
+    '</div>' +
+    '<div class="grid-3">' +
+      '<section class="card"><div class="card-head"><h2>Top products</h2><a class="link tiny" href="#/products">Manage</a></div>' +
+        (topProducts.length ? topProducts.map((p, index) =>
+          '<div class="list-row"><span class="rank">' + (index + 1) + '</span>' +
+            '<div class="l-wrap"><div class="l-name">' + esc(p.name) + '</div>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((Number(p.revenue) || 0) / maxProductRevenue * 100) + '%"></div></div>' +
+            '</div><span class="l-value">' + money(p.revenue) + '</span></div>'
+        ).join('') : '<div class="empty">No sales yet. Orders will appear here.</div>') +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Low stock</h2><a class="link tiny" href="#/inventory">Inventory</a></div>' +
+        (lowStock.length ? lowStock.map(p => {
+          const remaining = Number(p.remaining) || 0;
+          return '<div class="list-row">' +
+            '<span class="stock-pill ' + (remaining <= 0 ? 'out' : 'low') + '"><span class="dot"></span>' +
+              (remaining <= 0 ? 'Out' : remaining + ' left') + '</span>' +
+            '<span class="l-name" style="margin-left:4px">' + esc(p.name) + '</span>' +
+            '<span class="muted tiny">' + Number(p.sold) + ' / ' + Number(p.stock_limit) + '</span></div>';
+        }).join('') : '<div class="empty">Nothing is running low right now.</div>') +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Order status</h2><a class="link tiny" href="#/orders">View all</a></div>' +
+        statusOrder.map(key => {
+          const count = Number(data.statuses[key]) || 0;
+          const width = statusTotal ? Math.round(count / statusTotal * 100) : 0;
+          return '<div class="list-row"><span class="l-name" style="flex:0 0 92px">' + statusBadge(key) + '</span>' +
+            '<div class="l-wrap"><div class="bar-track"><div class="bar-fill" style="width:' + width + '%;background:' +
+              (key === 'cancelled' ? '#c9c0b3' : key === 'delivered' ? '#1f7a4d' : key === 'new' ? '#356a9e' : '#a98753') + '"></div></div></div>' +
+            '<span class="l-value">' + count + '</span></div>';
+        }).join('') +
+        (statusTotal ? '' : '<div class="empty">No orders yet.</div>') +
+      '</section>' +
+    '</div>' +
+    '<div class="grid-2 even">' +
+      '<section class="card"><div class="card-head"><h2>Behaviour</h2><a class="link tiny" href="#/analytics">Analytics</a></div>' +
+        '<div class="mini-grid">' +
+          miniCard('Page views', num(traffic.views)) +
+          miniCard('Bounce rate', pct(traffic.bounceRate)) +
+          miniCard('Avg. dwell', secondsText(traffic.avgDwell)) +
+          miniCard('Add to cart', num(traffic.addToCart)) +
+          miniCard('Checkout starts', num(traffic.checkoutStarts)) +
+          miniCard('Purchases', num(traffic.purchases)) +
+          miniCard('Discounts', money(t.discount)) +
+          miniCard('Customers', num(t.customers)) +
+        '</div>' +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Recent orders</h2><a class="link tiny" href="#/orders">View all</a></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>Order</th><th>Customer</th><th class="right">Items</th><th class="right">Total</th><th>Status</th><th>Date</th></tr></thead>' +
+        '<tbody>' + (recentOrders || '<tr><td colspan="6"><div class="empty">No orders yet. Share your store to get the first one.</div></td></tr>') + '</tbody></table></div>' +
+      '</section>' +
+    '</div>' +
+    (lowStock.length ? '' : '<div class="notice info" style="margin-top:14px">Tip: set a stock limit and sold count in <a class="link" href="#/inventory">Inventory</a>. Quantities stay hidden from customers — they only ever see Out of Stock.</div>');
+
+  bindRange(renderDashboard);
+  const refresh = $('#dash-refresh');
+  if (refresh) refresh.addEventListener('click', renderDashboard);
+  $$('[data-order]').forEach(row => row.addEventListener('click', () => openOrder(row.dataset.order)));
+}
+
+/* =====================================================================
+   ORDERS
+   ===================================================================== */
+async function renderOrders() {
+  $('#view').innerHTML = loading('Loading orders…');
+  const query = state.orderQuery ? '&q=' + encodeURIComponent(state.orderQuery) : '';
+  const data = await api('/api/admin/orders?status=' + encodeURIComponent(state.orderStatus) + query + '&limit=100');
+  state.orders = data;
+  setOrderCount(data.counts.new);
+  setTopActions('<button class="btn ghost small" type="button" id="orders-export">Export CSV</button>');
+
+  const statuses = [
+    ['all', 'All', data.counts.all],
+    ['new', 'New', data.counts.new],
+    ['confirmed', 'Confirmed', data.counts.confirmed],
+    ['shipped', 'Shipped', data.counts.shipped],
+    ['delivered', 'Delivered', data.counts.delivered],
+    ['cancelled', 'Cancelled', data.counts.cancelled]
+  ];
+
+  const rows = (data.orders || []).map(order => {
+    const items = Array.isArray(order.items) ? order.items : [];
+    const itemCount = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+    return '<tr class="clickable" data-order="' + order.id + '">' +
+      '<td><b class="mono">' + esc(order.orderNumber) + '</b><div class="muted tiny">' + dateTime(order.createdAt) + '</div></td>' +
+      '<td><b>' + esc(order.customerName || '—') + '</b><div class="muted tiny">' + esc(order.phone || '') + '</div></td>' +
+      '<td>' + esc((order.address || '').slice(0, 46)) + (order.address && order.address.length > 46 ? '…' : '') + '</td>' +
+      '<td class="num">' + itemCount + '</td>' +
+      '<td class="num nowrap"><b>' + money(order.total) + '</b>' +
+        (order.discountAmount ? '<div class="muted tiny">−' + money(order.discountAmount) + '</div>' : '') + '</td>' +
+      '<td>' + esc(order.paymentMethod || 'COD') + '</td>' +
+      '<td>' + statusBadge(order.status) + '</td>' +
+      '</tr>';
+  }).join('');
+
+  $('#view').innerHTML =
+    '<div class="toolbar">' +
+      '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+        '<input id="order-search" type="search" placeholder="Search order number, name or phone…" value="' + esc(state.orderQuery) + '"></div>' +
+      '<button class="btn ghost" type="button" id="order-search-btn">Search</button>' +
+      '<div class="spacer" style="flex:1"></div>' +
+      '<span class="muted tiny">' + num(data.total) + ' orders · ' + money(data.revenue) + ' revenue</span>' +
+    '</div>' +
+    '<div class="tabs" id="order-tabs">' + statuses.map(([key, label, count]) =>
+      '<button type="button" data-status="' + key + '" class="' + (state.orderStatus === key ? 'active' : '') + '">' +
+      label + '<span class="n">' + (Number(count) || 0) + '</span></button>'
+    ).join('') + '</div>' +
+    '<section class="card" style="padding:6px 10px">' +
+      '<div class="table-scroll"><table class="data"><thead><tr>' +
+        '<th>Order</th><th>Customer</th><th>Address</th><th class="right">Items</th><th class="right">Total</th><th>Payment</th><th>Status</th>' +
+      '</tr></thead><tbody>' +
+        (rows || '<tr><td colspan="7"><div class="empty">No orders match this filter.</div></td></tr>') +
+      '</tbody></table></div>' +
+    '</section>';
+
+  const refresh = () => renderOrders();
+  const search = $('#order-search');
+  const applySearch = () => { state.orderQuery = search.value.trim(); refresh(); };
+  $('#order-search-btn').addEventListener('click', applySearch);
+  search.addEventListener('keydown', event => { if (event.key === 'Enter') applySearch(); });
+  search.addEventListener('search', () => { state.orderQuery = search.value.trim(); refresh(); });
+
+  $$('#order-tabs [data-status]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.orderStatus = btn.dataset.status;
+      refresh();
+    });
+  });
+
+  $$('[data-order]').forEach(row => row.addEventListener('click', () => openOrder(row.dataset.order)));
+
+  const exportBtn = $('#orders-export');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const rowsCsv = [['Order', 'Date', 'Customer', 'Phone', 'Address', 'Items', 'Subtotal', 'Shipping', 'Discount code', 'Discount', 'Total', 'Payment', 'Status']];
+      (data.orders || []).forEach(order => {
+        const itemText = (order.items || []).map(item => item.name + ' x' + item.qty).join(' | ');
+        rowsCsv.push([
+          order.orderNumber, order.createdAt, order.customerName, order.phone, order.address,
+          itemText, order.subtotal, order.shipping, order.discountCode, order.discountAmount,
+          order.total, order.paymentMethod, order.status
+        ]);
+      });
+      downloadCsv('glimpse-orders-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
+      toast('Orders exported.');
+    });
+  }
+}
+
+async function openOrder(id) {
+  openModal('<div class="loading"><span class="spinner"></span>Loading order…</div>', true);
+  try {
+    const data = await api('/api/admin/orders/' + encodeURIComponent(id));
+    state.openOrder = data.order;
+    renderOrderModal(data.order);
+  } catch (err) {
+    closeModal();
+    toast(err.message, 'error');
+  }
+}
+
+function renderOrderModal(order) {
+  const items = Array.isArray(order.items) ? order.items : [];
+  const itemRows = items.map(item =>
+    '<div class="order-item"><span class="name"><b>' + esc(item.name) + '</b>' +
+      '<div class="muted tiny">' + money(item.price) + ' each</div></span>' +
+      '<span class="qty">×' + (Number(item.qty) || 0) + '</span>' +
+      '<span class="l-value" style="width:90px;text-align:right">' + money((Number(item.price) || 0) * (Number(item.qty) || 0)) + '</span></div>'
+  ).join('') || '<div class="order-item"><span class="name muted">No line items stored.</span></div>';
+
+  const statusOptions = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(status =>
+    '<option value="' + status + '"' + (order.status === status ? ' selected' : '') + '>' +
+    status.charAt(0).toUpperCase() + status.slice(1) + '</option>'
+  ).join('');
+
+  openModal(
+    '<div class="modal-head"><h2 class="mono">' + esc(order.orderNumber) + '</h2>' +
+      '<p>' + dateTime(order.createdAt) + ' · ' + esc(order.paymentMethod || 'COD') + ' · ' + statusBadge(order.status) + '</p></div>' +
+    '<div class="form-grid">' +
+      '<div class="field"><label>Status</label><select id="o-status">' + statusOptions + '</select></div>' +
+      '<div class="field"><label>Payment method</label><input value="' + esc(order.paymentMethod || 'COD') + '" disabled></div>' +
+      '<div class="field"><label>Customer name</label><input id="o-name" value="' + esc(order.customerName) + '"></div>' +
+      '<div class="field"><label>Phone</label><input id="o-phone" value="' + esc(order.phone) + '"></div>' +
+      '<div class="field"><label>Alternative phone</label><input id="o-alt" value="' + esc(order.altPhone || '') + '"></div>' +
+      '<div class="field"><label>Address</label><input id="o-address" value="' + esc(order.address) + '"></div>' +
+      '<div class="field full"><label>Internal notes</label><textarea id="o-notes" rows="2" placeholder="Delivery notes, follow-ups…">' + esc(order.notes || '') + '</textarea></div>' +
+    '</div>' +
+    '<div class="card-head" style="margin:18px 0 8px"><h2>Items</h2><span class="muted tiny">' + items.length + ' lines</span></div>' +
+    '<div class="order-items">' + itemRows + '</div>' +
+    '<div class="totals">' +
+      '<div class="t-row"><span>Subtotal</span><b>' + money(order.subtotal) + '</b></div>' +
+      '<div class="t-row"><span>Shipping</span><b>' + money(order.shipping) + '</b></div>' +
+      (order.discountCode ? '<div class="t-row"><span>Discount (' + esc(order.discountCode) + ')</span><b>−' + money(order.discountAmount) + '</b></div>' : '') +
+      '<div class="t-row grand"><span>Total</span><span>' + money(order.total) + '</span></div>' +
+    '</div>' +
+    '<div class="modal-actions">' +
+      '<button class="btn danger small" type="button" id="o-delete">Delete order</button>' +
+      '<div class="spacer"></div>' +
+      (order.status === 'cancelled'
+        ? '<button class="btn ghost" type="button" id="o-reopen">Reopen order</button>'
+        : '<button class="btn ghost" type="button" id="o-cancel">Cancel &amp; restock</button>') +
+      '<button class="btn" type="button" id="o-save">Save changes</button>' +
+    '</div>',
+    true
+  );
+
+  $('#o-save').addEventListener('click', () => saveOrder(order));
+  const cancelBtn = $('#o-cancel');
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', () => {
+      if (!confirm('Cancel this order and return its items to stock?')) return;
+      $('#o-status').value = 'cancelled';
+      saveOrder(order);
+    });
+  }
+  const reopenBtn = $('#o-reopen');
+  if (reopenBtn) {
+    reopenBtn.addEventListener('click', () => {
+      $('#o-status').value = 'new';
+      saveOrder(order);
+    });
+  }
+  $('#o-delete').addEventListener('click', async () => {
+    if (!confirm('Delete this order permanently? Stock will be returned if it was not cancelled.')) return;
+    try {
+      await api('/api/admin/orders/' + encodeURIComponent(order.id), { method: 'DELETE' });
+      closeModal();
+      toast('Order deleted.');
+      renderOrders();
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  });
+}
+
+async function saveOrder(order) {
+  const payload = {
+    status: $('#o-status').value,
+    customerName: $('#o-name').value,
+    phone: $('#o-phone').value,
+    altPhone: $('#o-alt').value,
+    address: $('#o-address').value,
+    notes: $('#o-notes').value
+  };
+  const btn = $('#o-save');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    const data = await api('/api/admin/orders/' + encodeURIComponent(order.id), {
+      method: 'PATCH',
+      body: JSON.stringify(payload)
+    });
+    closeModal();
+    toast(data.restocked ? 'Order cancelled — stock returned.' : 'Order updated.');
+    renderOrders();
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = 'Save changes';
+    toast(err.message, 'error');
+  }
+}
+
+/* =====================================================================
+   PRODUCTS
+   ===================================================================== */
+async function ensureProducts(force) {
+  if (!state.products || force) {
+    const data = await api('/api/admin/products');
+    state.products = data.products || [];
+  }
+  return state.products;
+}
+
+async function renderProducts() {
+  $('#view').innerHTML = loading('Loading products…');
+  await ensureProducts(false);
+  setTopActions('<a class="btn small" href="#/products/new">+ New product</a>');
+
+  const query = state.productQuery.toLowerCase().trim();
+  const list = state.products.filter(product => {
+    if (state.productFilter !== 'all' && product.status !== state.productFilter) return false;
+    if (!query) return true;
+    return (product.name + ' ' + product.id + ' ' + product.inspired).toLowerCase().includes(query);
+  });
+
+  const counts = { all: state.products.length, active: 0, draft: 0, archived: 0 };
+  state.products.forEach(product => { counts[product.status] = (counts[product.status] || 0) + 1; });
+
+  const rows = list.map(product => {
+    const remaining = Number(product.remaining) || 0;
+    const low = remaining > 0 && remaining <= 3;
+    return '<tr>' +
+      '<td><div class="prod-cell"><img class="thumb" src="' + esc(product.image || 'assets/logo.webp') + '" alt="">' +
+        '<div><b>' + esc(product.name) + '</b><span>' + esc(product.id) + '</span></div></div></td>' +
+      '<td>' + productStatusBadge(product.status) + '</td>' +
+      '<td class="num nowrap">' + money(product.price) +
+        (product.oldPrice ? '<div class="muted tiny" style="text-decoration:line-through">' + money(product.oldPrice) + '</div>' : '') + '</td>' +
+      '<td><span class="stock-pill ' + (remaining <= 0 ? 'out' : low ? 'low' : '') + '"><span class="dot"></span>' +
+        (remaining <= 0 ? 'Out' : remaining + ' left') + '</span>' +
+        '<div class="muted tiny">' + Number(product.sold) + ' sold / ' + Number(product.stockLimit) + ' limit</div></td>' +
+      '<td class="num">' + Number(product.sortOrder) + '</td>' +
+      '<td><div class="row-actions">' +
+        '<button class="btn ghost icon" type="button" title="Move up" data-move="up" data-id="' + esc(product.id) + '">↑</button>' +
+        '<button class="btn ghost icon" type="button" title="Move down" data-move="down" data-id="' + esc(product.id) + '">↓</button>' +
+        '<a class="btn ghost small" href="#/products/' + encodeURIComponent(product.id) + '">Edit</a>' +
+        '<a class="btn ghost small" href="/product.html?id=' + encodeURIComponent(product.id) + '" target="_blank" rel="noopener">View</a>' +
+        '<button class="btn ghost small" type="button" data-archive="' + esc(product.id) + '">' +
+          (product.status === 'archived' ? 'Restore' : 'Archive') + '</button>' +
+        '<button class="btn danger small" type="button" data-delete="' + esc(product.id) + '">Delete</button>' +
+      '</div></td>' +
+      '</tr>';
+  }).join('');
+
+  $('#view').innerHTML =
+    '<div class="toolbar">' +
+      '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+        '<input id="product-search" type="search" placeholder="Search products…" value="' + esc(state.productQuery) + '"></div>' +
+      '<button class="btn ghost small" type="button" id="products-refresh">Refresh</button>' +
+      '<div class="spacer" style="flex:1"></div>' +
+      '<button class="btn ghost small" type="button" id="products-export">Export CSV</button>' +
+      '<span class="muted tiny">' + list.length + ' shown</span>' +
+    '</div>' +
+    '<div class="tabs" id="product-tabs">' + [
+      ['all', 'All', counts.all], ['active', 'Active', counts.active],
+      ['draft', 'Draft', counts.draft], ['archived', 'Archived', counts.archived]
+    ].map(([key, label, count]) =>
+      '<button type="button" data-status="' + key + '" class="' + (state.productFilter === key ? 'active' : '') + '">' +
+      label + '<span class="n">' + count + '</span></button>'
+    ).join('') + '</div>' +
+    '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
+      '<th>Product</th><th>Status</th><th class="right">Price</th><th>Stock</th><th class="right">Order</th><th class="right">Actions</th>' +
+    '</tr></thead><tbody>' +
+      (rows || '<tr><td colspan="6"><div class="empty">No products match this filter.</div></td></tr>') +
+    '</tbody></table></div></section>';
+
+  const search = $('#product-search');
+  search.addEventListener('input', debounce(() => {
+    state.productQuery = search.value;
+    renderProducts();
+  }, 220));
+
+  $('#products-refresh').addEventListener('click', async () => {
+    await ensureProducts(true);
+    renderProducts();
+  });
+
+  $$('#product-tabs [data-status]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.productFilter = btn.dataset.status;
+      renderProducts();
+    });
+  });
+
+  $$('[data-move]').forEach(btn => {
+    btn.addEventListener('click', () => moveProduct(btn.dataset.id, btn.dataset.move));
+  });
+
+  $$('[data-archive]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const product = state.products.find(item => item.id === btn.dataset.archive);
+      if (!product) return;
+      const next = product.status === 'archived' ? 'active' : 'archived';
+      try {
+        await api('/api/admin/products/' + encodeURIComponent(product.id), {
+          method: 'PATCH',
+          body: JSON.stringify({ status: next })
+        });
+        toast(next === 'archived' ? 'Product archived.' : 'Product restored.');
+        await ensureProducts(true);
+        renderProducts();
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  });
+
+  $$('[data-delete]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const product = state.products.find(item => item.id === btn.dataset.delete);
+      if (!product) return;
+      if (!confirm('Delete "' + product.name + '" permanently? Past orders are kept.')) return;
+      try {
+        await api('/api/admin/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
+        toast('Product deleted.');
+        await ensureProducts(true);
+        renderProducts();
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  });
+
+  const exportBtn = $('#products-export');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const rowsCsv = [['ID', 'Name', 'Status', 'Price', 'Old price', 'Stock limit', 'Sold', 'Remaining', 'Inspired by', 'Images']];
+      state.products.forEach(product => {
+        rowsCsv.push([
+          product.id, product.name, product.status, product.price, product.oldPrice || '',
+          product.stockLimit, product.sold, product.remaining, product.inspired, (product.images || []).join(' | ')
+        ]);
+      });
+      downloadCsv('glimpse-products-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
+      toast('Products exported.');
+    });
+  }
+}
+
+async function moveProduct(id, direction) {
+  const list = state.products.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0) || a.name.localeCompare(b.name));
+  const index = list.findIndex(product => product.id === id);
+  const target = direction === 'up' ? index - 1 : index + 1;
+  if (index < 0 || target < 0 || target >= list.length) return;
+  const tmp = list[index];
+  list[index] = list[target];
+  list[target] = tmp;
+  try {
+    await api('/api/admin/products/reorder', {
+      method: 'POST',
+      body: JSON.stringify({ ids: list.map(product => product.id) })
+    });
+    state.products = list.map((product, i) => Object.assign({}, product, { sortOrder: i + 1 }));
+    renderProducts();
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+/* ---------- product editor ---------- */
+function blankProduct() {
+  return {
+    id: '', name: '', price: 799, oldPrice: 1100, badge: 'Unisex',
+    size: '50 ML · Eau de Parfum · Unisex', inspired: '', inspiredImage: '',
+    hoursText: 'LASTS 10+ HRS On Clothes', images: [], description: '',
+    feelsLike: [], whenToUse: [], notes: { top: [], heart: [], base: [] },
+    longevity: {
+      skinLabel: '6–9 HRS', skinPercent: 54, clothesLabel: '10+ HRS', clothesPercent: 21,
+      sillageLabel: '3–5 HRS', sillageDots: 2, note: '', compareType: 'match',
+      compareText: '', source: '', tip: ''
+    },
+    stockLimit: 10, sold: 0, status: 'active', sortOrder: 0
+  };
+}
+
+async function renderProductEditor(id) {
+  $('#view').innerHTML = loading('Loading product…');
+  await ensureProducts(false);
+  const isNew = id === 'new';
+  const existing = isNew ? null : state.products.find(product => product.id === id);
+  if (!isNew && !existing) {
+    $('#view').innerHTML = errorCard(new Error('Product not found.'));
+    return;
+  }
+  state.editorIsNew = isNew;
+  state.editor = JSON.parse(JSON.stringify(existing || blankProduct()));
+  state.editor.images = Array.isArray(state.editor.images) ? state.editor.images : [];
+  state.editor.feelsLike = Array.isArray(state.editor.feelsLike) ? state.editor.feelsLike : [];
+  state.editor.whenToUse = Array.isArray(state.editor.whenToUse) ? state.editor.whenToUse : [];
+  state.editor.notes = state.editor.notes || { top: [], heart: [], base: [] };
+  state.editor.longevity = state.editor.longevity || blankProduct().longevity;
+  drawEditor();
+}
+
+function drawEditor() {
+  const p = state.editor;
+  const isNew = state.editorIsNew;
+  const l = p.longevity || {};
+  const remaining = Math.max(0, (Number(p.stockLimit) || 0) - (Number(p.sold) || 0));
+
+  setTopActions(
+    '<a class="btn ghost small" href="#/products">← Products</a>' +
+    (!isNew ? '<a class="btn ghost small" target="_blank" rel="noopener" href="/product.html?id=' + encodeURIComponent(p.id) + '">View</a>' : '') +
+    '<button class="btn small" type="button" id="save-product-top">' + (isNew ? 'Create product' : 'Save changes') + '</button>'
+  );
+
+  $('#view').innerHTML =
+    '<div class="editor-layout">' +
+      '<div class="editor-main">' +
+        '<section class="card">' +
+          '<div class="section-title"><h2>Product details</h2><span class="muted tiny">' + (isNew ? 'New product' : esc(p.id)) + '</span></div>' +
+          '<div class="form-grid">' +
+            field('Product name', 'name', p.name, 'text', 'full') +
+            field('Badge', 'badge', p.badge, 'text') +
+            field('Size line', 'size', p.size, 'text') +
+            field('Inspired by', 'inspired', p.inspired, 'text', 'full', 'e.g. Inspired by Parfums de Marly Althaïr') +
+            field('Inspired image URL', 'inspiredImage', p.inspiredImage, 'text', 'full', 'assets/originals/althair.webp or an uploaded URL') +
+            field('Clothes longevity text', 'hoursText', p.hoursText, 'text', 'full', 'Shown as the small badge on cards, e.g. LASTS 24+ HRS On Clothes') +
+            '<div class="field full"><label>Description</label><textarea id="editor-description" rows="7" data-field="description">' + esc(p.description) + '</textarea>' +
+              '<span class="hint">Separate paragraphs with a blank line.</span></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Scent profile</h2></div>' +
+          '<div class="form-grid">' +
+            listField('Feels like', 'feelsLike', p.feelsLike, 'full') +
+            listField('When to use', 'whenToUse', p.whenToUse, 'full') +
+          '</div>' +
+          '<div class="form-grid" style="margin-top:14px">' +
+            '<div class="field"><label>Top notes</label><textarea rows="3" data-note="top">' + esc((p.notes.top || []).join(', ')) + '</textarea></div>' +
+            '<div class="field"><label>Heart notes</label><textarea rows="3" data-note="heart">' + esc((p.notes.heart || []).join(', ')) + '</textarea></div>' +
+            '<div class="field"><label>Base notes</label><textarea rows="3" data-note="base">' + esc((p.notes.base || []).join(', ')) + '</textarea></div>' +
+          '</div>' +
+          '<span class="hint">Separate notes with commas.</span>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Performance &amp; comparison</h2></div>' +
+          '<div class="form-grid">' +
+            field('Skin label', 'long-skinLabel', l.skinLabel, 'text') +
+            numberField('Skin percent', 'long-skinPercent', l.skinPercent, 0, 100) +
+            field('Clothes label', 'long-clothesLabel', l.clothesLabel, 'text') +
+            numberField('Clothes percent', 'long-clothesPercent', l.clothesPercent, 0, 100) +
+            field('Projection label', 'long-sillageLabel', l.sillageLabel, 'text') +
+            numberField('Projection dots (0–4)', 'long-sillageDots', l.sillageDots, 0, 4) +
+            '<div class="field"><label>Comparison type</label><select data-long="compareType">' +
+              '<option value="match"' + (l.compareType === 'match' ? ' selected' : '') + '>Match</option>' +
+              '<option value="upgrade"' + (l.compareType === 'upgrade' ? ' selected' : '') + '>Upgrade</option>' +
+            '</select></div>' +
+            field('Comparison badge text', 'long-compareText', l.compareText, 'text') +
+            '<div class="field full"><label>Performance note</label><textarea rows="3" data-long="note">' + esc(l.note) + '</textarea></div>' +
+            '<div class="field full"><label>Source</label><textarea rows="2" data-long="source">' + esc(l.source) + '</textarea></div>' +
+            '<div class="field full"><label>Tip <span class="muted">(HTML allowed)</span></label><textarea rows="3" data-long="tip">' + esc(l.tip) + '</textarea></div>' +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+
+      '<div class="editor-side">' +
+        '<section class="card">' +
+          '<div class="section-title"><h2>Publishing</h2></div>' +
+          '<div class="form-grid" style="grid-template-columns:1fr">' +
+            '<div class="field"><label>Status</label><select data-field="status">' +
+              ['active', 'draft', 'archived'].map(status =>
+                '<option value="' + status + '"' + (p.status === status ? ' selected' : '') + '>' +
+                status.charAt(0).toUpperCase() + status.slice(1) + '</option>'
+              ).join('') + '</select></div>' +
+            '<div class="field"><label>Slug / product ID</label><input value="' + esc(isNew ? 'Generated from the name' : p.id) + '" disabled></div>' +
+            numberField('Sort order', 'sortOrder', p.sortOrder, 0, 9999) +
+          '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Pricing</h2></div>' +
+          '<div class="form-grid" style="grid-template-columns:1fr 1fr">' +
+            numberField('Price (EGP)', 'price', p.price, 0, 1000000) +
+            numberField('Old price (EGP)', 'oldPrice', p.oldPrice, 0, 1000000) +
+          '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Inventory</h2><span class="muted tiny">Hidden</span></div>' +
+          '<div class="form-grid" style="grid-template-columns:1fr 1fr">' +
+            numberField('Stock limit', 'stockLimit', p.stockLimit, 0, 100000) +
+            numberField('Sold', 'sold', p.sold, 0, 100000) +
+          '</div>' +
+          '<div class="stat-row" style="margin-top:10px"><span>Remaining</span><b id="editor-remaining">' + remaining + '</b></div>' +
+          '<div class="notice info tiny" style="margin-top:10px">Customers never see quantities — only “Out of Stock” when the limit is reached.</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Images</h2><span class="muted tiny">First = main</span></div>' +
+          '<div class="img-grid" id="img-grid">' + imagesHtml() + '</div>' +
+          '<div class="dropzone" id="dropzone">' +
+            '<div>Drag images here, or</div>' +
+            '<label class="btn ghost small" for="img-file">Choose images</label>' +
+            '<input id="img-file" type="file" accept="image/*" multiple>' +
+            '<div class="hint" id="upload-status" style="margin-top:6px"></div>' +
+          '</div>' +
+          '<div class="field-row" style="margin-top:10px">' +
+            '<div class="field"><input id="img-url" type="url" placeholder="https://… or assets/file.webp"></div>' +
+            '<button class="btn ghost small" type="button" id="img-url-add">Add</button>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="card">' +
+          '<div class="section-title"><h2>Danger zone</h2></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            (!isNew ? '<button class="btn ghost small" type="button" id="archive-product">' + (p.status === 'archived' ? 'Restore' : 'Archive') + '</button>' : '') +
+            (!isNew ? '<button class="btn danger small" type="button" id="delete-product">Delete product</button>' : '') +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+    '</div>' +
+    '<div class="page-actions" style="margin-top:18px">' +
+      '<a class="btn ghost" href="#/products">Cancel</a>' +
+      '<div class="spacer"></div>' +
+      '<button class="btn" type="button" id="save-product">' + (isNew ? 'Create product' : 'Save changes') + '</button>' +
+    '</div>';
+
+  bindEditorInputs();
+  bindEditorImages();
+  const save = () => saveProduct();
+  $('#save-product').addEventListener('click', save);
+  $('#save-product-top').addEventListener('click', save);
+
+  const archive = $('#archive-product');
+  if (archive) {
+    archive.addEventListener('click', async () => {
+      const next = state.editor.status === 'archived' ? 'active' : 'archived';
+      try {
+        await api('/api/admin/products/' + encodeURIComponent(state.editor.id), {
+          method: 'PATCH',
+          body: JSON.stringify({ status: next })
+        });
+        state.editor.status = next;
+        toast(next === 'archived' ? 'Product archived.' : 'Product restored.');
+        state.products = null;
+        drawEditor();
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  }
+
+  const del = $('#delete-product');
+  if (del) {
+    del.addEventListener('click', async () => {
+      if (!confirm('Delete "' + state.editor.name + '" permanently? Past orders are kept.')) return;
+      try {
+        await api('/api/admin/products/' + encodeURIComponent(state.editor.id), { method: 'DELETE' });
+        state.products = null;
+        toast('Product deleted.');
+        location.hash = '#/products';
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  }
+}
+
+function field(label, key, value, type, className, hint) {
+  const attr = key.indexOf('long-') === 0
+    ? 'data-long="' + key.slice(5) + '"'
+    : 'data-field="' + key + '"';
+  return '<div class="field ' + (className || '') + '"><label>' + esc(label) + '</label>' +
+    '<input type="' + (type || 'text') + '" ' + attr + ' value="' + esc(value == null ? '' : value) + '">' +
+    (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+}
+
+function numberField(label, key, value, min, max) {
+  const attr = key.startsWith('long-') ? 'data-long="' + key.slice(5) + '"' : 'data-field="' + key + '"';
+  return '<div class="field"><label>' + esc(label) + '</label>' +
+    '<input type="number" min="' + min + '" max="' + max + '" ' + attr + ' value="' + esc(value == null ? 0 : value) + '"></div>';
+}
+
+function listField(label, key, value, className) {
+  return '<div class="field ' + (className || '') + '"><label>' + esc(label) + '</label>' +
+    '<input type="text" data-list="' + key + '" value="' + esc((value || []).join(', ')) + '">' +
+    '<span class="hint">Separate with commas.</span></div>';
+}
+
+function imagesHtml() {
+  const images = state.editor.images || [];
+  if (!images.length) return '<div class="empty" style="grid-column:1/-1;padding:18px 6px">No images yet.</div>';
+  return images.map((src, index) =>
+    '<div class="img-tile"><img src="' + esc(src) + '" alt="">' +
+      (index === 0 ? '<span class="primary">Main</span>' : '') +
+      '<div class="img-actions">' +
+        '<button type="button" data-img-up="' + index + '" title="Move left">←</button>' +
+        '<button type="button" data-img-main="' + index + '" title="Make main">★</button>' +
+        '<button type="button" data-img-down="' + index + '" title="Move right">→</button>' +
+        '<button type="button" data-img-remove="' + index + '" title="Remove">×</button>' +
+      '</div></div>'
+  ).join('');
+}
+
+function refreshImages() {
+  $('#img-grid').innerHTML = imagesHtml();
+  bindImageButtons();
+}
+
+function bindImageButtons() {
+  $$('[data-img-up]').forEach(btn => btn.addEventListener('click', () => moveImage(Number(btn.dataset.imgUp), -1)));
+  $$('[data-img-down]').forEach(btn => btn.addEventListener('click', () => moveImage(Number(btn.dataset.imgDown), 1)));
+  $$('[data-img-main]').forEach(btn => btn.addEventListener('click', () => moveImage(Number(btn.dataset.imgMain), -999)));
+  $$('[data-img-remove]').forEach(btn => btn.addEventListener('click', () => {
+    state.editor.images.splice(Number(btn.dataset.imgRemove), 1);
+    refreshImages();
+  }));
+}
+
+function moveImage(index, direction) {
+  const images = state.editor.images;
+  const target = direction === -999 ? 0 : index + direction;
+  if (target < 0 || target >= images.length) return;
+  const item = images.splice(index, 1)[0];
+  images.splice(target, 0, item);
+  refreshImages();
+}
+
+function bindEditorInputs() {
+  $$('[data-field]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.editor[el.dataset.field] = el.type === 'number'
+        ? (el.value === '' ? 0 : Number(el.value))
+        : el.value;
+      if (el.dataset.field === 'stockLimit' || el.dataset.field === 'sold') {
+        const remainingEl = $('#editor-remaining');
+        if (remainingEl) {
+          remainingEl.textContent = Math.max(0, (Number(state.editor.stockLimit) || 0) - (Number(state.editor.sold) || 0));
+        }
+      }
+    });
+  });
+
+  $$('[data-list]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.editor[el.dataset.list] = el.value.split(/[\n,]/).map(v => v.trim()).filter(Boolean);
+    });
+  });
+
+  $$('[data-note]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.editor.notes[el.dataset.note] = el.value.split(/[\n,]/).map(v => v.trim()).filter(Boolean);
+    });
+  });
+
+  $$('[data-long]').forEach(el => {
+    el.addEventListener('input', () => {
+      const key = el.dataset.long;
+      state.editor.longevity[key] = el.type === 'number'
+        ? (el.value === '' ? 0 : Number(el.value))
+        : el.value;
+    });
+  });
+}
+
+function bindEditorImages() {
+  bindImageButtons();
+
+  const fileInput = $('#img-file');
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      uploadFiles(Array.from(fileInput.files || []));
+      fileInput.value = '';
+    });
+  }
+
+  const dropzone = $('#dropzone');
+  if (dropzone) {
+    ['dragover', 'dragenter'].forEach(eventName => dropzone.addEventListener(eventName, event => {
+      event.preventDefault();
+      dropzone.classList.add('drag');
+    }));
+    ['dragleave', 'drop'].forEach(eventName => dropzone.addEventListener(eventName, event => {
+      event.preventDefault();
+      dropzone.classList.remove('drag');
+    }));
+    dropzone.addEventListener('drop', event => {
+      const files = Array.from((event.dataTransfer && event.dataTransfer.files) || [])
+        .filter(file => file.type.startsWith('image/'));
+      if (files.length) uploadFiles(files);
+    });
+  }
+
+  const addUrl = $('#img-url-add');
+  if (addUrl) {
+    addUrl.addEventListener('click', () => {
+      const input = $('#img-url');
+      const url = input.value.trim();
+      if (!url) return;
+      state.editor.images.push(url);
+      input.value = '';
+      refreshImages();
+    });
+  }
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      let width = image.naturalWidth || image.width;
+      let height = image.naturalHeight || image.height;
+      const maxSide = 1400;
+      if (width > maxSide || height > maxSide) {
+        const scale = maxSide / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0, width, height);
+
+      let quality = 0.85;
+      let dataUrl = canvas.toDataURL('image/webp', quality);
+      while (dataUrl.length > 1150000 && quality > 0.45) {
+        quality -= 0.1;
+        dataUrl = canvas.toDataURL('image/webp', quality);
+      }
+      if (dataUrl.length > 1150000) {
+        const scale = 0.75;
+        const second = document.createElement('canvas');
+        second.width = Math.round(width * scale);
+        second.height = Math.round(height * scale);
+        second.getContext('2d').drawImage(canvas, 0, 0, second.width, second.height);
+        dataUrl = second.toDataURL('image/webp', 0.7);
+      }
+      URL.revokeObjectURL(url);
+      const match = dataUrl.match(/^data:([^;]+);base64,/);
+      resolve({ dataUrl, mime: match ? match[1] : 'image/webp' });
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not read that image.'));
+    };
+    image.src = url;
+  });
+}
+
+async function uploadFiles(files) {
+  if (!files.length) return;
+  const status = $('#upload-status');
+  for (const file of files) {
+    try {
+      status.textContent = 'Compressing ' + file.name + '…';
+      const compressed = await compressImage(file);
+      status.textContent = 'Uploading ' + file.name + '…';
+      const result = await api('/api/admin/upload', {
+        method: 'POST',
+        body: JSON.stringify({
+          filename: file.name,
+          mime: compressed.mime,
+          data: compressed.dataUrl
+        })
+      });
+      state.editor.images.push(result.url);
+      refreshImages();
+      status.textContent = 'Uploaded ' + file.name + '.';
+    } catch (err) {
+      status.textContent = '';
+      toast(err.message || 'Upload failed', 'error');
+    }
+  }
+  status.textContent = '';
+}
+
+async function saveProduct() {
+  const p = state.editor;
+  if (!String(p.name || '').trim()) { toast('Product name is required.', 'error'); return; }
+  if (!(Number(p.price) > 0)) { toast('Price must be greater than 0.', 'error'); return; }
+
+  const payload = {
+    name: p.name,
+    price: p.price,
+    oldPrice: p.oldPrice,
+    badge: p.badge,
+    size: p.size,
+    inspired: p.inspired,
+    inspiredImage: p.inspiredImage,
+    hoursText: p.hoursText,
+    images: p.images,
+    description: p.description,
+    feelsLike: p.feelsLike,
+    whenToUse: p.whenToUse,
+    notes: p.notes,
+    longevity: p.longevity,
+    stockLimit: p.stockLimit,
+    sold: p.sold,
+    status: p.status,
+    sortOrder: p.sortOrder
+  };
+
+  const buttons = [$('#save-product'), $('#save-product-top')].filter(Boolean);
+  buttons.forEach(btn => { btn.disabled = true; btn.textContent = 'Saving…'; });
+
+  try {
+    if (state.editorIsNew) {
+      await api('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) });
+      toast('Product created.');
+    } else {
+      await api('/api/admin/products/' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify(payload) });
+      toast('Product saved.');
+    }
+    state.products = null;
+    location.hash = '#/products';
+  } catch (err) {
+    buttons.forEach(btn => { btn.disabled = false; });
+    const first = buttons[0];
+    if (first) first.textContent = state.editorIsNew ? 'Create product' : 'Save changes';
+    const second = buttons[1];
+    if (second) second.textContent = state.editorIsNew ? 'Create product' : 'Save changes';
+    toast(err.message, 'error');
+  }
+}
+
+/* =====================================================================
+   INVENTORY
+   ===================================================================== */
+async function renderInventory() {
+  $('#view').innerHTML = loading('Loading inventory…');
+  await ensureProducts(true);
+  if (!state.settings) {
+    try { state.settings = (await api('/api/admin/settings')).settings; }
+    catch (err) { state.settings = {}; }
+  }
+
+  const threshold = Number(state.settings.low_stock_threshold) || 3;
+  const rows = state.products.slice().sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+  const totals = rows.reduce((acc, product) => {
+    const remaining = Math.max(0, (Number(product.stockLimit) || 0) - (Number(product.sold) || 0));
+    acc.limit += Number(product.stockLimit) || 0;
+    acc.sold += Number(product.sold) || 0;
+    acc.remaining += remaining;
+    if (product.status === 'active' && remaining <= 0) acc.out += 1;
+    else if (remaining > 0 && remaining <= threshold) acc.low += 1;
+    return acc;
+  }, { limit: 0, sold: 0, remaining: 0, low: 0, out: 0 });
+
+  setTopActions('<button class="btn ghost small" type="button" id="inventory-refresh">Refresh</button>');
+
+  $('#view').innerHTML =
+    '<div class="kpis">' +
+      kpiCard('Units remaining', num(totals.remaining), null, 'Across all products') +
+      kpiCard('Units sold', num(totals.sold), null, 'Lifetime, from the database') +
+      kpiCard('Low stock', num(totals.low), null, 'At or below ' + threshold + ' left') +
+      kpiCard('Out of stock', num(totals.out), null, 'Visible to customers') +
+    '</div>' +
+    '<div class="notice info" style="margin-bottom:14px">Stock is private. Customers only see a boolean “Out of Stock”. Increasing the limit restocks a product; increasing sold reduces what is available.</div>' +
+    '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
+      '<th>Product</th><th>Status</th><th class="right">Stock limit</th><th class="right">Sold</th><th class="right">Remaining</th><th class="right">Actions</th>' +
+    '</tr></thead><tbody>' +
+      rows.map(product => {
+        const remaining = Math.max(0, (Number(product.stockLimit) || 0) - (Number(product.sold) || 0));
+        const low = remaining > 0 && remaining <= threshold;
+        return '<tr data-row="' + esc(product.id) + '">' +
+          '<td><div class="prod-cell"><img class="thumb" src="' + esc(product.image || 'assets/logo.webp') + '" alt="">' +
+            '<div><b>' + esc(product.name) + '</b><span>' + esc(product.id) + '</span></div></div></td>' +
+          '<td>' + productStatusBadge(product.status) + '</td>' +
+          '<td class="num"><input class="stock-input" style="width:86px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;text-align:right" type="number" min="0" data-stock="' + esc(product.id) + '" value="' + (Number(product.stockLimit) || 0) + '"></td>' +
+          '<td class="num"><input class="stock-input" style="width:86px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;text-align:right" type="number" min="0" data-sold="' + esc(product.id) + '" value="' + (Number(product.sold) || 0) + '"></td>' +
+          '<td class="num"><span class="stock-pill ' + (product.status !== 'active' ? '' : remaining <= 0 ? 'out' : low ? 'low' : '') + '"><span class="dot"></span>' +
+            (remaining <= 0 ? 'Out' : remaining + ' left') + '</span></td>' +
+          '<td><div class="row-actions">' +
+            '<button class="btn ghost small" type="button" data-restock="' + esc(product.id) + '">+5</button>' +
+            '<button class="btn small" type="button" data-save-stock="' + esc(product.id) + '">Save</button>' +
+          '</div></td></tr>';
+      }).join('') +
+    '</tbody></table></div></section>';
+
+  const refresh = $('#inventory-refresh');
+  if (refresh) refresh.addEventListener('click', renderInventory);
+
+  $$('[data-save-stock]').forEach(btn => {
+    btn.addEventListener('click', () => saveStock(btn.dataset.saveStock, btn));
+  });
+
+  $$('[data-restock]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = $('[data-stock="' + btn.dataset.restock + '"]');
+      if (!input) return;
+      input.value = (Number(input.value) || 0) + 5;
+      saveStock(btn.dataset.restock, btn);
+    });
+  });
+}
+
+async function saveStock(id, button) {
+  const stockInput = $('[data-stock="' + id + '"]');
+  const soldInput = $('[data-sold="' + id + '"]');
+  if (!stockInput || !soldInput) return;
+  const original = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Saving…';
+  try {
+    await api('/api/admin/products/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: JSON.stringify({
+        stockLimit: Math.max(0, Number(stockInput.value) || 0),
+        sold: Math.max(0, Number(soldInput.value) || 0)
+      })
+    });
+    toast('Stock updated.');
+    await ensureProducts(true);
+    renderInventory();
+  } catch (err) {
+    button.disabled = false;
+    button.textContent = original;
+    toast(err.message, 'error');
+  }
+}
+
+/* =====================================================================
+   DISCOUNTS
+   ===================================================================== */
+async function renderDiscounts() {
+  $('#view').innerHTML = loading('Loading discounts…');
+  const data = await api('/api/admin/discounts');
+  state.discounts = data.discounts || [];
+  setTopActions('<button class="btn small" type="button" id="new-discount">+ New discount</button>');
+
+  const rows = state.discounts.map(discount => {
+    const badge = discount.live
+      ? '<span class="badge live">Live</span>'
+      : discount.expired
+        ? '<span class="badge off">Expired</span>'
+        : discount.exhausted
+          ? '<span class="badge off">Used up</span>'
+          : '<span class="badge off">Paused</span>';
+    return '<tr>' +
+      '<td><b class="mono">' + esc(discount.code) + '</b></td>' +
+      '<td><b>' + (discount.type === 'percent' ? discount.value + '%' : money(discount.value)) + '</b>' +
+        '<div class="muted tiny">' + (discount.type === 'percent' ? 'Percentage off' : 'Fixed amount off') + '</div></td>' +
+      '<td class="num">' + (discount.minSubtotal ? money(discount.minSubtotal) : '—') + '</td>' +
+      '<td class="num">' + discount.usedCount + (discount.usageLimit ? ' / ' + discount.usageLimit : '') + '</td>' +
+      '<td class="nowrap">' + (discount.expiresAt ? shortDate(discount.expiresAt) : 'No expiry') + '</td>' +
+      '<td>' + badge + '</td>' +
+      '<td><div class="row-actions">' +
+        '<button class="btn ghost small" type="button" data-toggle-discount="' + discount.id + '">' + (discount.active ? 'Pause' : 'Activate') + '</button>' +
+        '<button class="btn ghost small" type="button" data-edit-discount="' + discount.id + '">Edit</button>' +
+        '<button class="btn danger small" type="button" data-delete-discount="' + discount.id + '">Delete</button>' +
+      '</div></td></tr>';
+  }).join('');
+
+  $('#view').innerHTML =
+    '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
+      '<th>Code</th><th>Value</th><th class="right">Minimum order</th><th class="right">Used</th><th>Expires</th><th>Status</th><th class="right">Actions</th>' +
+    '</tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7"><div class="empty">No discount codes yet. Create one to run a promotion.</div></td></tr>') +
+    '</tbody></table></div></section>';
+
+  const createBtn = $('#new-discount');
+  if (createBtn) createBtn.addEventListener('click', () => openDiscountModal(null));
+
+  $$('[data-edit-discount]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const discount = state.discounts.find(item => String(item.id) === btn.dataset.editDiscount);
+      if (discount) openDiscountModal(discount);
+    });
+  });
+
+  $$('[data-toggle-discount]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const discount = state.discounts.find(item => String(item.id) === btn.dataset.toggleDiscount);
+      if (!discount) return;
+      try {
+        await api('/api/admin/discounts/' + discount.id, {
+          method: 'PATCH',
+          body: JSON.stringify({ active: !discount.active })
+        });
+        toast(discount.active ? 'Discount paused.' : 'Discount activated.');
+        renderDiscounts();
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  });
+
+  $$('[data-delete-discount]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const discount = state.discounts.find(item => String(item.id) === btn.dataset.deleteDiscount);
+      if (!discount) return;
+      if (!confirm('Delete the code ' + discount.code + '?')) return;
+      try {
+        await api('/api/admin/discounts/' + discount.id, { method: 'DELETE' });
+        toast('Discount deleted.');
+        renderDiscounts();
+      } catch (err) { toast(err.message, 'error'); }
+    });
+  });
+}
+
+function openDiscountModal(discount) {
+  const isNew = !discount;
+  const d = discount || { code: '', type: 'percent', value: 10, minSubtotal: 0, usageLimit: 0, active: true, expiresAt: '' };
+  openModal(
+    '<div class="modal-head"><h2>' + (isNew ? 'New discount' : 'Edit discount') + '</h2>' +
+      '<p>Codes are validated again at checkout.</p></div>' +
+    '<div class="form-grid">' +
+      '<div class="field"><label>Code</label><input id="d-code" value="' + esc(d.code) + '" placeholder="WELCOME10"></div>' +
+      '<div class="field"><label>Type</label><select id="d-type">' +
+        '<option value="percent"' + (d.type === 'percent' ? ' selected' : '') + '>Percentage off</option>' +
+        '<option value="fixed"' + (d.type === 'fixed' ? ' selected' : '') + '>Fixed amount off</option>' +
+      '</select></div>' +
+      '<div class="field"><label>Value</label><input id="d-value" type="number" min="1" value="' + esc(d.value) + '">' +
+        '<span class="hint">Percent (1–100) or EGP amount.</span></div>' +
+      '<div class="field"><label>Minimum order (EGP)</label><input id="d-min" type="number" min="0" value="' + esc(d.minSubtotal || 0) + '"></div>' +
+      '<div class="field"><label>Usage limit</label><input id="d-usage" type="number" min="0" value="' + esc(d.usageLimit || 0) + '">' +
+        '<span class="hint">0 means unlimited.</span></div>' +
+      '<div class="field"><label>Expires on</label><input id="d-expires" type="date" value="' + esc(d.expiresAt ? String(d.expiresAt).slice(0, 10) : '') + '"></div>' +
+      '<div class="field full"><label>Status</label><select id="d-active">' +
+        '<option value="1"' + (d.active ? ' selected' : '') + '>Active</option>' +
+        '<option value="0"' + (!d.active ? ' selected' : '') + '>Paused</option>' +
+      '</select></div>' +
+    '</div>' +
+    '<div class="modal-actions"><button class="btn ghost" type="button" data-close-modal>Cancel</button>' +
+      '<button class="btn" type="button" id="d-save">' + (isNew ? 'Create discount' : 'Save changes') + '</button></div>'
+  );
+
+  $('#d-save').addEventListener('click', async () => {
+    const code = $('#d-code').value.trim().toUpperCase();
+    const type = $('#d-type').value;
+    const value = Number($('#d-value').value) || 0;
+    const expires = $('#d-expires').value;
+
+    if (!code) { toast('Discount code is required.', 'error'); return; }
+    if (value <= 0) { toast('Value must be greater than 0.', 'error'); return; }
+    if (type === 'percent' && value > 100) { toast('Percentage cannot exceed 100.', 'error'); return; }
+
+    const payload = {
+      code,
+      type,
+      value,
+      minSubtotal: Math.max(0, Number($('#d-min').value) || 0),
+      usageLimit: Math.max(0, Number($('#d-usage').value) || 0),
+      active: $('#d-active').value === '1',
+      expiresAt: expires ? expires + 'T23:59:59.000Z' : ''
+    };
+
+    const btn = $('#d-save');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      if (isNew) await api('/api/admin/discounts', { method: 'POST', body: JSON.stringify(payload) });
+      else await api('/api/admin/discounts/' + d.id, { method: 'PATCH', body: JSON.stringify(payload) });
+      closeModal();
+      toast(isNew ? 'Discount created.' : 'Discount saved.');
+      renderDiscounts();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = isNew ? 'Create discount' : 'Save changes';
+      toast(err.message, 'error');
+    }
+  });
+}
+
+/* =====================================================================
+   CUSTOMERS
+   ===================================================================== */
+async function renderCustomers() {
+  $('#view').innerHTML = loading('Loading customers…');
+  const query = state.customerQuery ? '?q=' + encodeURIComponent(state.customerQuery) : '';
+  const data = await api('/api/admin/customers' + query);
+  state.customers = data.customers || [];
+  setTopActions('<button class="btn ghost small" type="button" id="customers-export">Export CSV</button>');
+
+  const rows = state.customers.map(customer =>
+    '<tr>' +
+      '<td><b>' + esc(customer.name || '—') + '</b><div class="muted tiny">' + esc((customer.address || '').slice(0, 54)) + '</div></td>' +
+      '<td><span class="mono">' + esc(customer.phone) + '</span>' +
+        '<div class="row-actions" style="justify-content:flex-start;margin-top:3px">' +
+          '<button class="btn ghost small" type="button" data-copy="' + esc(customer.phone) + '">Copy</button>' +
+          '<a class="btn ghost small" href="https://wa.me/' + esc(String(customer.phone).replace(/\D/g, '')) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '</div></td>' +
+      '<td class="num">' + customer.orders + '</td>' +
+      '<td class="num nowrap"><b>' + money(customer.spent) + '</b></td>' +
+      '<td class="num nowrap">' + money(customer.averageOrder) + '</td>' +
+      '<td class="nowrap">' + shortDate(customer.lastOrder) + '</td>' +
+      '<td><button class="btn ghost small" type="button" data-customer-orders="' + esc(customer.phone) + '">Orders</button></td>' +
+    '</tr>'
+  ).join('');
+
+  $('#view').innerHTML =
+    '<div class="kpis">' +
+      kpiCard('Customers', num(data.summary.customers), null, 'Unique phone numbers') +
+      kpiCard('Lifetime value', money(data.summary.spent), null, 'All customer orders') +
+      kpiCard('Repeat customers', num(data.summary.repeatCustomers), null, 'More than one order') +
+      kpiCard('Avg. per customer', money(data.summary.customers ? Math.round(data.summary.spent / data.summary.customers) : 0), null, 'Total ÷ customers') +
+    '</div>' +
+    '<div class="toolbar">' +
+      '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
+        '<input id="customer-search" type="search" placeholder="Search name or phone…" value="' + esc(state.customerQuery) + '"></div>' +
+      '<span class="muted tiny">' + state.customers.length + ' customers</span>' +
+    '</div>' +
+    '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
+      '<th>Customer</th><th>Phone</th><th class="right">Orders</th><th class="right">Spent</th><th class="right">Avg. order</th><th>Last order</th><th></th>' +
+    '</tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7"><div class="empty">No customers yet. They appear after the first order.</div></td></tr>') +
+    '</tbody></table></div></section>';
+
+  const search = $('#customer-search');
+  search.addEventListener('input', debounce(() => {
+    state.customerQuery = search.value.trim();
+    renderCustomers();
+  }, 260));
+
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        toast('Phone number copied.');
+      } catch (err) { toast('Could not copy.', 'error'); }
+    });
+  });
+
+  $$('[data-customer-orders]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.orderQuery = btn.dataset.customerOrders;
+      state.orderStatus = 'all';
+      if (state.section === 'orders') renderOrders();
+      else location.hash = '#/orders';
+    });
+  });
+
+  const exportBtn = $('#customers-export');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const rowsCsv = [['Name', 'Phone', 'Address', 'Orders', 'Spent', 'Average order', 'First order', 'Last order']];
+      state.customers.forEach(customer => rowsCsv.push([
+        customer.name, customer.phone, customer.address, customer.orders, customer.spent,
+        customer.averageOrder, customer.firstOrder, customer.lastOrder
+      ]));
+      downloadCsv('glimpse-customers-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
+      toast('Customers exported.');
+    });
+  }
+}
+
+/* =====================================================================
+   ANALYTICS
+   ===================================================================== */
+async function renderAnalytics() {
+  $('#view').innerHTML = loading('Loading analytics…');
+  const data = await api('/api/admin/overview?days=' + state.range);
+  state.overview = data;
+  const t = data.totals;
+  const traffic = data.traffic;
+  const c = data.compare;
+
+  const funnel = [
+    ['Sessions', traffic.sessions],
+    ['Added to cart', traffic.addToCart],
+    ['Checkout started', traffic.checkoutStarts],
+    ['Purchased', traffic.purchases]
+  ];
+  const funnelMax = Math.max(1, ...funnel.map(step => Number(step[1]) || 0));
+
+  const devices = data.devices || {};
+  const deviceTotal = Object.values(devices).reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const deviceRows = ['mobile', 'tablet', 'desktop', 'unknown'].map(key => {
+    const value = Number(devices[key]) || 0;
+    const width = deviceTotal ? Math.round(value / deviceTotal * 100) : 0;
+    return '<div class="list-row"><span class="l-name" style="flex:0 0 80px;text-transform:capitalize">' + key + '</span>' +
+      '<div class="l-wrap"><div class="bar-track"><div class="bar-fill" style="width:' + width + '%"></div></div></div>' +
+      '<span class="l-value">' + value + ' <span class="muted tiny">' + width + '%</span></span></div>';
+  }).join('');
+
+  const events = Object.entries(data.events || {}).sort((a, b) => b[1] - a[1]);
+  const eventRows = events.length ? events.map(([key, value]) =>
+    '<div class="stat-row"><span class="mono tiny">' + esc(key) + '</span><b>' + num(value) + '</b></div>'
+  ).join('') : '<div class="empty">No events tracked yet.</div>';
+
+  const productRows = (data.topProducts || []).map((product, index) =>
+    '<tr><td class="muted">' + (index + 1) + '</td><td><b>' + esc(product.name) + '</b></td>' +
+      '<td class="num">' + num(product.qty) + '</td><td class="num"><b>' + money(product.revenue) + '</b></td></tr>'
+  ).join('') || '<tr><td colspan="4"><div class="empty">No product sales in this range.</div></td></tr>';
+
+  const pageRows = (data.topPages || []).map(page =>
+    '<tr><td class="mono tiny">' + esc(page.page) + '</td><td class="num">' + num(page.views) + '</td><td class="num">' + num(page.visitors) + '</td></tr>'
+  ).join('') || '<tr><td colspan="3"><div class="empty">No page views yet.</div></td></tr>';
+
+  const referrerRows = (data.referrers || []).map(ref =>
+    '<tr><td>' + esc(ref.source) + '</td><td class="num">' + num(ref.views) + '</td><td class="num">' + num(ref.visitors) + '</td></tr>'
+  ).join('') || '<tr><td colspan="3"><div class="empty">No referrer data yet.</div></td></tr>';
+
+  const countryRows = (data.countries || []).map(country =>
+    '<div class="stat-row"><span>' + esc(country.country || 'Unknown') + '</span><b>' + num(country.visitors) + ' visitors</b></div>'
+  ).join('') || '<div class="empty">No country data yet.</div>';
+
+  setTopActions('<a class="btn ghost small" href="#/dashboard">Dashboard</a>');
+
+  $('#view').innerHTML =
+    '<div class="page-actions">' + rangeSeg() + '<button class="btn ghost" type="button" id="analytics-refresh">Refresh</button></div>' +
+    '<div class="kpis">' +
+      kpiCard('Revenue', money(t.revenue), c.revenue, 'Previous ' + state.range + ' days: ' + money(0)) +
+      kpiCard('Orders', num(t.orders), c.orders, num(t.units) + ' units') +
+      kpiCard('Conversion', pct(traffic.conversion), null, 'Orders ÷ sessions') +
+      kpiCard('Average order', money(t.aov), c.aov, 'Revenue ÷ orders') +
+    '</div>' +
+    '<div class="grid-2">' +
+      '<section class="card"><div class="card-head"><h2>Revenue &amp; orders</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#a98753', label: 'Revenue (EGP)' }]) +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Traffic</h2><span class="muted">Sessions &amp; views</span></div>' +
+        chart(data.series, [
+          { key: 'sessions', type: 'line', color: '#1f7a4d', label: 'Sessions' },
+          { key: 'views', type: 'line', color: '#356a9e', label: 'Page views' }
+        ]) +
+      '</section>' +
+    '</div>' +
+    '<div class="grid-2 even">' +
+      '<section class="card"><div class="card-head"><h2>Conversion funnel</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+        '<div class="funnel">' + funnel.map(([label, value]) => {
+          const wide = Math.max(2, Math.round((Number(value) || 0) / funnelMax * 100));
+          return '<div class="funnel-step"><span class="f-label">' + label + '</span>' +
+            '<div class="f-track"><div class="f-fill" style="width:' + wide + '%"></div></div>' +
+            '<span class="f-val">' + num(value) + '</span></div>';
+        }).join('') + '</div>' +
+        '<div class="notice info tiny" style="margin-top:14px">Sessions are unique browsers that viewed a page. Conversion is orders ÷ sessions.</div>' +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Audience</h2><span class="muted">Device &amp; place</span></div>' +
+        deviceRows +
+        '<div style="height:14px"></div>' + countryRows +
+      '</section>' +
+    '</div>' +
+    '<div class="grid-2 even">' +
+      '<section class="card"><div class="card-head"><h2>Top products</h2><span class="muted">By revenue</span></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>#</th><th>Product</th><th class="right">Units</th><th class="right">Revenue</th></tr></thead><tbody>' + productRows + '</tbody></table></div>' +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Top pages</h2><span class="muted">Views &amp; visitors</span></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>Page</th><th class="right">Views</th><th class="right">Visitors</th></tr></thead><tbody>' + pageRows + '</tbody></table></div>' +
+      '</section>' +
+    '</div>' +
+    '<div class="grid-3">' +
+      '<section class="card"><div class="card-head"><h2>Referrers</h2></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>Source</th><th class="right">Views</th><th class="right">Visitors</th></tr></thead><tbody>' + referrerRows + '</tbody></table></div>' +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Behaviour</h2></div>' +
+        '<div class="mini-grid" style="grid-template-columns:1fr 1fr">' +
+          miniCard('Bounce rate', pct(traffic.bounceRate)) +
+          miniCard('Avg. dwell', secondsText(traffic.avgDwell)) +
+          miniCard('Add to cart', num(traffic.addToCart)) +
+          miniCard('Purchases', num(traffic.purchases)) +
+        '</div>' +
+        '<div style="margin-top:12px">' + eventRows + '</div>' +
+      '</section>' +
+      '<section class="card"><div class="card-head"><h2>Order status</h2></div>' +
+        ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(key =>
+          '<div class="stat-row"><span>' + statusBadge(key) + '</span><b>' + num(data.statuses[key]) + '</b></div>'
+        ).join('') +
+      '</section>' +
+    '</div>';
+
+  bindRange(renderAnalytics);
+  const refresh = $('#analytics-refresh');
+  if (refresh) refresh.addEventListener('click', renderAnalytics);
+}
+
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+async function renderSettings() {
+  $('#view').innerHTML = loading('Loading settings…');
+  const data = await api('/api/admin/settings');
+  state.settings = data.settings || {};
+  const s = state.settings;
+  setTopActions('<button class="btn ghost small" type="button" id="settings-signout">Sign out</button>');
+
+  const settingField = (label, key, type, hint) =>
+    '<div class="field"><label>' + esc(label) + '</label>' +
+    '<input type="' + (type || 'text') + '" data-setting="' + key + '" value="' + esc(s[key] == null ? '' : s[key]) + '">' +
+    (hint ? '<span class="hint">' + esc(hint) + '</span>' : '') + '</div>';
+
+  $('#view').innerHTML =
+    '<div class="settings-grid">' +
+      '<section class="card">' +
+        '<div class="section-title"><h2>Store details</h2></div>' +
+        '<div class="form-grid">' +
+          settingField('Store name', 'store_name') +
+          settingField('Store email', 'store_email', 'email') +
+          settingField('Support phone', 'support_phone', 'text') +
+          settingField('Instagram handle', 'instagram', 'text', 'Without the @ if you prefer') +
+          settingField('Currency', 'currency', 'text', 'Used in labels only') +
+          '<div class="field full"><label>Announcement</label>' +
+            '<textarea rows="2" data-setting="announcement" placeholder="Free delivery this week…">' + esc(s.announcement || '') + '</textarea>' +
+            '<span class="hint">Reserved for storefront banners.</span></div>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<div class="section-title"><h2>Shipping &amp; stock</h2></div>' +
+        '<div class="form-grid">' +
+          settingField('Shipping fee (EGP)', 'shipping_fee', 'number') +
+          settingField('Free shipping over (EGP)', 'free_shipping_threshold', 'number', '0 disables free shipping') +
+          settingField('Low stock threshold', 'low_stock_threshold', 'number', 'Dashboard alert level') +
+        '</div>' +
+        '<div class="notice info tiny" style="margin-top:14px">These values are used by the checkout. Shipping is recalculated on the server, so customers cannot change it.</div>' +
+        '<div class="modal-actions" style="border-top:0;padding-top:8px">' +
+          '<button class="btn" type="button" id="save-settings">Save settings</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<div class="section-title"><h2>Admin password</h2></div>' +
+        '<div class="form-grid" style="grid-template-columns:1fr">' +
+          '<div class="field"><label>Current password</label><input type="password" id="pw-current" autocomplete="current-password"></div>' +
+          '<div class="field"><label>New password</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="At least 8 characters"></div>' +
+          '<div class="field"><label>Confirm new password</label><input type="password" id="pw-confirm" autocomplete="new-password"></div>' +
+        '</div>' +
+        '<div class="modal-actions" style="border-top:0;padding-top:8px">' +
+          '<button class="btn" type="button" id="change-password">Change password</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="card">' +
+        '<div class="section-title"><h2>Store access</h2></div>' +
+        '<div class="stat-row"><span>Admin URL</span><b class="mono tiny">/admin.html</b></div>' +
+        '<div class="stat-row"><span>Session length</span><b>7 days</b></div>' +
+        '<div class="stat-row"><span>Lockout</span><b>5 attempts / 15 min</b></div>' +
+        '<div class="stat-row"><span>Stock visibility</span><b>Hidden from customers</b></div>' +
+        '<div class="notice" style="margin-top:14px">Set the <span class="mono">ADMIN_PASSWORD</span> secret in Cloudflare before the first login. It is only used to seed the admin password, then the hashed password lives in D1.</div>' +
+      '</section>' +
+    '</div>' +
+    '<div class="page-actions" style="margin-top:16px">' +
+      '<div class="spacer"></div>' +
+      '<button class="btn" type="button" id="save-settings-bottom">Save settings</button>' +
+    '</div>';
+
+  const collect = () => {
+    const payload = {};
+    $$('[data-setting]').forEach(el => { payload[el.dataset.setting] = el.value; });
+    return payload;
+  };
+
+  const save = async (button) => {
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Saving…';
+    try {
+      await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(collect()) });
+      state.settings = Object.assign({}, state.settings, collect());
+      toast('Settings saved.');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      button.disabled = false;
+      button.textContent = original;
+    }
+  };
+
+  $('#save-settings').addEventListener('click', () => save($('#save-settings')));
+  $('#save-settings-bottom').addEventListener('click', () => save($('#save-settings-bottom')));
+
+  $('#settings-signout').addEventListener('click', signOut);
+
+  $('#change-password').addEventListener('click', async () => {
+    const current = $('#pw-current').value;
+    const next = $('#pw-new').value;
+    const confirmValue = $('#pw-confirm').value;
+    if (!current) { toast('Enter your current password.', 'error'); return; }
+    if (next.length < 8) { toast('New password must be at least 8 characters.', 'error'); return; }
+    if (next !== confirmValue) { toast('New passwords do not match.', 'error'); return; }
+    const btn = $('#change-password');
+    btn.disabled = true;
+    btn.textContent = 'Changing…';
+    try {
+      await api('/api/admin/password', {
+        method: 'POST',
+        body: JSON.stringify({ currentPassword: current, newPassword: next })
+      });
+      $('#pw-current').value = '';
+      $('#pw-new').value = '';
+      $('#pw-confirm').value = '';
+      toast('Password changed.');
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Change password';
+    }
+  });
+}
+
+/* ---------- boot ---------- */
+(async function boot() {
+  try {
+    const res = await fetch('/api/admin/session', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+    const data = await res.json();
+    if (data && data.authenticated) {
+      if (!location.hash) history.replaceState(null, '', '#/dashboard');
+      showApp();
+    } else {
+      showLogin();
+    }
+  } catch (err) {
+    showLogin('Could not reach the server. Check your connection.');
+  }
+})();
+
+
+
+
+</script>
+</body>
+</html>

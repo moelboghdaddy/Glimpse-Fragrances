@@ -1,75 +1,26 @@
 /*
  * Hidden stock tracking shared by the stock + checkout Pages Functions.
- *
- * Counts live only in D1 and are only ever exposed to the owner (Telegram
- * notification). The public stock endpoint returns booleans, never numbers.
+ * Quantities live only in D1 (products table) and are never exposed publicly.
  */
 
-export const STOCK_LIMITS = {
-  'chilled-apple': 9,
-  'bold-and-sweet': 8,
-  'oud-al-ameer': 2,
-  'tropical-chill': 2
-};
-
-export const PRODUCT_NAMES = {
-  'portofino': 'Portofino',
-  'tropical-chill': 'Tropical Chill',
-  'cold-fire': 'Cold Fire',
-  'oud-al-ameer': 'Oud Al-Ameer',
-  'chilled-apple': 'Chilled Apple',
-  'bold-and-sweet': 'Bold & Sweet'
-};
-
-// These two are intentionally not for sale (no stock allocated yet).
-export const ALWAYS_OUT_OF_STOCK = ['portofino', 'cold-fire'];
-
-const TABLE = 'stock_levels';
-
-export async function ensureStockTable(db) {
-  await db.prepare(
-    `CREATE TABLE IF NOT EXISTS ${TABLE} (
-      product_id TEXT PRIMARY KEY,
-      sold INTEGER NOT NULL DEFAULT 0,
-      stock_limit INTEGER NOT NULL
-    )`
-  ).run();
-
-  const seeds = Object.entries(STOCK_LIMITS).map(([id, limit]) =>
-    db.prepare(
-      `INSERT INTO ${TABLE} (product_id, sold, stock_limit)
-       VALUES (?, 0, ?)
-       ON CONFLICT(product_id) DO UPDATE SET stock_limit = excluded.stock_limit`
-    ).bind(id, limit)
-  );
-
-  if (seeds.length) await db.batch(seeds);
-}
-
-export async function getStockRows(db) {
-  const result = await db.prepare(
-    `SELECT product_id, sold, stock_limit FROM ${TABLE}`
-  ).all();
-  return result.results || [];
-}
+import { ensureSchema, stockRows, remainingMap } from './_lib.js';
 
 /* Public-facing booleans only — no quantities ever leave here. */
 export async function getStockStatus(db) {
-  await ensureStockTable(db);
-  const rows = await getStockRows(db);
+  await ensureSchema(db);
+  const rows = await stockRows(db);
 
   const status = {};
-  for (const id of Object.keys(PRODUCT_NAMES)) status[id] = true;
-  for (const id of ALWAYS_OUT_OF_STOCK) status[id] = false;
-
   for (const row of rows) {
-    if (row.product_id in status) {
-      status[row.product_id] = Number(row.sold) < Number(row.stock_limit);
-    }
+    if (row.status !== 'active') continue;
+    status[row.id] = Number(row.stock_limit) > 0 && Number(row.sold) < Number(row.stock_limit);
   }
-
-  for (const id of ALWAYS_OUT_OF_STOCK) status[id] = false;
   return status;
+}
+
+export async function getStockRows(db) {
+  await ensureSchema(db);
+  return stockRows(db);
 }
 
 /*
@@ -78,60 +29,70 @@ export async function getStockStatus(db) {
  * Quantities are never included in the failure payload.
  */
 export async function reserveStock(db, lines) {
-  const blocked = lines.filter((line) => ALWAYS_OUT_OF_STOCK.includes(line.id));
-  if (blocked.length) {
-    return {
-      ok: false,
-      outOfStock: blocked.map((line) => ({
-        id: line.id,
-        name: PRODUCT_NAMES[line.id] || line.id
-      }))
-    };
+  await ensureSchema(db);
+
+  const rows = await stockRows(db);
+  const byId = new Map(rows.map(row => [row.id, row]));
+
+  const blocked = [];
+  for (const line of lines) {
+    const row = byId.get(line.id);
+    if (!row || row.status !== 'active' || Number(row.stock_limit) <= 0) {
+      blocked.push({ id: line.id, name: row ? row.name : line.id });
+    }
   }
+  if (blocked.length) return { ok: false, outOfStock: blocked };
 
-  const tracked = lines.filter((line) => STOCK_LIMITS[line.id] && line.qty > 0);
-  if (!tracked.length) return { ok: true };
-
-  await ensureStockTable(db);
-
-  const updates = tracked.map((line) =>
+  const updates = lines.map((line) =>
     db.prepare(
-      `UPDATE ${TABLE}
-       SET sold = sold + ?
-       WHERE product_id = ? AND sold + ? <= stock_limit`
-    ).bind(line.qty, line.id, line.qty)
+      `UPDATE products
+       SET sold = sold + ?, updated_at = ?
+       WHERE id = ? AND status = 'active' AND sold + ? <= stock_limit`
+    ).bind(line.qty, new Date().toISOString(), line.id, line.qty)
   );
 
   const results = await db.batch(updates);
 
   const failed = [];
   const applied = [];
-  for (let i = 0; i < tracked.length; i++) {
+  for (let i = 0; i < lines.length; i++) {
     const changes = Number(
       results[i] && (results[i].meta ? results[i].meta.changes : results[i].changes)
     ) || 0;
-    if (changes > 0) applied.push(tracked[i]);
-    else failed.push(tracked[i]);
+    if (changes > 0) applied.push(lines[i]);
+    else failed.push(lines[i]);
   }
 
   if (failed.length) {
-    // Undo any lines that were reserved before the failing one so a partial
-    // multi-item order never eats stock.
     const undo = applied.map((line) =>
-      db.prepare(
-        `UPDATE ${TABLE} SET sold = sold - ? WHERE product_id = ?`
-      ).bind(line.qty, line.id)
+      db.prepare('UPDATE products SET sold = sold - ? WHERE id = ?').bind(line.qty, line.id)
     );
     if (undo.length) await db.batch(undo);
 
     return {
       ok: false,
-      outOfStock: failed.map((line) => ({
-        id: line.id,
-        name: PRODUCT_NAMES[line.id] || line.id
-      }))
+      outOfStock: failed.map((line) => {
+        const row = byId.get(line.id);
+        return { id: line.id, name: row ? row.name : line.id };
+      })
     };
   }
 
   return { ok: true };
+}
+
+export async function releaseStock(db, lines) {
+  if (!lines.length) return;
+  await ensureSchema(db);
+  await db.batch(
+    lines.map((line) =>
+      db.prepare('UPDATE products SET sold = MAX(0, sold - ?), updated_at = ? WHERE id = ?')
+        .bind(line.qty, new Date().toISOString(), line.id)
+    )
+  );
+}
+
+export async function getRemaining(db) {
+  const rows = await getStockRows(db);
+  return remainingMap(rows);
 }

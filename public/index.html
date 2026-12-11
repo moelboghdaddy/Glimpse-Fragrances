@@ -1824,13 +1824,13 @@
           </div>
           <div class="inspired">
             <span>Inspired by Louis Vuitton Pacific Chill</span>
-            <img class="inspired-thumb" src="assets/originals/pacific-chill.jpg" alt="Louis Vuitton Pacific Chill bottle" data-inspire-zoom data-name="Louis Vuitton Pacific Chill" />
+            <img class="inspired-thumb" src="assets/originals/pacific-chill.webp" alt="Louis Vuitton Pacific Chill bottle" data-inspire-zoom data-name="Louis Vuitton Pacific Chill" />
           </div>
           <span class="hours-badge">LASTS 10+ HRS On Clothes</span>
         </a>
         <a href="product.html?id=oud-al-ameer" class="product-card reveal">
           <div class="product-photo swap-img-wrap">
-            <img class="swap-base" src="assets/Oud Al-Ameer.png" alt="Oud Al-Ameer perfume bottle">
+            <img class="swap-base" src="assets/Oud Al-Ameer.webp" alt="Oud Al-Ameer perfume bottle">
           </div>
           <div class="rating"><span class="unisex-badge">Unisex</span></div>
           <h3>Oud Al-Ameer</h3>
@@ -1840,13 +1840,13 @@
           </div>
           <div class="inspired">
             <span>Inspired by Maison Crivelli Oud Maracujá</span>
-            <img class="inspired-thumb" src="assets/originals/oud-maracuja.jpg" alt="Maison Crivelli Oud Maracujá bottle" data-inspire-zoom data-name="Maison Crivelli Oud Maracujá" />
+            <img class="inspired-thumb" src="assets/originals/oud-maracuja.webp" alt="Maison Crivelli Oud Maracujá bottle" data-inspire-zoom data-name="Maison Crivelli Oud Maracujá" />
           </div>
           <span class="hours-badge">LASTS 48+ HRS On Clothes</span>
         </a>
         <a href="product.html?id=chilled-apple" class="product-card reveal">
           <div class="product-photo swap-img-wrap">
-            <img class="swap-base" src="assets/Chilled Apple.png?v=2" alt="Chilled Apple perfume bottle">
+            <img class="swap-base" src="assets/Chilled Apple.webp?v=3" alt="Chilled Apple perfume bottle">
           </div>
           <div class="rating"><span class="unisex-badge">Unisex</span></div>
           <h3>Chilled Apple</h3>
@@ -1856,13 +1856,13 @@
           </div>
           <div class="inspired">
             <span>Inspired by KILIAN PARIS Apple Brandy on the Rocks</span>
-            <img class="inspired-thumb" src="assets/originals/apple-brandy.jpg" alt="KILIAN PARIS Apple Brandy on the Rocks bottle" data-inspire-zoom data-name="KILIAN PARIS Apple Brandy on the Rocks" />
+            <img class="inspired-thumb" src="assets/originals/apple-brandy.webp" alt="KILIAN PARIS Apple Brandy on the Rocks bottle" data-inspire-zoom data-name="KILIAN PARIS Apple Brandy on the Rocks" />
           </div>
           <span class="hours-badge">LASTS 10+ HRS On Clothes</span>
         </a>
         <a href="product.html?id=bold-and-sweet" class="product-card reveal">
           <div class="product-photo swap-img-wrap">
-            <img class="swap-base" src="assets/Bold &amp; Sweet.png?v=2" alt="Bold &amp; Sweet perfume bottle">
+            <img class="swap-base" src="assets/Bold &amp; Sweet.webp?v=3" alt="Bold &amp; Sweet perfume bottle">
           </div>
           <div class="rating"><span class="unisex-badge">Unisex</span></div>
           <h3>Bold &amp; Sweet</h3>
@@ -1872,7 +1872,7 @@
           </div>
           <div class="inspired">
             <span>Inspired by Parfums de Marly Althaïr</span>
-            <img class="inspired-thumb" src="assets/originals/althair.jpg" alt="Parfums de Marly Althaïr bottle" data-inspire-zoom data-name="Parfums de Marly Althaïr" />
+            <img class="inspired-thumb" src="assets/originals/althair.webp" alt="Parfums de Marly Althaïr bottle" data-inspire-zoom data-name="Parfums de Marly Althaïr" />
           </div>
           <span class="hours-badge">LASTS 24+ HRS On Clothes</span>
         </a>
@@ -1889,7 +1889,7 @@
           </div>
           <div class="inspired">
             <span>Inspired by Louis Vuitton Imagination</span>
-            <img class="inspired-thumb" src="assets/originals/imagination.jpg" alt="Louis Vuitton Imagination bottle" data-inspire-zoom data-name="Louis Vuitton Imagination" />
+            <img class="inspired-thumb" src="assets/originals/imagination.webp" alt="Louis Vuitton Imagination bottle" data-inspire-zoom data-name="Louis Vuitton Imagination" />
           </div>
           <span class="hours-badge">LASTS 10+ HRS On Clothes</span>
         </a>
@@ -1906,7 +1906,7 @@
           </div>
           <div class="inspired">
             <span>Inspired by Bvlgari Tygar</span>
-            <img class="inspired-thumb" src="assets/originals/tygar.jpg" alt="Bvlgari Tygar bottle" data-inspire-zoom data-name="Bvlgari Tygar" />
+            <img class="inspired-thumb" src="assets/originals/tygar.webp" alt="Bvlgari Tygar bottle" data-inspire-zoom data-name="Bvlgari Tygar" />
           </div>
           <span class="hours-badge">LASTS 48+ HRS On Clothes</span>
         </a>
@@ -1953,7 +1953,54 @@
   <script src="assets/inspired-zoom.js"></script>
   <script src="assets/stock.js"></script>
   <script src="/tracker.js"></script>
+  <script src="/api/products?format=js"></script>
   <script>
+    /* Live catalogue from D1. If the API is unavailable the static cards below stay. */
+    (function renderLiveProducts() {
+      var data = window.GLIMPSE_PRODUCTS;
+      var order = window.GLIMPSE_PRODUCT_ORDER;
+      if (!data || !Array.isArray(order)) return;
+      var grid = document.querySelector('.products');
+      if (!grid) return;
+
+      if (!order.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#8a7f73;padding:24px 0">New fragrances are on the way.</p>';
+        return;
+      }
+
+      function h(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      var html = order.map(function (id) {
+        var p = data[id];
+        if (!p) return '';
+        var inStock = p.inStock !== false;
+        var inspiredName = String(p.inspired || '').replace(/^Inspired by\s+/i, '');
+        var image = p.image || 'assets/logo.webp';
+        return '<a href="product.html?id=' + encodeURIComponent(p.id) + '" class="product-card reveal' + (inStock ? '' : ' out-of-stock') + '">' +
+          (inStock ? '' : '<span class="oos-badge">Out of Stock</span>') +
+          '<div class="product-photo swap-img-wrap">' +
+            '<img class="swap-base" src="' + h(image) + '" alt="' + h(p.name) + ' perfume bottle">' +
+          '</div>' +
+          '<div class="rating"><span class="unisex-badge">' + h(p.badge || 'Unisex') + '</span></div>' +
+          '<h3>' + h(p.name) + '</h3>' +
+          '<div class="price-row">' +
+            '<span class="price-now">' + h(p.priceText || (p.price + ' EGP')) + '</span>' +
+            (p.oldPriceText ? '<span class="price-was">' + h(p.oldPriceText) + '</span>' : '') +
+          '</div>' +
+          (p.inspired ? '<div class="inspired"><span>' + h(p.inspired) + '</span>' +
+            (p.inspiredImage ? '<img class="inspired-thumb" src="' + h(p.inspiredImage) + '" alt="' + h(inspiredName) + ' bottle" data-inspire-zoom data-name="' + h(inspiredName) + '" />' : '') +
+          '</div>' : '') +
+          (p.hoursText ? '<span class="hours-badge">' + h(p.hoursText) + '</span>' : '') +
+        '</a>';
+      }).join('');
+
+      if (html) grid.innerHTML = html;
+    })();
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { threshold: 0.15 });
