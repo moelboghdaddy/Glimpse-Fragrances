@@ -676,13 +676,13 @@
         width: 18px;
         height: 18px;
         flex-shrink: 0;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
       }
 
       .note-icon svg {
         width: 100%;
         height: 100%;
         display: block;
-        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.28));
       }
 
       /* ---------- FULL-WIDTH PRODUCT COPY ---------- */
@@ -2005,380 +2005,414 @@
       fillChips('when-to-use', p.whenToUse);
 
       const NOTE_ICONS = {
-        lemon: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        lemon: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="nLemon" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFFBD1"/><stop offset=".42" stop-color="#FFE04A"/><stop offset=".78" stop-color="#F0B400"/><stop offset="1" stop-color="#C98A00"/>
+            <linearGradient id="niLemonBody" x1="0" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#FFFBD8"/><stop offset=".33" stop-color="#FFE45C"/><stop offset=".7" stop-color="#F2B400"/><stop offset="1" stop-color="#BE7F00"/>
             </linearGradient>
-            <linearGradient id="nLemonLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#A4DE62"/><stop offset="1" stop-color="#2F7A2E"/>
+            <radialGradient id="niLemonShine" cx=".32" cy=".26" r=".62">
+              <stop offset="0" stop-color="#FFFEF2" stop-opacity=".95"/><stop offset="1" stop-color="#FFFEF2" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="niLemonLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A6E070"/><stop offset="1" stop-color="#2F7A34"/>
             </linearGradient>
           </defs>
-          <g transform="rotate(-16 12 12)">
-            <path d="M12 5.6c4.6 0 8.1 2.9 8.1 6.5s-3.5 6.5-8.1 6.5S3.9 15.7 3.9 12.1 7.4 5.6 12 5.6Z" fill="url(#nLemon)"/>
-            <path d="M3.9 10.5c-.9-.4-1.7-1-2.2-1.7.9-.4 1.9-.4 2.8 0M20.1 13.6c.9.4 1.7 1 2.2 1.7-.9.4-1.9.4-2.8 0" fill="#E9B400"/>
-            <path d="M5.5 15.6c1.9 1.6 4.2 2.4 6.7 2.4 3.2 0 6-1.2 7.5-3.1-1.2 2.7-4 4.5-7.5 4.5-2.7 0-5.2-1.4-6.7-3.8Z" fill="#B77900" opacity=".35"/>
-            <ellipse cx="8.7" cy="9.4" rx="2.6" ry="1.5" fill="#FFFCE6" opacity=".7" transform="rotate(-24 8.7 9.4)"/>
-            <g fill="#D69C00" opacity=".4">
-              <circle cx="8" cy="13.2" r=".35"/><circle cx="10.4" cy="14.7" r=".3"/><circle cx="13" cy="15.1" r=".35"/><circle cx="15.4" cy="14.2" r=".3"/><circle cx="16.6" cy="11.9" r=".35"/><circle cx="11.4" cy="9.4" r=".3"/><circle cx="14.3" cy="9.9" r=".3"/><circle cx="17.3" cy="9.4" r=".28"/>
+          <g transform="rotate(-16 16 16)">
+            <ellipse cx="16" cy="17.4" rx="9.7" ry="6.9" fill="url(#niLemonBody)" stroke="#B37C00" stroke-width=".5" stroke-opacity=".5"/>
+            <path d="M6.5 15.2c-1.5-.3-2.6-.9-3.3-1.8 1.4-.5 2.9-.4 4.2.3M25.5 19.6c1.5.3 2.6.9 3.3 1.8-1.4.5-2.9.4-4.2-.3" fill="#EFC23A"/>
+            <ellipse cx="12.2" cy="14.4" rx="2.7" ry="4.2" fill="url(#niLemonShine)" transform="rotate(-22 12.2 14.4)"/>
+            <g fill="#A86F00" opacity=".2">
+              <circle cx="13.4" cy="20.2" r=".34"/><circle cx="17.6" cy="19" r=".3"/><circle cx="21.2" cy="16.8" r=".3"/>
+              <circle cx="10.2" cy="19.2" r=".28"/><circle cx="16" cy="22" r=".3"/><circle cx="22.6" cy="14.6" r=".26"/>
             </g>
           </g>
-          <path d="M16.6 6.1c.6-1.6 1.9-2.8 3.6-3.3.2 1.8-.6 3.3-2.2 4.3" fill="url(#nLemonLeaf)"/>
-          <path d="M16.7 6.2c1.1-.9 2.1-1.5 3.4-1.8" stroke="#256B22" stroke-width=".6" fill="none" opacity=".6"/>
+          <path d="M17.4 9.4c.2-2.1 1.5-3.6 3.6-4.4.4 2.1-.4 3.8-2.2 4.9Z" fill="url(#niLemonLeaf)" stroke="#2C6B2E" stroke-width=".4"/>
+          <path d="M18.4 9.5c.8-1.5 1.9-2.5 3.1-3.1" fill="none" stroke="#2C6B2E" stroke-width=".4" opacity=".65"/>
         </svg>`,
-        orange: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        orange: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="nOrange" cx="34%" cy="28%" r="78%">
-              <stop offset="0" stop-color="#FFE0AE"/><stop offset=".38" stop-color="#FFAE3A"/><stop offset=".78" stop-color="#F07C00"/><stop offset="1" stop-color="#C25100"/>
+            <radialGradient id="niOrangeBody" cx=".33" cy=".28" r=".8">
+              <stop offset="0" stop-color="#FFD995"/><stop offset=".42" stop-color="#FF9F1F"/><stop offset=".78" stop-color="#F06A00"/><stop offset="1" stop-color="#B03E00"/>
             </radialGradient>
-            <linearGradient id="nOrangeLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#9AD65A"/><stop offset="1" stop-color="#2F7A2E"/>
+            <linearGradient id="niOrangeLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8FD35A"/><stop offset="1" stop-color="#2E6E30"/>
             </linearGradient>
           </defs>
-          <circle cx="12" cy="13.2" r="7.6" fill="url(#nOrange)"/>
-          <path d="M4.9 16.8c1.8 2.1 4.3 3.3 7.1 3.3 3.4 0 6.3-1.4 7.7-3.6-1 2.8-4 4.8-7.7 4.8-2.9 0-5.5-1.7-7.1-4.5Z" fill="#B34A00" opacity=".35"/>
-          <g fill="#C96A00" opacity=".32">
-            <circle cx="8.4" cy="11" r=".3"/><circle cx="10.2" cy="12.6" r=".28"/><circle cx="12.6" cy="11.4" r=".3"/><circle cx="14.8" cy="12.9" r=".28"/><circle cx="16.4" cy="10.8" r=".3"/><circle cx="9.6" cy="14.8" r=".3"/><circle cx="12" cy="15.6" r=".28"/><circle cx="14.6" cy="15.2" r=".3"/><circle cx="16.2" cy="14.2" r=".28"/><circle cx="7.8" cy="13.4" r=".28"/><circle cx="11.4" cy="9.4" r=".28"/><circle cx="13.8" cy="10" r=".28"/>
+          <ellipse cx="16" cy="26.4" rx="7.2" ry="1.5" fill="#B03E00" opacity=".16"/>
+          <circle cx="16" cy="17.4" r="8.7" fill="url(#niOrangeBody)"/>
+          <path d="M16 8.9c0-1.7.8-2.9 2.3-3.6" fill="none" stroke="#6B3A12" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M17.6 6c1.6-1 3.2-1 4.6-.2-1 1.5-2.5 2.1-4.2 1.7Z" fill="url(#niOrangeLeaf)" stroke="#2E6E30" stroke-width=".35"/>
+          <g fill="#C95000" opacity=".22">
+            <circle cx="12.2" cy="14.6" r=".3"/><circle cx="15" cy="12.6" r=".28"/><circle cx="19.4" cy="13.4" r=".3"/>
+            <circle cx="21.6" cy="16.6" r=".28"/><circle cx="11.8" cy="18.8" r=".3"/><circle cx="14.6" cy="21.4" r=".28"/>
+            <circle cx="19.2" cy="21.8" r=".3"/><circle cx="22.2" cy="20" r=".26"/><circle cx="17.4" cy="17.8" r=".24"/>
           </g>
-          <ellipse cx="8.8" cy="9.6" rx="2.5" ry="1.6" fill="#FFEFD2" opacity=".65" transform="rotate(-28 8.8 9.6)"/>
-          <path d="M12 5.7c-.1-1.6 1-2.9 2.7-3.3" stroke="#4A6620" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-          <path d="M13.6 3.1c1.4-1 3.1-1.1 4.5-.3-1 1.3-2.5 1.8-4.1 1.4" fill="url(#nOrangeLeaf)"/>
+          <ellipse cx="12.4" cy="13.2" rx="2.1" ry="1.3" fill="#FFF4DE" opacity=".55" transform="rotate(-36 12.4 13.2)"/>
         </svg>`,
-        blossom: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        blossom: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="nBlossom" cx="45%" cy="38%" r="72%">
-              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFF8E7"/><stop offset="1" stop-color="#F1D6A2"/>
+            <radialGradient id="niBlossomPetal" cx=".36" cy=".3" r=".78">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFE9EC"/><stop offset="1" stop-color="#F2B6C2"/>
             </radialGradient>
-          </defs>
-          <g fill="url(#nBlossom)" stroke="#E8C68C" stroke-width=".45">
-            <ellipse cx="12" cy="7.1" rx="2.9" ry="3.9"/>
-            <ellipse cx="12" cy="16.9" rx="2.9" ry="3.9"/>
-            <ellipse cx="7.1" cy="12" rx="3.9" ry="2.9"/>
-            <ellipse cx="16.9" cy="12" rx="3.9" ry="2.9"/>
-            <ellipse cx="8.5" cy="8.5" rx="2.7" ry="3.5" transform="rotate(45 8.5 8.5)"/>
-            <ellipse cx="15.5" cy="15.5" rx="2.7" ry="3.5" transform="rotate(45 15.5 15.5)"/>
-            <ellipse cx="15.5" cy="8.5" rx="2.7" ry="3.5" transform="rotate(-45 15.5 8.5)"/>
-            <ellipse cx="8.5" cy="15.5" rx="2.7" ry="3.5" transform="rotate(-45 8.5 15.5)"/>
-          </g>
-          <g fill="#F6C0B8" opacity=".4">
-            <ellipse cx="12" cy="9.6" rx="1.7" ry="1.1"/><ellipse cx="12" cy="14.4" rx="1.7" ry="1.1"/>
-            <ellipse cx="9.6" cy="12" rx="1.1" ry="1.7"/><ellipse cx="14.4" cy="12" rx="1.1" ry="1.7"/>
-          </g>
-          <circle cx="12" cy="12" r="1.9" fill="#F0A62F"/>
-          <g fill="#C97C12">
-            <circle cx="12" cy="10.7" r=".4"/><circle cx="10.9" cy="11.7" r=".4"/><circle cx="13.1" cy="11.7" r=".4"/><circle cx="11.4" cy="13" r=".4"/><circle cx="12.6" cy="13" r=".4"/>
-          </g>
-        </svg>`,
-        pineapple: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nPineBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFE884"/><stop offset=".5" stop-color="#F5B904"/><stop offset="1" stop-color="#C98A00"/>
-            </linearGradient>
-            <linearGradient id="nPineLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#9AD65A"/><stop offset="1" stop-color="#2F7A2E"/>
-            </linearGradient>
-            <clipPath id="nPineClip"><path d="M12 7.9c3.5 0 6 3.1 6 7 0 3.9-2.6 6.4-6 6.4S6 18.8 6 14.9c0-3.9 2.5-7 6-7Z"/></clipPath>
-          </defs>
-          <path d="M12 8.2C11 5.9 9.3 4.2 7.2 3.3c.3 2.6 1.8 4.6 3.9 5.4Z" fill="url(#nPineLeaf)"/>
-          <path d="M12 8.2c0-2.6.8-4.7 2.4-6.3.9 2.5.4 4.8-1.2 6.4Z" fill="url(#nPineLeaf)"/>
-          <path d="M12.2 8.2c1.4-2 3.4-3.3 5.6-3.8-.6 2.6-2.4 4.3-4.6 4.7Z" fill="url(#nPineLeaf)"/>
-          <path d="M11.8 8.2C10.4 6.2 8.4 4.9 6.2 4.4c.6 2.6 2.4 4.3 4.6 4.7Z" fill="url(#nPineLeaf)" opacity=".85"/>
-          <path d="M12 7.9c3.5 0 6 3.1 6 7 0 3.9-2.6 6.4-6 6.4S6 18.8 6 14.9c0-3.9 2.5-7 6-7Z" fill="url(#nPineBody)"/>
-          <g clip-path="url(#nPineClip)" stroke="#A86A00" stroke-width=".5" opacity=".4">
-            <path d="M0 4 24 20M0 10 24 26M0 -2 24 14M0 16 24 32M-6 8 6 0M18 26 30 18"/>
-            <path d="M24 4 0 20M24 10 0 26M24 -2 0 14M24 16 0 32"/>
-          </g>
-          <g clip-path="url(#nPineClip)" fill="#A86A00" opacity=".35">
-            <circle cx="8" cy="10" r=".4"/><circle cx="12" cy="10.6" r=".4"/><circle cx="16" cy="10" r=".4"/><circle cx="10" cy="13" r=".4"/><circle cx="14" cy="13" r=".4"/><circle cx="8" cy="16" r=".4"/><circle cx="12" cy="16.6" r=".4"/><circle cx="16" cy="16" r=".4"/><circle cx="10" cy="19" r=".4"/><circle cx="14" cy="19" r=".4"/>
-          </g>
-          <ellipse cx="9.6" cy="10.6" rx="1.8" ry="1.3" fill="#FFF6C9" opacity=".4" transform="rotate(-30 9.6 10.6)"/>
-          <path d="M7.4 18.6c.8 1.2 2 2 3.4 2.2-1.7.4-3.3-.4-4.2-1.7Z" fill="#A86A00" opacity=".3"/>
-        </svg>`,
-        apple: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nApple" cx="33%" cy="26%" r="82%">
-              <stop offset="0" stop-color="#FF9A8F"/><stop offset=".45" stop-color="#E23B32"/><stop offset=".8" stop-color="#B01E1E"/><stop offset="1" stop-color="#7A1010"/>
+            <radialGradient id="niBlossomCore" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#FFE29A"/><stop offset=".55" stop-color="#F3B44F"/><stop offset="1" stop-color="#C87A14"/>
             </radialGradient>
-            <linearGradient id="nAppleLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#96D45A"/><stop offset="1" stop-color="#2F7A2E"/>
+            <linearGradient id="niBlossomLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9BD465"/><stop offset="1" stop-color="#2F6E33"/>
             </linearGradient>
           </defs>
-          <path d="M12 8.2c-.7-.9-1.9-1.5-3.2-1.4-2.7.2-4.4 2.4-4.3 5.2.1 3.3 2.4 7.9 5.1 8.5.8.2 1.2-.3 1.7-.3h1.4c.5 0 .9.5 1.7.3 2.7-.6 5-5.2 5.1-8.5.1-2.8-1.6-5-4.3-5.2-1.3-.1-2.5.5-3.2 1.4Z" fill="url(#nApple)"/>
-          <path d="M4.9 15.4c.5 2.3 2.1 4.1 4.2 4.6-2.4.3-4.6-1.3-5.3-3.5Z" fill="#6B0C0C" opacity=".4"/>
-          <ellipse cx="8.6" cy="9.9" rx="1.7" ry="2.7" fill="#FFC8C2" opacity=".5" transform="rotate(-24 8.6 9.9)"/>
-          <path d="M15.4 9.2c.6 2.3.5 4.6-.3 6.9M13.8 10c.4 1.7.3 3.4-.2 5" stroke="#8E1616" stroke-width=".5" opacity=".4" fill="none"/>
-          <path d="M12 8.1c-.2-2 .2-3.7 1.3-5" stroke="#5A3A1A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          <path d="M13.2 3.2c1.3-1 2.9-1.1 4.2-.3-.9 1.3-2.4 1.8-4 1.4" fill="url(#nAppleLeaf)"/>
-          <path d="M13.4 3.3c1.1-.6 2.2-.9 3.3-.8" stroke="#256B22" stroke-width=".5" fill="none" opacity=".6"/>
-        </svg>`,
-        berries: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nBerry" cx="32%" cy="28%" r="80%">
-              <stop offset="0" stop-color="#A974D6"/><stop offset=".45" stop-color="#6E2E9E"/><stop offset=".8" stop-color="#411368"/><stop offset="1" stop-color="#210538"/>
-            </radialGradient>
-            <linearGradient id="nBerryLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#96D45A"/><stop offset="1" stop-color="#2F7A2E"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 3.4v4.3M12 7.4c-1.4-1.3-3-2.1-4.8-2.3M12 7.4c1.4-1.3 3-2.1 4.8-2.3" stroke="#3E6B2A" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-          <path d="M13.6 4.1c1.2-1 2.7-1.2 4-.5-.8 1.3-2.2 1.9-3.8 1.5" fill="url(#nBerryLeaf)"/>
-          <circle cx="7.9" cy="12" r="3.3" fill="url(#nBerry)"/>
-          <circle cx="16.1" cy="12" r="3.3" fill="url(#nBerry)"/>
-          <circle cx="12" cy="16.6" r="3.5" fill="url(#nBerry)"/>
-          <circle cx="12" cy="10.2" r="2.7" fill="url(#nBerry)"/>
-          <g fill="#D4B0EC" opacity=".55">
-            <ellipse cx="6.9" cy="10.9" rx=".9" ry="1.3" transform="rotate(-25 6.9 10.9)"/>
-            <ellipse cx="15.1" cy="10.9" rx=".9" ry="1.3" transform="rotate(-25 15.1 10.9)"/>
-            <ellipse cx="10.9" cy="15.4" rx=".9" ry="1.3" transform="rotate(-25 10.9 15.4)"/>
-            <ellipse cx="11.1" cy="9.2" rx=".7" ry="1" transform="rotate(-25 11.1 9.2)"/>
-          </g>
-          <g fill="#8A5A2A" opacity=".55">
-            <circle cx="11.2" cy="19.2" r=".45"/><circle cx="12.6" cy="19.4" r=".45"/><circle cx="12" cy="18.4" r=".4"/>
-          </g>
-        </svg>`,
-        fig: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nFig" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#A56BBE"/><stop offset=".5" stop-color="#6B2E85"/><stop offset="1" stop-color="#330C46"/>
-            </linearGradient>
-            <linearGradient id="nFigLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#96D45A"/><stop offset="1" stop-color="#2F7A2E"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 4.6c3.3 0 6.1 3 6.1 7.2 0 4.8-2.9 8.4-6.1 8.4s-6.1-3.6-6.1-8.4c0-4.2 2.8-7.2 6.1-7.2Z" fill="url(#nFig)"/>
-          <path d="M12 5.4v14.4M9.4 7.4c-.7 4.1-.6 8.2.3 12M14.6 7.4c.7 4.1.6 8.2-.3 12M10.6 6.2c-.4 4.4-.3 8.9.2 13.2" stroke="#C79AD8" stroke-width=".5" opacity=".4" fill="none"/>
-          <path d="M4.2 16.2c1.5 2.4 4.2 4 6.6 4 2.7 0 5.2-1.5 6.8-3.9-1 2.9-3.6 4.8-6.8 4.8-2.8 0-5.4-1.9-6.6-4.9Z" fill="#240731" opacity=".45"/>
-          <ellipse cx="9.6" cy="9.2" rx="1.2" ry="2.1" fill="#E4C4F0" opacity=".35" transform="rotate(-20 9.6 9.2)"/>
-          <path d="M12 4.8c.1-1.4.9-2.5 2.3-3.1" stroke="#3E6B2A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M13.4 2c1.2-.9 2.7-1 4-.3-.9 1.2-2.2 1.7-3.7 1.4" fill="url(#nFigLeaf)"/>
-          <path d="M12 19.8c.3.7.9 1.2 1.7 1.4" stroke="#8A5A2A" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".6"/>
-        </svg>`,
-        peach: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nPeach" cx="33%" cy="27%" r="82%">
-              <stop offset="0" stop-color="#FFE9C9"/><stop offset=".38" stop-color="#FFC08A"/><stop offset=".7" stop-color="#FF9455"/><stop offset="1" stop-color="#D95F27"/>
-            </radialGradient>
-            <linearGradient id="nPeachLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#96D45A"/><stop offset="1" stop-color="#2F7A2E"/>
-            </linearGradient>
-          </defs>
-          <path d="M12 8.1c-1.9-1.7-5-1.4-6.2.8-1.4 2.5 0 6.1 1.9 8 1.3 1.3 2.9 2.1 4.3 2.1s3-.8 4.3-2.1c1.9-1.9 3.3-5.5 1.9-8-1.2-2.2-4.3-2.5-6.2-.8Z" fill="url(#nPeach)"/>
-          <path d="M12 8.2c-.5 3.4-.5 6.9.1 10.4" stroke="#D9773F" stroke-width=".9" opacity=".55" fill="none"/>
-          <path d="M4.9 14.4c.7 2.3 2.6 4.2 4.9 4.6-2.6.2-5-1.6-5.7-3.9Z" fill="#C25A2A" opacity=".3"/>
-          <ellipse cx="9.3" cy="9.9" rx="1.5" ry="2.3" fill="#FFF4E4" opacity=".5" transform="rotate(-25 9.3 9.9)"/>
-          <path d="M12 8c-.1-1.7.7-3.1 2.1-3.9" stroke="#4E7A2B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M13.3 3.3c1.3-.9 2.8-1 4.1-.3-.9 1.2-2.2 1.8-3.7 1.5" fill="url(#nPeachLeaf)"/>
-          <path d="M13.5 3.4c1-.6 2-.9 3.1-.8" stroke="#256B22" stroke-width=".5" fill="none" opacity=".6"/>
-        </svg>`,
-        herb: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nHerb" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#BCEA80"/><stop offset=".5" stop-color="#6DB43C"/><stop offset="1" stop-color="#2E6B1E"/>
-            </linearGradient>
-          </defs>
-          <path d="M12.3 21.2c-.9-5.2-.6-9.8 1.2-14.6" stroke="#3E7A2B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M12.8 18.6c2.6-2.7 5.4-3.8 8-3-1.2 2.8-3.8 4.3-8 3Z" fill="url(#nHerb)"/>
-          <path d="M12.4 16.2c-2.6-2.7-5.4-3.8-8-3 1.2 2.8 3.8 4.3 8 3Z" fill="url(#nHerb)" opacity=".9"/>
-          <path d="M12.9 13.7c2.6-2.7 5.4-3.8 8-3-1.2 2.8-3.8 4.3-8 3Z" fill="url(#nHerb)"/>
-          <path d="M12.3 11.2c-2.6-2.7-5.4-3.8-8-3 1.2 2.8 3.8 4.3 8 3Z" fill="url(#nHerb)" opacity=".9"/>
-          <path d="M12.6 8.6c2.6-2.7 5.4-3.8 8-3-1.2 2.8-3.8 4.3-8 3Z" fill="url(#nHerb)"/>
-          <g stroke="#255B1B" stroke-width=".5" opacity=".55" fill="none">
-            <path d="M14.2 17.9c1.6-.9 3.1-1.5 4.6-1.7M10.8 15.6c-1.6-.9-3.1-1.5-4.6-1.7M14.2 13c1.6-.9 3.1-1.5 4.6-1.7M10.8 10.5c-1.6-.9-3.1-1.5-4.6-1.7M14.1 8c1.6-.9 3.1-1.5 4.6-1.7"/>
-          </g>
-        </svg>`,
-        tea: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nTea" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#BBE57E"/><stop offset=".5" stop-color="#5FA53A"/><stop offset="1" stop-color="#2E6B1E"/>
-            </linearGradient>
-          </defs>
-          <path d="M20.5 4.2c.6 6-2.4 10.6-8 12.2-1.9.5-3.8.3-5.5-.5C8.4 9.6 13 5.6 20.5 4.2Z" fill="url(#nTea)"/>
-          <path d="M20.5 4.2c-4.3 2.5-7.3 5.9-9 10" stroke="#255B1B" stroke-width="1" fill="none"/>
-          <path d="M16.6 6.6c-.9 2.5-2.3 4.6-4.2 6.3M18.5 5.4c-.5 2.5-1.5 4.6-3 6.3M14.8 8.2c-.8 2.2-2 4.1-3.6 5.6" stroke="#3F7E2C" stroke-width=".55" opacity=".7" fill="none"/>
-          <path d="M13.2 16.1c1.6-2.4 3.8-4 6.5-4.6-.6 2.9-2.6 4.7-6.5 4.6Z" fill="url(#nTea)" opacity=".85"/>
-          <path d="M16.4 4.9c1.2-.3 2.4-.2 3.5.3" stroke="#E8F7CF" stroke-width=".6" fill="none" opacity=".55"/>
-          <ellipse cx="17.6" cy="7.2" rx="1" ry="2.1" fill="#E8F7CF" opacity=".28" transform="rotate(38 17.6 7.2)"/>
-        </svg>`,
-        wood: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nWoodBark" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8B5A2B"/><stop offset="1" stop-color="#4A2A10"/>
-            </linearGradient>
-            <linearGradient id="nWoodFace" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#F0CB95"/><stop offset=".6" stop-color="#D9A574"/><stop offset="1" stop-color="#B07A44"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(-14 12 12)">
-            <ellipse cx="12" cy="12" rx="9" ry="7.8" fill="url(#nWoodBark)"/>
-            <ellipse cx="12" cy="12" rx="7.9" ry="6.7" fill="url(#nWoodFace)"/>
-            <g fill="none" stroke="#A9743F" opacity=".55">
-              <ellipse cx="12" cy="12" rx="6" ry="5" stroke-width=".6"/>
-              <ellipse cx="12" cy="12" rx="4.2" ry="3.4" stroke-width=".55"/>
-              <ellipse cx="12" cy="12" rx="2.5" ry="2" stroke-width=".5"/>
+          <g transform="translate(16 15.4)">
+            <g fill="url(#niBlossomPetal)" stroke="#E3A6B4" stroke-width=".4" stroke-opacity=".65">
+              <ellipse cx="0" cy="-5.8" rx="3.15" ry="5.3"/>
+              <ellipse cx="0" cy="-5.8" rx="3.15" ry="5.3" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-5.8" rx="3.15" ry="5.3" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-5.8" rx="3.15" ry="5.3" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-5.8" rx="3.15" ry="5.3" transform="rotate(288)"/>
             </g>
-            <circle cx="12" cy="12" r=".9" fill="#9A642F"/>
-            <path d="M12 12c1.5-1 2.9-1.4 4.3-1.3" stroke="#8A5525" stroke-width=".6" fill="none" opacity=".7"/>
-            <ellipse cx="9.6" cy="9.2" rx="1.6" ry="2.4" fill="#FFE6C2" opacity=".35" transform="rotate(-25 9.6 9.2)"/>
+            <circle r="2.5" fill="url(#niBlossomCore)"/>
+            <g stroke="#C87A14" stroke-width=".45" stroke-linecap="round" opacity=".8">
+              <path d="M0 0l2.4 1.5"/><path d="M0 0l-2.4 1.5"/><path d="M0 0l1.6 2.4"/><path d="M0 0l-1.6 2.4"/>
+            </g>
+            <g fill="#E9A23B"><circle cx="2.4" cy="1.5" r=".5"/><circle cx="-2.4" cy="1.5" r=".5"/><circle cx="1.6" cy="2.4" r=".5"/><circle cx="-1.6" cy="2.4" r=".5"/></g>
+          </g>
+          <path d="M16 21.6c-.2 2.2.4 4 1.9 5.4" fill="none" stroke="#3E7A36" stroke-width=".7"/>
+          <path d="M17.6 27.4c1.8-.6 3-1.8 3.4-3.5-1.8.2-3 1.3-3.4 3.5Z" fill="url(#niBlossomLeaf)"/>
+        </svg>`,
+        pineapple: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niPineBody" x1="0" y1="0" x2=".9" y2="1">
+              <stop offset="0" stop-color="#FFEDB0"/><stop offset=".38" stop-color="#F7C93F"/><stop offset=".75" stop-color="#D6920F"/><stop offset="1" stop-color="#A56500"/>
+            </linearGradient>
+            <linearGradient id="niPineLeaf" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#3C7A2B"/><stop offset="1" stop-color="#A7DA6C"/>
+            </linearGradient>
+            <clipPath id="niPineClip"><ellipse cx="16" cy="19.6" rx="6.9" ry="7.7"/></clipPath>
+          </defs>
+          <ellipse cx="16" cy="27.6" rx="7" ry="1.4" fill="#8A5200" opacity=".16"/>
+          <ellipse cx="16" cy="19.6" rx="6.9" ry="7.7" fill="url(#niPineBody)"/>
+          <g clip-path="url(#niPineClip)" stroke="#B77900" stroke-width=".5" opacity=".55" fill="none">
+            <path d="M6 12l20 15.5M10 10l16 12.4M14 9l12 9.3M6 19.6l20-15.5M10 22l16-12.4M14 23l12-9.3"/>
+          </g>
+          <g clip-path="url(#niPineClip)" fill="#9A5F00" opacity=".5">
+            <circle cx="12.4" cy="16.2" r=".4"/><circle cx="16" cy="18.6" r=".4"/><circle cx="19.6" cy="16.2" r=".4"/>
+            <circle cx="10.6" cy="20.4" r=".4"/><circle cx="14.2" cy="22.8" r=".4"/><circle cx="21.4" cy="20.4" r=".4"/>
+            <circle cx="12.4" cy="24.8" r=".4"/><circle cx="19.6" cy="24.8" r=".4"/>
+          </g>
+          <ellipse cx="12.2" cy="15.6" rx="1.9" ry="3.1" fill="#FFF6D2" opacity=".5" transform="rotate(-24 12.2 15.6)"/>
+          <g stroke="#2E6A22" stroke-width=".35">
+            <path d="M16 12.2C14.4 10.2 13.7 7.9 14 5.6c2 .7 3.4 2.5 4.1 5.3Z" fill="url(#niPineLeaf)"/>
+            <path d="M16 12.2c2.2-1.7 3.1-3.9 2.7-6.5 2 .9 3.1 3 3.2 6.1Z" fill="url(#niPineLeaf)"/>
+            <path d="M16 12.2c-2.9-.9-4.4-2.7-4.4-5.2-1.4 1.6-1.8 3.9-1.2 6.8Z" fill="url(#niPineLeaf)"/>
+            <path d="M16 12.2c3.2-.1 5.2-1.4 6.1-3.7-.2 2.3-1.5 4.2-3.9 5.6Z" fill="url(#niPineLeaf)"/>
           </g>
         </svg>`,
-        cinnamon: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        apple: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="nCinn" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#D89651"/><stop offset=".5" stop-color="#A9611F"/><stop offset="1" stop-color="#6B3410"/>
+            <radialGradient id="niAppleBody" cx=".34" cy=".28" r=".82">
+              <stop offset="0" stop-color="#FF9E7E"/><stop offset=".38" stop-color="#E8402C"/><stop offset=".78" stop-color="#B91515"/><stop offset="1" stop-color="#7A0C12"/>
+            </radialGradient>
+            <linearGradient id="niAppleLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9AD465"/><stop offset="1" stop-color="#2E6E30"/>
             </linearGradient>
           </defs>
-          <g transform="rotate(-14 12 12)">
-            <rect x="5" y="4.6" width="5" height="15" rx="2.5" fill="url(#nCinn)" opacity=".85"/>
-            <rect x="13.6" y="4.2" width="5" height="15.4" rx="2.5" fill="url(#nCinn)"/>
-            <ellipse cx="8.1" cy="5.4" rx="2.5" ry="1.3" fill="#E6B172"/>
-            <path d="M6.6 5.4c.4-.6 1-.9 1.6-.8.7.1 1 .5 1 .9" stroke="#8A4A18" stroke-width=".5" fill="none"/>
-            <ellipse cx="16.1" cy="5" rx="2.5" ry="1.3" fill="#EBB97A"/>
-            <path d="M14.6 5c.4-.6 1-.9 1.6-.8.7.1 1 .5 1 .9" stroke="#8A4A18" stroke-width=".5" fill="none"/>
-            <path d="M6 9c1.7.8 2.7.8 4.4 0M14.5 8.6c1.7.8 2.7.8 4.4 0M6.2 13.4c1.5.7 2.4.7 3.9 0M14.6 13c1.5.7 2.4.7 3.9 0" stroke="#4A2208" stroke-width=".5" fill="none" opacity=".35"/>
-            <ellipse cx="15" cy="9.4" rx=".7" ry="2.4" fill="#E8B57A" opacity=".3"/>
-          </g>
+          <ellipse cx="16" cy="27" rx="7.4" ry="1.5" fill="#7A0C12" opacity=".16"/>
+          <path d="M16 11.2c2.9-1.4 6.3 0 7.2 3.2 1 3.9-1.7 9.6-5.2 11.5-1.2.6-2.6.6-3.8 0-3.5-1.9-6.2-7.6-5.2-11.5.9-3.2 4.3-4.6 7-3.2Z" fill="url(#niAppleBody)"/>
+          <path d="M16 11.4c-.2-2 .4-3.4 1.7-4.4" fill="none" stroke="#5E3A18" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M17.8 7.4c1.7-1.2 3.5-1.3 5-.4-1.1 1.7-2.7 2.4-4.7 2Z" fill="url(#niAppleLeaf)" stroke="#2E6E30" stroke-width=".35"/>
+          <ellipse cx="12.2" cy="14.6" rx="2.3" ry="3.9" fill="#FFF1E6" opacity=".38" transform="rotate(-24 12.2 14.6)"/>
+          <path d="M10.6 20.4c1.4 2.7 3.4 4.4 6 5.1" fill="none" stroke="#7A0C12" stroke-width=".7" opacity=".35"/>
         </svg>`,
-        cardamom: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        berries: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="nCard" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#EAF3C4"/><stop offset=".45" stop-color="#AFCB74"/><stop offset=".8" stop-color="#7C9A3E"/><stop offset="1" stop-color="#55702A"/>
+            <radialGradient id="niBerry" cx=".32" cy=".28" r=".8">
+              <stop offset="0" stop-color="#B98AE8"/><stop offset=".45" stop-color="#6C3FB8"/><stop offset=".82" stop-color="#3B1E6E"/><stop offset="1" stop-color="#1E0D3C"/>
+            </radialGradient>
+            <linearGradient id="niBerryLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8FD35A"/><stop offset="1" stop-color="#2E6B32"/>
             </linearGradient>
           </defs>
-          <path d="M12 2.9c-.4-.8-.4-1.6 0-2.4" stroke="#55702A" stroke-width=".9" fill="none" stroke-linecap="round"/>
-          <g transform="rotate(18 12 12)">
-            <path d="M8.4 5.4c1.1 2.3 1.7 4.8 1.7 7.5 0 2.8-.6 5.5-1.7 8.1-1.1-2.6-1.7-5.3-1.7-8.1 0-2.7.6-5.2 1.7-7.5Z" fill="url(#nCard)" opacity=".78"/>
+          <g stroke="#2A1650" stroke-width=".3">
+            <circle cx="11.8" cy="17.4" r="3.1" fill="url(#niBerry)"/>
+            <circle cx="16" cy="16" r="3.1" fill="url(#niBerry)"/>
+            <circle cx="20.2" cy="17.4" r="3.1" fill="url(#niBerry)"/>
+            <circle cx="13.8" cy="21.2" r="3.1" fill="url(#niBerry)"/>
+            <circle cx="18.2" cy="21.2" r="3.1" fill="url(#niBerry)"/>
           </g>
-          <g transform="rotate(-20 12 12)">
-            <path d="M15.6 5c1.1 2.3 1.7 4.9 1.7 7.6 0 2.9-.6 5.6-1.7 8.2-1.1-2.6-1.7-5.3-1.7-8.2 0-2.7.6-5.3 1.7-7.6Z" fill="url(#nCard)" opacity=".82"/>
+          <g fill="#E9D4FF" opacity=".55">
+            <ellipse cx="10.8" cy="16.1" rx=".9" ry=".55" transform="rotate(-30 10.8 16.1)"/>
+            <ellipse cx="15" cy="14.7" rx=".9" ry=".55" transform="rotate(-30 15 14.7)"/>
+            <ellipse cx="19.2" cy="16.1" rx=".9" ry=".55" transform="rotate(-30 19.2 16.1)"/>
+            <ellipse cx="12.8" cy="19.9" rx=".9" ry=".55" transform="rotate(-30 12.8 19.9)"/>
+            <ellipse cx="17.2" cy="19.9" rx=".9" ry=".55" transform="rotate(-30 17.2 19.9)"/>
           </g>
-          <path d="M12 3.2c1.7 2.9 2.6 6.1 2.6 9.5 0 3.6-.9 7.2-2.6 10.1-1.7-2.9-2.6-6.5-2.6-10.1 0-3.4.9-6.6 2.6-9.5Z" fill="url(#nCard)"/>
-          <path d="M12 3.6v18.8M10.2 7.4c.5 3.2.5 6.8 0 10.4M13.8 7.4c-.5 3.2-.5 6.8 0 10.4" stroke="#55702A" stroke-width=".5" opacity=".55" fill="none"/>
-          <ellipse cx="10.6" cy="8.2" rx=".8" ry="2.4" fill="#F4FADF" opacity=".4" transform="rotate(-8 10.6 8.2)"/>
+          <path d="M16 13.4c-.6-2.2-.1-4.1 1.5-5.6" fill="none" stroke="#3E7A36" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M17.2 8.4c1.7-1.1 3.5-1.1 5.1-.1-1.1 1.6-2.8 2.1-4.8 1.6Z" fill="url(#niBerryLeaf)" stroke="#2E6B32" stroke-width=".3"/>
+          <path d="M16.6 11.6c-1.9-.9-3.8-.8-5.4.3 1 1.8 2.7 2.4 4.9 1.8Z" fill="url(#niBerryLeaf)" stroke="#2E6B32" stroke-width=".3"/>
         </svg>`,
-        ginger: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        fig: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="nGinger" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FBEDCB"/><stop offset=".45" stop-color="#E8C98C"/><stop offset="1" stop-color="#B98B49"/>
+            <linearGradient id="niFigBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8FA85E"/><stop offset=".28" stop-color="#7B6B8E"/><stop offset=".62" stop-color="#5E3F7E"/><stop offset="1" stop-color="#3A2356"/>
             </linearGradient>
-          </defs>
-          <path d="M4.6 14.7c-1.4-1.5-1-3.9 1-4.9 1.5-.8 3.2-.5 4.2.5.4-1.9 2.1-3.3 4-3 1.9.3 3.2 2.2 2.8 4.1 1.9.3 3.1 2.1 2.4 4-.6 1.8-2.5 2.6-4.4 1.9-.4 1.5-2 2.3-3.5 1.5-1.4-.7-2-2.4-1.4-3.9-1.4.4-2.9.3-3.9-.2Z" fill="url(#nGinger)"/>
-          <path d="M7.2 11c.9.6 1.4 1.5 1.3 2.6M11.6 9.6c.6.7.8 1.6.5 2.5M15.7 11.8c.5.7.6 1.5.3 2.3" stroke="#A87A3A" stroke-width=".6" opacity=".55" fill="none"/>
-          <ellipse cx="8.8" cy="9.6" rx="1.3" ry=".8" fill="#FFF8E4" opacity=".55" transform="rotate(-25 8.8 9.6)"/>
-          <path d="M15 6.4c1-1.2 2.4-1.8 3.9-1.6-.5 1.4-1.7 2.4-3.4 2.5" fill="#9BC05A"/>
-        </svg>`,
-        vanilla: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nVanilla" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#8A6238"/><stop offset=".45" stop-color="#5C3A1C"/><stop offset="1" stop-color="#2E1A0C"/>
-            </linearGradient>
-            <linearGradient id="nVanillaFlower" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFFDF4"/><stop offset="1" stop-color="#EED9A8"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(24 12 12)">
-            <path d="M7.2 21.2c-1.7-4.9-1.3-10.4 1.2-15.7l2 1c-2 4.6-2.5 9.2-1.4 13.9Z" fill="url(#nVanilla)"/>
-            <path d="M8.7 7.2c.6 4.6.4 9.1-.7 13.4" stroke="#C79A63" stroke-width=".5" fill="none" opacity=".5"/>
-          </g>
-          <g transform="rotate(-16 12 12)">
-            <path d="M13.2 21c-1.6-4.7-1.1-9.9 1.3-14.9l2 .9c-1.9 4.4-2.4 8.8-1.4 13.2Z" fill="url(#nVanilla)"/>
-            <path d="M14.7 7.4c.5 4.3.3 8.5-.6 12.6" stroke="#C79A63" stroke-width=".5" fill="none" opacity=".45"/>
-          </g>
-          <g transform="translate(16.6 4.2)">
-            <ellipse cx="0" cy="-1.4" rx="1.3" ry="1.8" fill="url(#nVanillaFlower)"/>
-            <ellipse cx="-1.4" cy=".4" rx="1.5" ry="1" fill="url(#nVanillaFlower)" transform="rotate(-30 -1.4 .4)"/>
-            <ellipse cx="1.3" cy=".6" rx="1.4" ry="1" fill="url(#nVanillaFlower)" transform="rotate(30 1.3 .6)"/>
-            <circle cx="0" cy=".1" r=".7" fill="#F2C96B"/>
-          </g>
-        </svg>`,
-        amber: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nAmber" cx="34%" cy="28%" r="80%">
-              <stop offset="0" stop-color="#FFF3B8"/><stop offset=".4" stop-color="#FFCE55"/><stop offset=".75" stop-color="#E89312"/><stop offset="1" stop-color="#9A5600"/>
+            <radialGradient id="niFigShine" cx=".32" cy=".28" r=".62">
+              <stop offset="0" stop-color="#FBF3FF" stop-opacity=".7"/><stop offset="1" stop-color="#FBF3FF" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <path d="M12 2.6 18.7 7.4 19 15.6 12.6 21.4 5.2 17.9 4.8 8.2Z" fill="url(#nAmber)"/>
-          <path d="M4.8 8.2 12 11.9l7-4.5M12 11.9v9.5" stroke="#8A4F00" stroke-width=".6" opacity=".4" fill="none"/>
-          <path d="M5.3 17.6 12 14.2l6.8 3.2" stroke="#FFF0B0" stroke-width=".6" opacity=".35" fill="none"/>
-          <path d="M6.4 8.8 11 5.5c-.4 2.3-.2 4.3.7 6.2" stroke="#FFF6C8" stroke-width=".5" opacity=".35" fill="none"/>
-          <ellipse cx="9.2" cy="7.4" rx="1.5" ry="2.3" fill="#FFFDE8" opacity=".55" transform="rotate(-25 9.2 7.4)"/>
-          <circle cx="14.6" cy="14.6" r=".5" fill="#FFF6C8" opacity=".5"/>
-          <circle cx="10" cy="16.8" r=".4" fill="#FFF6C8" opacity=".45"/>
-        </svg>`,
-        praline: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nPraline" cx="34%" cy="28%" r="80%">
-              <stop offset="0" stop-color="#E3B27C"/><stop offset=".45" stop-color="#B47438"/><stop offset=".8" stop-color="#7D4519"/><stop offset="1" stop-color="#4A240A"/>
-            </radialGradient>
-            <radialGradient id="nHazel" cx="35%" cy="30%" r="75%">
-              <stop offset="0" stop-color="#D9A05E"/><stop offset="1" stop-color="#8A4E1A"/>
-            </radialGradient>
-          </defs>
-          <circle cx="12" cy="12.4" r="7.4" fill="url(#nPraline)"/>
-          <path d="M5.1 14.6c1.7 2.7 4.1 4.1 6.9 4.1 3.1 0 5.7-1.3 7-3.6-.7 3-3.5 5.2-7 5.2-2.8 0-5.4-1.7-6.9-4.4Z" fill="#3A1A06" opacity=".35"/>
-          <ellipse cx="9" cy="9.4" rx="2" ry="1.4" fill="#F6D8AC" opacity=".5" transform="rotate(-25 9 9.4)"/>
-          <path d="M5.6 10.2c1.7.8 3.2.6 4.4-.6 1.1-1.1 2.4-1.3 3.7-.5 1.3.8 2.6.6 3.9-.5" stroke="#F2D3A0" stroke-width=".8" opacity=".65" fill="none" stroke-linecap="round"/>
-          <ellipse cx="16.2" cy="7.2" rx="2" ry="1.5" fill="url(#nHazel)" transform="rotate(-18 16.2 7.2)"/>
-          <path d="M15.1 6.6c.6-.5 1.3-.7 2-.6" stroke="#F3D3A6" stroke-width=".5" fill="none" opacity=".6"/>
-        </svg>`,
-        liquor: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="nLiquor" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#FFD27A"/><stop offset=".5" stop-color="#F09A2E"/><stop offset="1" stop-color="#B85C00"/>
-            </linearGradient>
-            <linearGradient id="nGlass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#B4D2D7" stop-opacity=".28"/>
-            </linearGradient>
-            <clipPath id="nGlassClip"><path d="M5.4 6.2h13.2c0 5.2-2.9 9.1-6.6 9.1S5.4 11.4 5.4 6.2Z"/></clipPath>
-          </defs>
-          <g clip-path="url(#nGlassClip)">
-            <path d="M5.4 10h13.2v6H5.4z" fill="url(#nLiquor)"/>
-            <path d="M5.4 10c2.2 1.2 4.4 1.2 6.6.3 2.2-.9 4.4-.9 6.6.3v1.2H5.4z" fill="#FFE0A6" opacity=".55"/>
-            <path d="M8.6 15.9c1 1.1 2.2 1.7 3.4 1.7 1.2 0 2.4-.6 3.4-1.7" stroke="#D9791A" stroke-width=".7" fill="none" opacity=".7"/>
+          <ellipse cx="16" cy="27.2" rx="6.6" ry="1.4" fill="#3A2356" opacity=".16"/>
+          <path d="M16 7.6c1.1 0 1.9.7 2.3 1.7 2.8 1.5 4.5 4.4 4.5 7.5 0 4.3-3 7.3-6.8 7.3s-6.8-3-6.8-7.3c0-3.1 1.7-6 4.5-7.5.4-1 1.2-1.7 2.3-1.7Z" fill="url(#niFigBody)"/>
+          <path d="M16 8.2c0-1.9.6-3.3 1.9-4.2" fill="none" stroke="#5E4426" stroke-width="1" stroke-linecap="round"/>
+          <ellipse cx="12.8" cy="13.6" rx="2" ry="3.4" fill="url(#niFigShine)" transform="rotate(-16 12.8 13.6)"/>
+          <path d="M16 10.4v12.8" stroke="#3A2356" stroke-width=".5" opacity=".25"/>
+          <g fill="#8FA85E" opacity=".45">
+            <circle cx="14.4" cy="11.6" r=".35"/><circle cx="17.6" cy="11.2" r=".3"/><circle cx="18.8" cy="13.2" r=".28"/><circle cx="13.4" cy="13.4" r=".28"/>
           </g>
-          <path d="M5.4 6.2h13.2c0 5.2-2.9 9.1-6.6 9.1S5.4 11.4 5.4 6.2Z" fill="url(#nGlass)" stroke="#A9C3C6" stroke-width=".7"/>
-          <path d="M7.6 7.4c-.2 2 .4 3.8 1.6 5.1" stroke="#FFFFFF" stroke-width=".55" fill="none" opacity=".85" stroke-linecap="round"/>
-          <path d="M12 15.2v4.2" stroke="#A9C3C6" stroke-width="1.2" stroke-linecap="round"/>
-          <ellipse cx="12" cy="20.1" rx="3" ry="1" fill="#B4D2D7" opacity=".55"/>
-          <ellipse cx="12" cy="6.2" rx="6.6" ry=".8" fill="#FFFFFF" opacity=".35"/>
         </svg>`,
-        droplet: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        peach: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="nDrop" cx="35%" cy="30%" r="80%">
-              <stop offset="0" stop-color="#F2FBFF"/><stop offset=".4" stop-color="#A9D8FA"/><stop offset=".75" stop-color="#4FA3E8"/><stop offset="1" stop-color="#1565C0"/>
+            <radialGradient id="niPeachBody" cx=".35" cy=".28" r=".82">
+              <stop offset="0" stop-color="#FFEEDC"/><stop offset=".42" stop-color="#FFC19C"/><stop offset=".78" stop-color="#F5836A"/><stop offset="1" stop-color="#C94F42"/>
             </radialGradient>
+            <linearGradient id="niPeachLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9BD465"/><stop offset="1" stop-color="#2F6E33"/>
+            </linearGradient>
           </defs>
-          <path d="M12 2.8c3.2 4.4 6.2 7.7 6.2 11a6.2 6.2 0 0 1-12.4 0c0-3.3 3-6.6 6.2-11Z" fill="url(#nDrop)"/>
-          <path d="M6.2 13.7c.4 3 2.7 5.4 5.8 5.4 2.9 0 5.2-2.1 5.8-4.9-.6 3.4-3 5.9-5.9 5.9-3.1 0-5.5-2.6-5.7-6.4Z" fill="#0D47A1" opacity=".28"/>
-          <ellipse cx="9.4" cy="12" rx="1.2" ry="2.2" fill="#FFFFFF" opacity=".8" transform="rotate(-28 9.4 12)"/>
-          <ellipse cx="14.3" cy="8.6" rx=".5" ry=".9" fill="#FFFFFF" opacity=".45" transform="rotate(-28 14.3 8.6)"/>
-          <circle cx="14.8" cy="16.4" r=".7" fill="#FFFFFF" opacity=".45"/>
-        </svg>`,
-        tropical: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="nPassionRind" cx="35%" cy="30%" r="80%">
-              <stop offset="0" stop-color="#9A5AAE"/><stop offset=".55" stop-color="#6B2E7A"/><stop offset="1" stop-color="#3D0B4A"/>
-            </radialGradient>
-            <radialGradient id="nPassionPulp" cx="40%" cy="35%" r="75%">
-              <stop offset="0" stop-color="#FFE7A0"/><stop offset=".55" stop-color="#FFC03A"/><stop offset="1" stop-color="#F08A1C"/>
-            </radialGradient>
-          </defs>
-          <circle cx="12" cy="12" r="8.6" fill="url(#nPassionRind)"/>
-          <circle cx="12" cy="12" r="7" fill="#F7E9C8"/>
-          <circle cx="12" cy="12" r="6" fill="url(#nPassionPulp)"/>
-          <g fill="#3A1B08">
-            <ellipse cx="10" cy="9.4" rx=".7" ry=".95" transform="rotate(-20 10 9.4)"/>
-            <ellipse cx="13.8" cy="9" rx=".7" ry=".95" transform="rotate(25 13.8 9)"/>
-            <ellipse cx="9" cy="12.4" rx=".7" ry=".95" transform="rotate(-45 9 12.4)"/>
-            <ellipse cx="14.8" cy="12" rx=".7" ry=".95" transform="rotate(40 14.8 12)"/>
-            <ellipse cx="11" cy="15.2" rx=".7" ry=".95" transform="rotate(10 11 15.2)"/>
-            <ellipse cx="14" cy="15" rx=".7" ry=".95" transform="rotate(-15 14 15)"/>
-            <ellipse cx="12.4" cy="12.2" rx=".6" ry=".85" transform="rotate(70 12.4 12.2)"/>
-            <ellipse cx="9.8" cy="14.4" rx=".55" ry=".8" transform="rotate(-60 9.8 14.4)"/>
+          <ellipse cx="16" cy="26.8" rx="7" ry="1.4" fill="#C94F42" opacity=".16"/>
+          <path d="M16 9.6c4.9 0 8.2 3.7 8.2 8.4 0 4.8-3.5 7.8-8.2 7.8s-8.2-3-8.2-7.8c0-4.7 3.3-8.4 8.2-8.4Z" fill="url(#niPeachBody)"/>
+          <path d="M16 9.9c-1.9 3.8-1.9 9.8 0 15.6" fill="none" stroke="#C94F42" stroke-width=".7" opacity=".4"/>
+          <ellipse cx="12.2" cy="13.8" rx="2.2" ry="3.6" fill="#FFF8EE" opacity=".42" transform="rotate(-22 12.2 13.8)"/>
+          <path d="M16 9.6c0-2 .6-3.5 1.9-4.5" fill="none" stroke="#5E3A18" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M17.6 6.6c1.7-1.2 3.5-1.3 5-.5-1 1.7-2.6 2.4-4.6 2.1Z" fill="url(#niPeachLeaf)" stroke="#2F6E33" stroke-width=".35"/>
+          <g fill="#C94F42" opacity=".12">
+            <circle cx="11.8" cy="17.6" r=".3"/><circle cx="14.4" cy="21.8" r=".28"/><circle cx="19.6" cy="21.2" r=".3"/><circle cx="21" cy="17" r=".26"/>
           </g>
-          <ellipse cx="8.9" cy="8" rx="2" ry="1.2" fill="#FFFFFF" opacity=".25" transform="rotate(-30 8.9 8)"/>
-          <path d="M4.6 15.2c1.6 2.4 4.2 3.9 7 3.9 2.6 0 4.9-1.2 6.5-3.2" stroke="#FFFFFF" stroke-width=".5" opacity=".2" fill="none"/>
+        </svg>`,
+        herb: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niHerbLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D8F2B4"/><stop offset=".45" stop-color="#7CBB4E"/><stop offset="1" stop-color="#2E6A26"/>
+            </linearGradient>
+          </defs>
+          <path d="M16.4 27.6c-1-6.4-1.1-12.4-.4-18" fill="none" stroke="#3E7A36" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M16 20.2c-3.4.4-5.9-.9-7.2-3.6 3-.9 5.5.1 7.2 3.6Z" fill="url(#niHerbLeaf)" stroke="#2E6A26" stroke-width=".3"/>
+          <path d="M16.2 16.4c3.4.2 5.9-1.1 7.1-3.8-3-.7-5.5.4-7.1 3.8Z" fill="url(#niHerbLeaf)" stroke="#2E6A26" stroke-width=".3"/>
+          <path d="M16.1 13.2c-3-.2-5.1-1.4-6.2-3.6 2.6-.5 4.7.5 6.2 3.6Z" fill="url(#niHerbLeaf)" stroke="#2E6A26" stroke-width=".3"/>
+          <path d="M16.2 10.2c2.7-.6 4.5-1.9 5.2-3.9-2.4 0-4.2 1.2-5.2 3.9Z" fill="url(#niHerbLeaf)" stroke="#2E6A26" stroke-width=".3"/>
+          <path d="M16.3 8.6c-1-1.8-1.1-3.4-.4-4.9" fill="none" stroke="#3E7A36" stroke-width=".8" stroke-linecap="round"/>
+          <g fill="none" stroke="#2E6A26" stroke-width=".4" opacity=".4">
+            <path d="M11.4 18c1.4 0 2.6.6 3.4 1.8M12.6 15.1c1.2.2 2.2.8 2.9 1.8M12.2 11.7c1.1.1 2 .6 2.7 1.4"/>
+          </g>
+        </svg>`,
+        tea: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niTeaCup" x1="0" y1="0" x2=".4" y2="1">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1EDE4"/><stop offset="1" stop-color="#CFC7B7"/>
+            </linearGradient>
+            <radialGradient id="niTeaSurface" cx=".4" cy=".35" r=".8">
+              <stop offset="0" stop-color="#D7933F"/><stop offset=".6" stop-color="#A65A17"/><stop offset="1" stop-color="#6E3608"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="26.6" rx="8.4" ry="1.9" fill="#8A8377" opacity=".18"/>
+          <path d="M9 13.4h13.4v4.8c0 3.3-2.7 5.7-6.7 5.7S9 21.5 9 18.2Z" fill="url(#niTeaCup)" stroke="#BDB5A6" stroke-width=".5"/>
+          <ellipse cx="15.7" cy="13.4" rx="6.7" ry="1.9" fill="#EFEADF" stroke="#BDB5A6" stroke-width=".4"/>
+          <ellipse cx="15.7" cy="13.4" rx="5.9" ry="1.5" fill="url(#niTeaSurface)"/>
+          <path d="M22.4 14.6h1.4c1.7 0 2.8 1.3 2.8 2.8s-1.1 2.8-2.8 2.8h-1.9" fill="none" stroke="#BDB5A6" stroke-width="1.1"/>
+          <path d="M10.2 18.4c.4 2.1 2.5 3.7 5.5 3.7 3.1 0 5.2-1.6 5.6-3.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".55"/>
+          <g fill="none" stroke="#C4BCAD" stroke-width=".8" stroke-linecap="round" opacity=".8">
+            <path d="M13.6 10.6c-1-1.3-1-2.4 0-3.4M16.6 10.2c-1-1.3-1-2.4 0-3.4"/>
+          </g>
+          <path d="M8.4 25.4h14.8" stroke="#BDB5A6" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>`,
+        wood: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niWoodBark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9A6A3C"/><stop offset="1" stop-color="#4A2A10"/>
+            </linearGradient>
+            <radialGradient id="niWoodFace" cx=".4" cy=".35" r=".8">
+              <stop offset="0" stop-color="#F2D6A6"/><stop offset=".6" stop-color="#DDB37E"/><stop offset="1" stop-color="#B57F45"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="27.4" rx="8.6" ry="1.5" fill="#4A2A10" opacity=".16"/>
+          <g transform="rotate(-16 16 16)">
+            <ellipse cx="16" cy="16" rx="9.2" ry="7.4" fill="url(#niWoodBark)"/>
+            <ellipse cx="16" cy="16" rx="8.1" ry="6.3" fill="url(#niWoodFace)" stroke="#A9743F" stroke-width=".4"/>
+            <g fill="none" stroke="#B07A44" stroke-width=".55" opacity=".6">
+              <ellipse cx="16" cy="16" rx="6.1" ry="4.6"/>
+              <ellipse cx="16" cy="16" rx="4.1" ry="3"/>
+              <ellipse cx="16" cy="16" rx="2.2" ry="1.6"/>
+            </g>
+            <path d="M16 16l-3.4-2.1M16 16l3.8 1.9" stroke="#A9743F" stroke-width=".5" opacity=".5"/>
+            <ellipse cx="12.8" cy="12.8" rx="2.4" ry="1.5" fill="#FFF1D8" opacity=".25" transform="rotate(-30 12.8 12.8)"/>
+          </g>
+        </svg>`,
+        cinnamon: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niCinnamon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E8C08A"/><stop offset=".45" stop-color="#C38B4F"/><stop offset="1" stop-color="#7E4E22"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="16" cy="26.8" rx="7.8" ry="1.4" fill="#5E3414" opacity=".14"/>
+          <g transform="rotate(-12 16 16)">
+            <rect x="8.6" y="7.4" width="5.2" height="17.2" rx="2.6" fill="url(#niCinnamon)" stroke="#5E3414" stroke-width=".4"/>
+            <rect x="15.6" y="8.2" width="5.2" height="16.4" rx="2.6" fill="url(#niCinnamon)" stroke="#5E3414" stroke-width=".4"/>
+            <g fill="none" stroke="#7E4E22" stroke-width=".5" opacity=".55">
+              <path d="M10 9.4c1.1 0 1.8.7 1.8 1.8s-.7 1.8-1.8 1.8"/>
+              <path d="M17 10.2c1.1 0 1.8.7 1.8 1.8s-.7 1.8-1.8 1.8"/>
+              <path d="M10.4 15.6c.9.2 1.6.9 1.7 1.9M17.4 16.4c.9.2 1.6.9 1.7 1.9"/>
+            </g>
+            <ellipse cx="11.2" cy="10.6" rx=".9" ry="2.1" fill="#F8E3BE" opacity=".5"/>
+            <ellipse cx="18.2" cy="11.4" rx=".9" ry="2.1" fill="#F8E3BE" opacity=".5"/>
+          </g>
+        </svg>`,
+        cardamom: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niCardamom" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D7EDB4"/><stop offset=".45" stop-color="#8DBD5C"/><stop offset="1" stop-color="#4E7E2C"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#3E6A22" stroke-width=".4">
+            <ellipse cx="11.6" cy="17.4" rx="2.5" ry="7" transform="rotate(-16 11.6 17.4)" fill="url(#niCardamom)"/>
+            <ellipse cx="16.4" cy="16.4" rx="2.6" ry="7.6" transform="rotate(6 16.4 16.4)" fill="url(#niCardamom)"/>
+            <ellipse cx="21" cy="18" rx="2.3" ry="6.6" transform="rotate(28 21 18)" fill="url(#niCardamom)"/>
+          </g>
+          <g stroke="#3E6A22" stroke-width=".45" opacity=".45" fill="none">
+            <path d="M11.4 10.6c-.6 4.6-.6 9.2 0 13.8M16.3 8.9c-.4 5.1-.4 10.2 0 15.3M21.2 11.6c-.2 4.3-.2 8.6 0 12.9"/>
+          </g>
+          <path d="M16.2 8.7c0-1.8.5-3.3 1.5-4.5" fill="none" stroke="#3E6A22" stroke-width=".8" stroke-linecap="round"/>
+          <ellipse cx="12.6" cy="12.2" rx=".7" ry="2" fill="#EAF7D2" opacity=".45" transform="rotate(-16 12.6 12.2)"/>
+        </svg>`,
+        ginger: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="niGinger" cx=".35" cy=".3" r=".85">
+              <stop offset="0" stop-color="#FAE7C4"/><stop offset=".55" stop-color="#E0B97E"/><stop offset="1" stop-color="#B98547"/>
+            </radialGradient>
+            <linearGradient id="niGingerLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9BD465"/><stop offset="1" stop-color="#2F6E33"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="16" cy="26.6" rx="7.6" ry="1.4" fill="#8A5A22" opacity=".14"/>
+          <path d="M7.8 18.6c-1.6-1.9-.8-4.4 1.5-5.3 1.7-.6 3.2-.2 4.2 1 .5-2.3 2.4-3.8 4.7-3.3 2.1.4 3.4 2.4 2.9 4.6 2.1.5 3.3 2.4 2.5 4.5-.7 2-2.7 2.8-4.7 2.1-.4 1.7-2.2 2.6-3.9 1.7-1.5-.8-2.1-2.7-1.3-4.2-1.6.3-3.2.1-4.4-.7Z" fill="url(#niGinger)" stroke="#A9743F" stroke-width=".45"/>
+          <g fill="none" stroke="#B98547" stroke-width=".6" opacity=".55">
+            <path d="M9.4 15.6c.9.5 1.4 1.4 1.3 2.5M13 14.4c.6.7.8 1.6.5 2.5M17.4 15.4c.5.7.6 1.5.3 2.3"/>
+          </g>
+          <path d="M18.8 9.8c1-1.1 2.3-1.7 3.8-1.6-.5 1.4-1.6 2.3-3.3 2.4Z" fill="url(#niGingerLeaf)" stroke="#2F6E33" stroke-width=".3"/>
+          <ellipse cx="11.8" cy="14.2" rx="1.6" ry="1" fill="#FFF3D8" opacity=".45" transform="rotate(-20 11.8 14.2)"/>
+        </svg>`,
+        vanilla: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niVanillaPod" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8A5A2E"/><stop offset=".4" stop-color="#5E3618"/><stop offset=".8" stop-color="#3A1E0C"/><stop offset="1" stop-color="#24110A"/>
+            </linearGradient>
+            <radialGradient id="niVanillaFlower" cx=".4" cy=".35" r=".8">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF2DC"/><stop offset="1" stop-color="#E8D6AE"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="27.2" rx="6.4" ry="1.3" fill="#24110A" opacity=".14"/>
+          <g fill="url(#niVanillaPod)" stroke="#24110A" stroke-width=".35">
+            <path d="M17.4 8.4c-1.4 5.9-2.6 11.8-3.6 17.8l1.8.3c2.2-5.6 4-11.2 5.4-16.9Z"/>
+            <path d="M13.6 9.2c-1.6 5.6-2.8 11.2-3.6 16.8l1.7.3c2-5.3 3.7-10.6 5-15.9Z"/>
+          </g>
+          <g fill="none" stroke="#D8B78C" stroke-width=".45" opacity=".4">
+            <path d="M16.4 10.6c-1 5.2-1.9 10.4-2.6 15.5M12.6 11.4c-1.1 4.9-2 9.8-2.6 14.7"/>
+          </g>
+          <g transform="translate(20.4 7.4)">
+            <g fill="url(#niVanillaFlower)" stroke="#D9C79C" stroke-width=".25">
+              <ellipse cx="0" cy="-2.1" rx="1.1" ry="2.1"/>
+              <ellipse cx="0" cy="-2.1" rx="1.1" ry="2.1" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-2.1" rx="1.1" ry="2.1" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-2.1" rx="1.1" ry="2.1" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-2.1" rx="1.1" ry="2.1" transform="rotate(288)"/>
+            </g>
+            <circle r=".9" fill="#E8A93B"/>
+          </g>
+        </svg>`,
+        amber: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niAmberBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFE9A8"/><stop offset=".35" stop-color="#F2B84B"/><stop offset=".72" stop-color="#C97A16"/><stop offset="1" stop-color="#7E4408"/>
+            </linearGradient>
+            <radialGradient id="niAmberGlow" cx=".4" cy=".35" r=".7">
+              <stop offset="0" stop-color="#FFF6D6" stop-opacity=".85"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="27" rx="7" ry="1.4" fill="#7E4408" opacity=".16"/>
+          <path d="M16 4.8l6.9 4v9.2L16 27.2 9.1 18V8.8Z" fill="url(#niAmberBody)" stroke="#8A4B0F" stroke-width=".45"/>
+          <path d="M9.6 9.2l6.4 3.8 6.4-3.8M16 13v13.6M12.4 11l3.6 2.2 3.6-2.2" fill="none" stroke="#8A4B0F" stroke-width=".5" opacity=".45"/>
+          <ellipse cx="13.4" cy="10.4" rx="2.6" ry="3.4" fill="url(#niAmberGlow)" transform="rotate(-20 13.4 10.4)"/>
+          <path d="M11 20.4l2.6 4.2" stroke="#FFEFC2" stroke-width=".7" opacity=".45"/>
+        </svg>`,
+        praline: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="niPraline" cx=".35" cy=".3" r=".85">
+              <stop offset="0" stop-color="#A9714C"/><stop offset=".5" stop-color="#6E4425"/><stop offset="1" stop-color="#331A0B"/>
+            </radialGradient>
+            <linearGradient id="niPralineDrizzle" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFF3D6"/><stop offset="1" stop-color="#E0B57A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="16" cy="26.6" rx="7.4" ry="1.4" fill="#331A0B" opacity=".16"/>
+          <circle cx="16" cy="16.8" r="7.8" fill="url(#niPraline)"/>
+          <path d="M10.4 13.4c1.4 1.7 1.9 3.4 1.6 5.2M13.4 11.4c1.8 1.4 2.8 3.1 3 5.2M17.6 10.8c1.9 1.1 3.1 2.7 3.6 4.8" fill="none" stroke="url(#niPralineDrizzle)" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="13.6" cy="13" rx="2.6" ry="3.3" fill="#FFF0DD" opacity=".12" transform="rotate(-24 13.6 13)"/>
+          <g fill="#C99A62" opacity=".55">
+            <circle cx="12.2" cy="18.8" r=".4"/><circle cx="18.6" cy="19.6" r=".35"/><circle cx="20" cy="15.4" r=".3"/>
+          </g>
+        </svg>`,
+        liquor: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="niLiquorGlass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset=".5" stop-color="#E9E4DA" stop-opacity=".55"/><stop offset="1" stop-color="#C9C2B4" stop-opacity=".75"/>
+            </linearGradient>
+            <linearGradient id="niLiquor" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F2B45C"/><stop offset=".6" stop-color="#C4731C"/><stop offset="1" stop-color="#7E3F08"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="16" cy="26.6" rx="7.4" ry="1.6" fill="#7E3F08" opacity=".16"/>
+          <path d="M10 10.6h12l-1.3 8.6c-.4 2.4-2.2 4.1-4.7 4.1s-4.3-1.7-4.7-4.1Z" fill="url(#niLiquorGlass)" stroke="#BDB5A6" stroke-width=".5"/>
+          <path d="M10.8 14.6h10.4l-1 4.6c-.3 1.9-1.9 3.2-4.2 3.2s-3.9-1.3-4.2-3.2Z" fill="url(#niLiquor)"/>
+          <ellipse cx="16" cy="14.6" rx="5.2" ry="1" fill="#F7C97E"/>
+          <path d="M11.4 19.4c.5 1.5 1.8 2.5 3.6 2.5 1.8 0 3.1-1 3.6-2.5" fill="none" stroke="#F7C97E" stroke-width=".5" opacity=".6"/>
+          <path d="M12 12.2v3.2" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+          <rect x="14.4" y="16.8" width="3.2" height="3.2" rx=".7" fill="#FFE9C2" opacity=".55" transform="rotate(-12 16 18.4)"/>
+          <ellipse cx="16" cy="23.8" rx="5.6" ry=".8" fill="none" stroke="#BDB5A6" stroke-width=".5" opacity=".7"/>
+        </svg>`,
+        droplet: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="niDropBody" cx=".34" cy=".26" r=".85">
+              <stop offset="0" stop-color="#FFF7D2"/><stop offset=".35" stop-color="#F0C463"/><stop offset=".72" stop-color="#D58F22"/><stop offset="1" stop-color="#8A4B0F"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="16" cy="27.2" rx="5.8" ry="1.3" fill="#8A4B0F" opacity=".16"/>
+          <path d="M16 4.2c4.5 5.9 8 9.9 8 14.3 0 4.7-3.6 8.1-8 8.1s-8-3.4-8-8.1c0-4.4 3.5-8.4 8-14.3Z" fill="url(#niDropBody)" stroke="#8A4B0F" stroke-width=".4" stroke-opacity=".6"/>
+          <ellipse cx="12.6" cy="15.4" rx="1.8" ry="3.7" fill="#FFFDF0" opacity=".65" transform="rotate(-18 12.6 15.4)"/>
+          <path d="M9.4 19.4c.8 2.9 3 4.8 6 5.1" fill="none" stroke="#8A4B0F" stroke-width=".7" opacity=".35"/>
+          <circle cx="20" cy="13.4" r=".8" fill="#FFF6D6" opacity=".7"/>
+        </svg>`,
+        tropical: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="niCocoHusk" cx=".35" cy=".3" r=".85">
+              <stop offset="0" stop-color="#C69664"/><stop offset=".6" stop-color="#8A5A32"/><stop offset="1" stop-color="#4E2E16"/>
+            </radialGradient>
+            <radialGradient id="niCocoFlesh" cx=".38" cy=".3" r=".8">
+              <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F3ECDD"/><stop offset="1" stop-color="#D9CDB5"/>
+            </radialGradient>
+            <linearGradient id="niCocoLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9AD465"/><stop offset="1" stop-color="#2E6E30"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="16" cy="26.6" rx="8.8" ry="1.6" fill="#4E2E16" opacity=".16"/>
+          <circle cx="16" cy="17.4" r="8.8" fill="url(#niCocoHusk)"/>
+          <circle cx="16" cy="17.4" r="6.2" fill="url(#niCocoFlesh)" stroke="#C9BCA2" stroke-width=".4"/>
+          <ellipse cx="16" cy="18.2" rx="3.4" ry="3" fill="#D8C39A" opacity=".55"/>
+          <ellipse cx="16" cy="18.2" rx="2.3" ry="2" fill="#BFA57A" opacity=".5"/>
+          <g stroke="#4E2E16" stroke-width=".35" opacity=".35" fill="none">
+            <path d="M8.2 15.6c2.1 1 4.2 1.5 6.3 1.6M9 21.4c1.9-.7 3.6-1.7 5-3M22.4 14.4c-1.4 1.6-2.4 3.4-3 5.4"/>
+          </g>
+          <ellipse cx="11.6" cy="12.6" rx="2.2" ry="3" fill="#FFE9C9" opacity=".22" transform="rotate(-24 11.6 12.6)"/>
+          <path d="M16 8.6c0-2.3.7-4 2.1-5.2" fill="none" stroke="#3E6A22" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M17.8 4.6c2-1.3 4.1-1.4 6-.4-1.3 1.9-3.3 2.6-5.7 2.1Z" fill="url(#niCocoLeaf)" stroke="#2E6E30" stroke-width=".35"/>
         </svg>`
       };
+
       const NOTE_ICON_MAP = [
         [/passion fruit|exotic|fruity/i, "tropical"],
         [/orange blossom/i, "blossom"],
