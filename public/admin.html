@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Glimpse — Admin</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -787,8 +789,14 @@ function miniCard(label, value) {
   return '<div class="mini"><div class="m-label">' + esc(label) + '</div><div class="m-value">' + value + '</div></div>';
 }
 
+function rangeLabel(days) {
+  if (days === 1) return '24 hours';
+  if (days === 365) return '12 months';
+  return days + ' days';
+}
+
 function rangeSeg() {
-  return '<div class="seg" data-range>' + [7, 30, 90, 365].map(d =>
+  return '<div class="seg" data-range>' + [1, 7, 30, 90, 365].map(d =>
     '<button type="button" data-days="' + d + '" class="' + (d === state.range ? 'active' : '') + '">' +
     (d === 365 ? '1y' : d + 'd') + '</button>'
   ).join('') + '</div>';
@@ -852,13 +860,13 @@ async function renderDashboard() {
       '<a class="btn ghost" href="#/products/new">+ New product</a>' +
     '</div>' +
     '<div class="kpis">' +
-      kpiCard('Revenue', money(t.revenue), c.revenue, 'Compared with previous ' + state.range + ' days') +
+      kpiCard('Revenue', money(t.revenue), c.revenue, 'Compared with previous ' + rangeLabel(state.range)) +
       kpiCard('Orders', num(t.orders), c.orders, num(t.units) + ' units sold') +
       kpiCard('Average order', money(t.aov), c.aov, 'Revenue ÷ orders') +
       kpiCard('Sessions', num(traffic.sessions), c.sessions, pct(traffic.conversion) + ' conversion') +
     '</div>' +
     '<div class="grid-2">' +
-      '<section class="card"><div class="card-head"><h2>Revenue</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+      '<section class="card"><div class="card-head"><h2>Revenue</h2><span class="muted">Last ' + rangeLabel(state.range) + '</span></div>' +
         chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'Revenue (EGP)' }]) +
       '</section>' +
       '<section class="card"><div class="card-head"><h2>Traffic</h2><span class="muted">Sessions & page views</span></div>' +
@@ -2122,13 +2130,13 @@ async function renderAnalytics() {
   $('#view').innerHTML =
     '<div class="page-actions">' + rangeSeg() + '<button class="btn ghost" type="button" id="analytics-refresh">Refresh</button></div>' +
     '<div class="kpis">' +
-      kpiCard('Revenue', money(t.revenue), c.revenue, 'Previous ' + state.range + ' days: ' + money(0)) +
+      kpiCard('Revenue', money(t.revenue), c.revenue, 'Previous ' + rangeLabel(state.range) + ': ' + money(0)) +
       kpiCard('Orders', num(t.orders), c.orders, num(t.units) + ' units') +
       kpiCard('Conversion', pct(traffic.conversion), null, 'Orders ÷ sessions') +
       kpiCard('Average order', money(t.aov), c.aov, 'Revenue ÷ orders') +
     '</div>' +
     '<div class="grid-2">' +
-      '<section class="card"><div class="card-head"><h2>Revenue &amp; orders</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+      '<section class="card"><div class="card-head"><h2>Revenue &amp; orders</h2><span class="muted">Last ' + rangeLabel(state.range) + '</span></div>' +
         chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'Revenue (EGP)' }]) +
       '</section>' +
       '<section class="card"><div class="card-head"><h2>Traffic</h2><span class="muted">Sessions &amp; views</span></div>' +
@@ -2139,7 +2147,7 @@ async function renderAnalytics() {
       '</section>' +
     '</div>' +
     '<div class="grid-2 even">' +
-      '<section class="card"><div class="card-head"><h2>Conversion funnel</h2><span class="muted">Last ' + state.range + ' days</span></div>' +
+      '<section class="card"><div class="card-head"><h2>Conversion funnel</h2><span class="muted">Last ' + rangeLabel(state.range) + '</span></div>' +
         '<div class="funnel">' + funnel.map(([label, value]) => {
           const wide = Math.max(2, Math.round((Number(value) || 0) / funnelMax * 100));
           return '<div class="funnel-step"><span class="f-label">' + label + '</span>' +
