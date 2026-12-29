@@ -14,7 +14,7 @@
     rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/cart.css?v=3">
+  <link rel="stylesheet" href="assets/cart.css?v=4">
 
   <!-- Clean Favicon Setup -->
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png?v=2">
@@ -1176,7 +1176,7 @@
                   : (item.image || item.photo || 'assets/boxes.webp');
                 return '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px;">' +
                   '<div style="display:flex; align-items:center; gap:12px;">' +
-                    '<img src="' + imgSrc + '" alt="' + (item.name || 'Item') + '" style="width:48px; height:48px; object-fit:contain; background:#fff; padding:2px; border-radius:4px; border:1px solid rgba(0,0,0,0.08);">' +
+                    '<img src="' + imgSrc + '" alt="' + (item.name || 'Item') + '" style="width:48px; height:64px; object-fit:cover; background:#fff; padding:0; border-radius:4px; border:1px solid rgba(0,0,0,0.08); display:block;">' +
                     '<div><div style="font-weight:600; font-size:14px; color:#121212;">' + (item.name || 'Fragrance') + '</div>' +
                     '<div style="font-size:12px; color:#666;">Qty: ' + qty + '</div></div>' +
                   '</div>' +

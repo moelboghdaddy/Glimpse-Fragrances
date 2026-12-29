@@ -16,7 +16,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/cart.css?v=3">
+  <link rel="stylesheet" href="assets/cart.css?v=4">
 
   <!-- Meta Pixel Code -->
   <script>
@@ -431,8 +431,8 @@
       display: flex;
       flex-direction: column;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 4px;
-      padding: 44px 40px;
+      border-radius: 6px;
+      padding: 0 28px 32px;
       background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(14, 13, 12, 0.2));
       overflow: hidden;
       transition: border-color .3s ease, transform .3s ease;
@@ -450,10 +450,11 @@
     }
 
     .product-photo {
-      width: 100%;
-      height: 340px;
-      margin-bottom: 34px;
-      border-radius: 4px;
+      width: calc(100% + 56px);
+      aspect-ratio: 3 / 4;
+      height: auto;
+      margin: 0 -28px 24px;
+      border-radius: 0;
     }
 
     .rating {
@@ -567,9 +568,11 @@
       width: 100%;
       height: 100%;
       box-sizing: border-box;
-      padding: 10px;
-      object-fit: contain;
+      padding: 0;
+      object-fit: cover;
       object-position: center;
+      display: block;
+      transform: scale(1.06);
     }
 
     /* ---------- OUT OF STOCK ---------- */
@@ -1152,12 +1155,14 @@
       }
 
       .product-card {
-        padding: 12px 10px 14px;
+        padding: 0 10px 14px;
       }
 
       .product-photo {
-        height: 175px;
-        margin-bottom: 12px;
+        width: calc(100% + 20px);
+        aspect-ratio: 3 / 4;
+        height: auto;
+        margin: 0 -10px 12px;
       }
 
       .product-card h3 {

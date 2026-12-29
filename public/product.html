@@ -16,7 +16,7 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet">
-    <link rel="stylesheet" href="assets/cart.css?v=3">
+    <link rel="stylesheet" href="assets/cart.css?v=4">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -226,9 +226,9 @@
         position: relative;
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 6px;
-        background: linear-gradient(165deg, rgba(255, 255, 255, 0.05), rgba(14, 13, 12, 0.2));
+        background: #FFFFFF;
         overflow: hidden;
-        aspect-ratio: 4/5;
+        aspect-ratio: 3 / 4;
       }
 
       .gallery-track {
@@ -251,9 +251,13 @@
       .gallery-slide img {
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
         object-position: center;
-        background: #F7F7F5;
+        display: block;
+      }
+
+      .gallery-slide:first-child img {
+        transform: scale(1.06);
       }
 
       .gallery-arrow {
@@ -953,13 +957,14 @@
       }
 
       .related-card img {
-        width: 112px;
-        height: 136px;
-        object-fit: contain;
+        width: 108px;
+        height: 144px;
+        object-fit: cover;
         background: #F7F7F5;
-        padding: 6px;
+        padding: 0;
         border-radius: 4px;
         flex-shrink: 0;
+        display: block;
       }
 
       .related-card h3 {
@@ -1239,8 +1244,8 @@
         }
 
         .detail-gallery {
-          aspect-ratio: 1 / 1;
-          max-height: 360px;
+          aspect-ratio: 3 / 4;
+          max-height: none;
         }
 
         .detail-info h1 {
@@ -1304,7 +1309,7 @@
 
         .related-card img {
           width: 84px;
-          height: 102px;
+          height: 112px;
         }
 
         .footer-top {
