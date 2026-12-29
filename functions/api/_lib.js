@@ -4,16 +4,18 @@
  * Used by the public storefront APIs and the /api/admin APIs.
  */
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export const DEFAULT_SETTINGS = {
   store_name: 'Glimpse Parfums',
   currency: 'EGP',
   shipping_fee: '100',
+  free_shipping_min_qty: '2',
   free_shipping_threshold: '0',
   low_stock_threshold: '3',
   support_phone: '',
   instagram: 'glimpse.fragrances',
+  instapay_address: 'moelboghdady20@instapay',
   announcement: '',
   store_email: ''
 };
@@ -123,10 +125,10 @@ export const seedProducts = [
     inspired_image: 'assets/originals/apple-brandy.webp',
     hours_text: 'LASTS 10+ HRS On Clothes',
     images: ['assets/Chilled Apple.webp?v=3', 'assets/Chilled Apple notes.webp', 'assets/Chilled Apple vibe.webp'],
-    description: '“Imagine biting into a fresh, crisp apple straight out of the fridge, then mixing that freshness with the smooth, slightly boozy smell of apple brandy. There\'s a cool citrus-cardamom opening, followed by juicy apple, a touch of pineapple and a warm liquor-like sweetness. As it dries down, vanilla, moss and clean woods make it smoother and more sophisticated.”',
+    description: "Imagine biting into a fresh, crisp apple straight out of the fridge, then mixing that freshness with the smooth, slightly boozy smell of apple brandy. There's a cool citrus opening, followed by juicy apple and warm cedarwood. As it dries down, smooth vanilla makes it clean, balanced, and refined.",
     feels_like: ['Crisp & cool', 'Juicy apple', 'Smooth & boozy'],
     when_to_use: ['All seasons', 'Evening', 'Special occasions', 'Smart-casual'],
-    notes: { top: ['Cardamom', 'Bergamot', 'Pineapple'], heart: ['Apple', 'Brandy', 'Rum', 'Pineapple', 'Vanilla', 'Moss'], base: ['Cedarwood', 'Ambroxan'] },
+    notes: { top: ['Apple', 'Bergamot'], heart: ['Cedarwood'], base: ['Vanilla'] },
     longevity: {
       skinLabel: '6–9 HRS', skinPercent: 54, clothesLabel: '10+ HRS', clothesPercent: 21,
       sillageLabel: '5–7 HRS', sillageDots: 2,
@@ -269,6 +271,12 @@ async function hmac(secret, message) {
 
 export const SESSION_COOKIE = 'glimpse_admin';
 const SESSION_SECONDS = 7 * 24 * 3600;
+
+export function parseIntSetting(raw, fallback) {
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  const n = parseInt(raw, 10);
+  return Number.isFinite(n) ? n : fallback;
+}
 
 export async function getSetting(db, key) {
   const row = await db.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first();
@@ -487,6 +495,21 @@ async function initSchema(db) {
 
   if (version < 1) {
     await seedDatabase(db);
+  }
+  if (version < 2) {
+    for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {
+      const row = await db.prepare('SELECT value FROM settings WHERE key = ?').bind(key).first();
+      if (!row) await setSetting(db, key, value);
+    }
+    const ca = await db.prepare("SELECT notes FROM products WHERE id = 'chilled-apple'").first();
+    if (ca && String(ca.notes || '').includes('Pineapple')) {
+      const cleanCa = seedProducts.find(p => p.id === 'chilled-apple');
+      if (cleanCa) {
+        await db.prepare(
+          "UPDATE products SET notes = ?, description = ?, updated_at = ? WHERE id = 'chilled-apple'"
+        ).bind(JSON.stringify(cleanCa.notes), cleanCa.description, new Date().toISOString()).run();
+      }
+    }
     await setSetting(db, 'schema_version', String(SCHEMA_VERSION));
   }
 }

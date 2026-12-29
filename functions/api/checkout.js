@@ -1,6 +1,7 @@
 import {
   ensureSchema,
   getSetting,
+  parseIntSetting,
   readJson,
   json,
   fail
@@ -106,7 +107,7 @@ function orderMessage({ orderNumber, fullName, phone, secondaryPhone, address, i
     `📍 <b>Address:</b> ${escapeHtml(address)}\n\n` +
     `📦 <b>Items:</b>\n${buildItemLines(items, remaining)}` +
     `\n\n💰 <b>Subtotal:</b> ${escapeHtml(subtotal)} EGP` +
-    `\n🚚 <b>Shipping:</b> ${escapeHtml(shipping)} EGP` +
+    `\n🚚 <b>Shipping:</b> ${shipping === 0 ? 'FREE (2+ bottles)' : escapeHtml(shipping) + ' EGP'}` +
     (discountCode ? `\n🏷️ <b>Discount:</b> ${escapeHtml(discountCode)} (−${escapeHtml(discountAmount)} EGP)` : '') +
     `\n💳 <b>Payment:</b> ${escapeHtml(paymentMethod)}` +
     `\n🧾 <b>Total:</b> ${escapeHtml(total)} EGP` +
@@ -187,8 +188,10 @@ export async function onRequestPost(context) {
     }
 
     const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shippingFee = parseInt(await getSetting(env.DB, 'shipping_fee'), 10) || 0;
-    const freeThreshold = parseInt(await getSetting(env.DB, 'free_shipping_threshold'), 10) || 0;
+    const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+    const shippingFee = parseIntSetting(await getSetting(env.DB, 'shipping_fee'), 100);
+    const freeMinQty = parseIntSetting(await getSetting(env.DB, 'free_shipping_min_qty'), 2);
+    const freeThreshold = parseIntSetting(await getSetting(env.DB, 'free_shipping_threshold'), 0);
 
     let discount = null;
     let appliedDiscount = 0;
@@ -214,7 +217,10 @@ export async function onRequestPost(context) {
       }
     }
 
-    const shipping = subtotal > 0 && (freeThreshold <= 0 || subtotal - appliedDiscount < freeThreshold)
+    const qualifiesFreeShipping =
+      (freeMinQty > 0 && totalQty >= freeMinQty) ||
+      (freeThreshold > 0 && subtotal - appliedDiscount >= freeThreshold);
+    const shipping = subtotal > 0 && !qualifiesFreeShipping
       ? shippingFee
       : 0;
     const total = Math.max(0, subtotal - appliedDiscount + shipping);
