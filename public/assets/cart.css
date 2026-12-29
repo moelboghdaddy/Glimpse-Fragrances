@@ -161,14 +161,15 @@
   padding-right: 26px;
 }
 .cart-item img {
-  width: 52px;
-  height: 52px;
-  object-fit: contain;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
   background: #F6F6F4;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 4px;
-  padding: 2px;
+  padding: 0;
   flex-shrink: 0;
+  display: block;
 }
 .cart-item-info { min-width: 0; flex: 1; }
 .cart-item-name {
@@ -249,13 +250,14 @@
 }
 .cart-upsell-card img {
   width: 42px;
-  height: 42px;
-  object-fit: contain;
+  height: 56px;
+  object-fit: cover;
   background: #FFFFFF;
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 4px;
-  padding: 2px;
+  padding: 0;
   flex-shrink: 0;
+  display: block;
 }
 .cart-upsell-meta { min-width: 0; flex: 1; }
 .cart-upsell-name {
