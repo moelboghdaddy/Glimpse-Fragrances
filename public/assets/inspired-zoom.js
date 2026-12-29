@@ -23,6 +23,18 @@
 
     inner = document.createElement('div');
     inner.className = 'inspire-lightbox-inner';
+    inner.style.position = 'relative';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'inspire-lightbox-close';
+    closeBtn.setAttribute('aria-label', 'Close preview');
+    closeBtn.textContent = '×';
+    closeBtn.style.cssText = 'position:absolute;top:8px;right:10px;width:30px;height:30px;border:none;background:transparent;color:#666;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+    closeBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      close();
+    });
 
     boxImg = document.createElement('img');
     boxImg.className = 'inspire-lightbox-img';
@@ -38,8 +50,14 @@
     boxName = document.createElement('span');
     boxName.className = 'inspire-lightbox-name';
 
+    var hint = document.createElement('span');
+    hint.style.cssText = 'display:block;margin-top:8px;font-style:normal;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#999;';
+    hint.textContent = 'Tap anywhere to close';
+
     cap.appendChild(kicker);
     cap.appendChild(boxName);
+    cap.appendChild(hint);
+    inner.appendChild(closeBtn);
     inner.appendChild(boxImg);
     inner.appendChild(cap);
     box.appendChild(inner);
