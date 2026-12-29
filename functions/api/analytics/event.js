@@ -1,6 +1,14 @@
 import { ensureSchema, json, fail } from '../_lib.js';
 
-const ALLOWED = ['PAGE_VIEW', 'ADD_TO_CART', 'PURCHASE_SUCCESS', 'DWELL_TIME', 'CHECKOUT_START'];
+const ALLOWED = [
+  'PAGE_VIEW',
+  'PRODUCT_VIEW',
+  'ADD_TO_CART',
+  'UPSELL_CLICK',
+  'CHECKOUT_START',
+  'PURCHASE_SUCCESS',
+  'DWELL_TIME'
+];
 
 function trimmed(value, max) {
   return String(value == null ? '' : value).slice(0, max);
