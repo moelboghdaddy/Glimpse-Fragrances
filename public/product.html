@@ -2,8 +2,6 @@
 <html lang="en">
 
 <head>
-
-  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Glimpse — Indulge in Luxury</title>
@@ -16,9 +14,40 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet">
-    <link rel="stylesheet" href="assets/cart.css">
+    <link rel="stylesheet" href="assets/cart.css?v=3">
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.__glimpseMetaPixelInit = true;
+      fbq('init', '1656239362300196');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1656239362300196&ev=PageView&noscript=1" alt="" /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- TikTok Pixel Code Start -->
+    <script>
+      !function (w, d, t) {
+        w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+        var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+        ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+        window.__glimpseTikTokPixelInit = true;
+        ttq.load('DCPGAGJC77U3NG9AOPD0');
+        ttq.page();
+      }(window, document, 'ttq');
+    </script>
+    <!-- TikTok Pixel Code End -->
     <style>
       :root {
         --ink: #050505;
@@ -78,15 +107,13 @@
 
       .reveal {
         opacity: 0;
-        transform: translateY(18px);
-        filter: blur(6px);
-        transition: opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease;
+        transform: translateY(12px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
       }
 
       .reveal.in {
         opacity: 1;
         transform: translateY(0);
-        filter: blur(0);
       }
 
       /* ---------- NAV ---------- */
@@ -224,54 +251,59 @@
       .gallery-slide img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: center;
+        background: #F7F7F5;
       }
 
       .gallery-arrow {
         position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
+        bottom: 12px;
         z-index: 3;
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
-        border: none;
+        border: 1px solid rgba(0, 0, 0, 0.14);
         cursor: pointer;
-        background: rgba(0, 0, 0, 0.45);
-        color: #fff;
+        background: rgba(255, 255, 255, 0.88);
+        color: #121212;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background .2s ease;
+        transition: background .2s ease, border-color .2s ease;
       }
 
       .gallery-arrow:hover {
-        background: rgba(0, 0, 0, 0.7);
+        background: #FFFFFF;
+        border-color: #121212;
       }
 
       .gallery-arrow.prev {
-        left: 16px;
+        left: 12px;
       }
 
       .gallery-arrow.next {
-        right: 16px;
+        right: 12px;
       }
 
       .gallery-arrow svg {
-        width: 16px;
-        height: 16px;
-        stroke: #fff;
+        width: 15px;
+        height: 15px;
+        stroke: #121212;
       }
 
       .gallery-dots {
         position: absolute;
-        bottom: 16px;
+        bottom: 18px;
         left: 50%;
         transform: translateX(-50%);
         z-index: 3;
         display: flex;
         gap: 8px;
+        padding: 5px 10px;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(0, 0, 0, 0.08);
       }
 
       .gallery-dot {
@@ -898,41 +930,174 @@
         font-weight: 500;
       }
 
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
       .related-card {
         display: flex;
         align-items: center;
-        gap: 32px;
+        gap: 24px;
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: 6px;
-        padding: 24px;
-        background: rgba(255, 255, 255, 0.03);
+        padding: 20px;
+        background: #FFFFFF;
         transition: border-color .3s ease, transform .3s ease;
-        max-width: 560px;
       }
 
       .related-card:hover {
-        border-color: var(--gold);
+        border-color: #121212;
         transform: translateY(-3px);
       }
 
       .related-card img {
-        width: 150px;
-        height: 190px;
-        object-fit: cover;
+        width: 112px;
+        height: 136px;
+        object-fit: contain;
+        background: #F7F7F5;
+        padding: 6px;
         border-radius: 4px;
         flex-shrink: 0;
       }
 
       .related-card h3 {
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 500;
-        margin-bottom: 6px;
+        margin-bottom: 4px;
+        color: #121212;
+      }
+
+      .related-card-sub {
+        font-size: 12px;
+        font-style: italic;
+        color: rgba(18, 18, 18, 0.55);
+        margin-bottom: 10px;
+        line-height: 1.4;
       }
 
       .related-card .price-now {
         font-family: 'Fraunces', serif;
-        font-size: 18px;
-        color: var(--gold);
+        font-size: 17px;
+        color: #121212;
+      }
+
+      /* ---------- MINIMAL PDP TRUST STRIP ---------- */
+      .trust-strip {
+        margin-top: 16px;
+        padding: 14px 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12.5px;
+        color: rgba(18, 18, 18, 0.78);
+        line-height: 1.4;
+      }
+
+      .trust-item svg {
+        width: 14px;
+        height: 14px;
+        stroke: #121212;
+        flex-shrink: 0;
+      }
+
+      .trust-item strong {
+        color: #121212;
+        font-weight: 700;
+      }
+
+      /* ---------- PDP VERIFIED REVIEWS ---------- */
+      .pdp-reviews {
+        padding: 56px 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        background: #FFFFFF;
+      }
+
+      .pdp-reviews-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .pdp-reviews-head h2 {
+        font-size: clamp(24px, 3vw, 34px);
+        font-weight: 300;
+        color: #121212;
+        margin-top: 6px;
+      }
+
+      .pdp-reviews-head h2 em {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 500;
+      }
+
+      .pdp-reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .pdp-review-card {
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 4px;
+        padding: 20px 18px;
+        background: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .pdp-review-stars {
+        display: flex;
+        gap: 3px;
+        color: #121212;
+        margin-bottom: 10px;
+      }
+
+      .pdp-review-stars svg {
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+      }
+
+      .pdp-review-quote {
+        font-family: 'Cairo', 'Manrope', sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #121212;
+        font-weight: 500;
+        text-align: right;
+      }
+
+      .pdp-review-meta {
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(18, 18, 18, 0.5);
+        font-weight: 600;
+        padding-top: 10px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* ---------- MOBILE STICKY ADD TO CART ---------- */
+      .sticky-atc {
+        display: none;
       }
 
       /* ---------- FOOTER ---------- */
@@ -1036,6 +1201,10 @@
       }
 
       @media (max-width:860px) {
+        .wrap {
+          padding: 0 18px;
+        }
+
         header nav.wrap {
           height: 56px;
           padding: 0 16px;
@@ -1055,16 +1224,87 @@
           display: none;
         }
 
+        .breadcrumb {
+          padding-top: 16px;
+          font-size: 11px;
+        }
+
+        .product-detail {
+          padding: 18px 0 24px;
+        }
+
         .detail-grid {
           grid-template-columns: 1fr;
-          gap: 36px;
+          gap: 20px;
+        }
+
+        .detail-gallery {
+          aspect-ratio: 1 / 1;
+          max-height: 360px;
+        }
+
+        .detail-info h1 {
+          font-size: 32px;
+          margin: 6px 0 8px;
+        }
+
+        .detail-inspired {
+          margin-bottom: 16px;
+        }
+
+        .smell-similarity {
+          margin: -4px 0 14px;
+        }
+
+        .detail-price {
+          font-size: 26px;
+          margin-bottom: 4px;
+        }
+
+        .detail-size {
+          margin-bottom: 18px;
+        }
+
+        .qty-row {
+          gap: 12px;
+          margin-bottom: 12px;
         }
 
         .detail-copy {
           grid-template-columns: 1fr;
-          gap: 36px;
-          margin-top: 36px;
-          padding-top: 32px;
+          gap: 28px;
+          margin-top: 28px;
+          padding-top: 26px;
+        }
+
+        .pdp-reviews {
+          padding: 40px 0;
+        }
+
+        .pdp-reviews-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .related {
+          padding: 56px 0 96px;
+        }
+
+        .related-grid {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+
+        .related-card {
+          flex-direction: row;
+          align-items: center;
+          gap: 16px;
+          padding: 14px;
+        }
+
+        .related-card img {
+          width: 84px;
+          height: 102px;
         }
 
         .footer-top {
@@ -1072,9 +1312,69 @@
           gap: 36px;
         }
 
-        .related-card {
-          flex-direction: column;
-          align-items: flex-start;
+        footer {
+          padding-bottom: 92px;
+        }
+
+        .sticky-atc {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 90;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(8px);
+          border-top: 1px solid rgba(0, 0, 0, 0.12);
+          padding: 10px 16px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          transform: translateY(105%);
+          transition: transform .25s ease;
+        }
+
+        .sticky-atc.visible {
+          transform: translateY(0);
+        }
+
+        .sticky-atc-meta {
+          min-width: 0;
+        }
+
+        .sticky-atc-name {
+          font-family: 'Fraunces', serif;
+          font-size: 15px;
+          color: #121212;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .sticky-atc-price {
+          font-size: 12px;
+          color: #555555;
+          font-weight: 600;
+        }
+
+        .sticky-atc-btn {
+          flex-shrink: 0;
+          background: #121212;
+          color: #FFFFFF;
+          border: none;
+          border-radius: 2px;
+          padding: 12px 20px;
+          font-family: 'Manrope', sans-serif;
+          font-size: 11.5px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .sticky-atc-btn:disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
         }
       }
 
@@ -1386,7 +1686,7 @@
               <span>Subtotal</span>
               <strong id="cart-subtotal-value">0 EGP</strong>
             </div>
-            <div class="cart-shipping-note">+ 100 EGP shipping at checkout</div>
+            <div class="cart-shipping-note">100 EGP flat shipping · Free on 2+ bottles</div>
             <a href="checkout.html" class="cart-checkout-btn disabled" id="cart-checkout-btn">Checkout</a>
           </div>
         </div>
@@ -1402,7 +1702,7 @@
 
   <section class="product-detail">
     <div class="wrap detail-grid">
-      <div class="detail-gallery reveal">
+      <div class="detail-gallery reveal in">
         <div class="gallery-track" id="gallery-track"></div>
         <button class="gallery-arrow prev" id="gallery-prev" aria-label="Previous image">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1416,7 +1716,7 @@
         </button>
         <div class="gallery-dots" id="gallery-dots"></div>
       </div>
-      <div class="detail-info reveal">
+      <div class="detail-info reveal in">
         <span class="section-tag">Eau de Parfum</span>
         <h1 id="product-name"></h1>
         <span class="unisex-badge" id="product-badge">Unisex</span>
@@ -1441,6 +1741,21 @@
           <button class="btn-add" id="add-to-cart">Add to Cart</button>
         </div>
         <button class="btn-buy-now" id="buy-now">Buy Now</button>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            <span><strong>Free shipping</strong> on 2+ bottles (100 EGP single bottle)</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span><strong>3-day return</strong> &amp; 14-day exchange guarantee</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Cash on Delivery &amp; InstaPay · 2–4 days delivery across Egypt</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1470,8 +1785,8 @@
             </svg>
             <h4>Return &amp; Exchange Policy</h4>
           </div>
-          <p>Our customers are special as our products, so anyone can refund the order after 3 days of receiving the order and get the perfume’s value back, or exchange it within 14 days and pay for the shipping only.</p>
-          <p class="policy-note"><strong>Note:</strong> You must send us on Instagram <a href="https://instagram.com/glimpse.fragrances" target="_blank" rel="noopener" class="return-policy-link">glimpse.fragrances</a> a picture of the perfume as it haven't been used that much and the bottle and package are on their original state.</p>
+          <p>We stand behind every bottle. You can return your order <strong>within 3 days</strong> of delivery for a full refund of the perfume’s value, or exchange it <strong>within 14 days</strong> (shipping fee only).</p>
+          <p class="policy-note"><strong>Note:</strong> Simply message us on Instagram <a href="https://instagram.com/glimpse.fragrances" target="_blank" rel="noopener" class="return-policy-link">@glimpse.fragrances</a> with a photo showing the bottle has been lightly tested and remains in its original packaging.</p>
         </div>
 
         <div class="notes-block">
@@ -1558,18 +1873,62 @@
     </div>
   </section>
 
+  <section class="pdp-reviews">
+    <div class="wrap">
+      <div class="pdp-reviews-head reveal">
+        <div>
+          <span class="section-tag">Verified Feedback</span>
+          <h2>What our <em>clients</em> say</h2>
+        </div>
+      </div>
+      <div class="pdp-reviews-grid">
+        <article class="pdp-review-card reveal">
+          <div>
+            <div class="pdp-review-stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="pdp-review-quote" dir="rtl">«الناس زمايلي هنا عجبهم اوي البرفيوم بتاعي... ومديري علق عليه النهارده مرتين وقولتله انه لوكال براند مبقاش مصدق.»</p>
+          </div>
+          <div class="pdp-review-meta"><span>Verified Customer</span><span>WhatsApp</span></div>
+        </article>
+        <article class="pdp-review-card reveal">
+          <div>
+            <div class="pdp-review-stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="pdp-review-quote" dir="rtl">«البيرفيوم تحفه بجد وثابته اوي وان شاء الله دا مش اخر تعامل معاكو — مستنياكو فالبازار الجديد.»</p>
+          </div>
+          <div class="pdp-review-meta"><span>Verified Customer</span><span>Instagram</span></div>
+        </article>
+        <article class="pdp-review-card reveal">
+          <div>
+            <div class="pdp-review-stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="pdp-review-quote" dir="rtl">«هو خطير بجد مفهوش غلطه و سمري اوي و فريش كده.»</p>
+          </div>
+          <div class="pdp-review-meta"><span>Verified Customer</span><span>Instagram</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="related">
     <div class="wrap related-inner">
       <h2 class="reveal">You may also <em>like</em></h2>
-      <a class="related-card reveal" id="related-link" href="#">
-        <img id="related-image" src="" alt="">
-        <div>
-          <h3 id="related-name"></h3>
-          <div class="price-now" id="related-price"></div>
-          <div class="stock-note" id="related-oos" style="display:none; margin-top:8px; margin-bottom:0;">Out of Stock
-          </div>
-        </div>
-      </a>
+      <div class="related-grid" id="related-grid"></div>
     </div>
   </section>
 
@@ -1595,11 +1954,20 @@
     </div>
   </footer>
 
+  <!-- Mobile Sticky Add to Cart -->
+  <div class="sticky-atc" id="sticky-atc" aria-hidden="true">
+    <div class="sticky-atc-meta">
+      <div class="sticky-atc-name" id="sticky-atc-name"></div>
+      <div class="sticky-atc-price" id="sticky-atc-price"></div>
+    </div>
+    <button type="button" class="sticky-atc-btn" id="sticky-atc-btn">Add to Cart</button>
+  </div>
+
   <script src="/api/products?format=js"></script>
-  <script src="assets/cart.js"></script>
-  <script src="assets/inspired-zoom.js"></script>
+  <script src="assets/cart.js?v=3"></script>
+  <script src="assets/inspired-zoom.js?v=3"></script>
   <script src="assets/stock.js"></script>
-  <script src="/tracker.js?v=2"></script>
+  <script src="/tracker.js?v=4"></script>
   <script>
     const PRODUCT_ORDER = ["portofino", "tropical-chill", "cold-fire", "oud-al-ameer", "chilled-apple", "bold-and-sweet"];
 
@@ -1774,13 +2142,13 @@
         badge: "Unisex",
         size: "50 ML · Eau de Parfum · Unisex",
         inStock: true,
-        desc: "“Imagine biting into a fresh, crisp apple straight out of the fridge, then mixing that freshness with the smooth, slightly boozy smell of apple brandy. There's a cool citrus-cardamom opening, followed by juicy apple, a touch of pineapple and a warm liquor-like sweetness. As it dries down, vanilla, moss and clean woods make it smoother and more sophisticated.”",
+        desc: "Imagine biting into a fresh, crisp apple straight out of the fridge, then mixing that freshness with the smooth, slightly boozy smell of apple brandy. There's a cool citrus opening, followed by juicy apple and warm cedarwood. As it dries down, smooth vanilla makes it clean, balanced, and refined.",
         feelsLike: ["Crisp & cool", "Juicy apple", "Smooth & boozy"],
         whenToUse: ["All seasons", "Evening", "Special occasions", "Smart-casual"],
         notes: {
-          top: ["Cardamom", "Bergamot", "Pineapple"],
-          heart: ["Apple", "Brandy", "Rum", "Pineapple", "Vanilla", "Moss"],
-          base: ["Cedarwood", "Ambroxan"]
+          top: ["Apple", "Bergamot"],
+          heart: ["Cedarwood"],
+          base: ["Vanilla"]
         },
         longevity: {
           skinLabel: "6–9 HRS",
@@ -1951,10 +2319,35 @@
       document.querySelectorAll('.gallery-dot').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
     }
 
-    function applyStockState(p, other) {
+    function renderRelated(currentId) {
+      const grid = document.getElementById('related-grid');
+      if (!grid) return;
+      const inStockOthers = PRODUCT_ORDER
+        .filter(pid => pid !== currentId && PRODUCTS[pid] && PRODUCTS[pid].inStock)
+        .slice(0, 2);
+      const picks = inStockOthers.length
+        ? inStockOthers
+        : PRODUCT_ORDER.filter(pid => pid !== currentId && PRODUCTS[pid]).slice(0, 2);
+
+      grid.innerHTML = picks.map(pid => {
+        const item = PRODUCTS[pid];
+        return `<a class="related-card reveal in" href="product.html?id=${encodeURIComponent(pid)}">
+          <img src="${mainImage(item.images[0])}" alt="${item.name} perfume bottle">
+          <div>
+            <h3>${item.name}</h3>
+            <div class="related-card-sub">${item.inspired || ''}</div>
+            <div class="price-now">${item.price}</div>
+            ${item.inStock ? '' : '<div class="stock-note" style="margin-top:8px; margin-bottom:0;">Out of Stock</div>'}
+          </div>
+        </a>`;
+      }).join('');
+    }
+
+    function applyStockState(p) {
       const stockNote = document.getElementById('stock-note');
       const addBtn = document.getElementById('add-to-cart');
       const buyNowBtn = document.getElementById('buy-now');
+      const stickyBtn = document.getElementById('sticky-atc-btn');
 
       stockNote.style.display = p.inStock ? 'none' : 'inline-block';
       addBtn.disabled = !p.inStock;
@@ -1964,24 +2357,29 @@
       document.getElementById('qty-minus').disabled = !p.inStock;
       document.getElementById('qty-plus').disabled = !p.inStock;
 
-      if (other) {
-        document.getElementById('related-oos').style.display = other.inStock ? 'none' : 'inline-block';
+      if (stickyBtn) {
+        stickyBtn.disabled = !p.inStock;
+        stickyBtn.textContent = p.inStock ? 'Add to Cart' : 'Out of Stock';
       }
+
+      renderRelated(p.id);
     }
 
     function renderProduct() {
-      const id = getParam('id') in PRODUCTS ? getParam('id') : 'portofino';
-      const otherId = PRODUCT_ORDER[(PRODUCT_ORDER.indexOf(id) + 1) % PRODUCT_ORDER.length];
+      const id = getParam('id') in PRODUCTS ? getParam('id') : 'oud-al-ameer';
       const p = PRODUCTS[id];
-      const other = PRODUCTS[otherId];
       currentProduct = p;
-      currentOther = other;
+      currentOther = null;
 
       document.title = `Glimpse — ${p.name}`;
       document.getElementById('crumb-name').textContent = p.name;
       document.getElementById('product-name').textContent = p.name;
       document.getElementById('product-badge').textContent = p.badge;
       document.getElementById('product-inspired').textContent = p.inspired;
+      const stickyName = document.getElementById('sticky-atc-name');
+      const stickyPrice = document.getElementById('sticky-atc-price');
+      if (stickyName) stickyName.textContent = p.name;
+      if (stickyPrice) stickyPrice.textContent = p.price + ' · Free shipping 2+';
       const inspiredImg = document.getElementById('product-inspired-img');
       const originalName = p.inspired.replace(/^Inspired by\s+/i, '');
       inspiredImg.src = p.inspiredImage;
@@ -2451,14 +2849,8 @@
 
       buildGallery();
 
-      // Stock state
-      applyStockState(p, other);
-
-      document.getElementById('related-link').href = `product.html?id=${otherId}`;
-      document.getElementById('related-image').src = mainImage(other.images[0]);
-      document.getElementById('related-image').alt = other.name + " perfume bottle";
-      document.getElementById('related-name').textContent = other.name;
-      document.getElementById('related-price').textContent = other.price;
+      // Stock state + related in-stock recommendations
+      applyStockState(p);
     }
 
     document.getElementById('gallery-prev').addEventListener('click', () => {
@@ -2485,7 +2877,7 @@
         if (PRODUCTS[id]) PRODUCTS[id].inStock = !!status[id];
       });
 
-      if (currentProduct) applyStockState(currentProduct, currentOther);
+      if (currentProduct) applyStockState(currentProduct);
     }).catch(() => {});
 
     // Quantity stepper
@@ -2512,33 +2904,62 @@
     }
 
     const addBtn = document.getElementById('add-to-cart');
-    addBtn.addEventListener('click', () => {
-      if (!currentProduct.inStock) return;
+    function triggerAddToCart(openDrawerAfter) {
+      if (!currentProduct || !currentProduct.inStock) return;
       addCurrentProductToCart();
 
-      // Fly-to-cart animation, launched from the gallery's current image
       const galleryImg = document.querySelector('#gallery-track .gallery-slide .swap-base, #gallery-track .gallery-slide > img');
-      if (galleryImg && window.GlimpseCart) {
+      if (galleryImg && window.GlimpseCart && window.GlimpseCart.flyToCart) {
         window.GlimpseCart.flyToCart(galleryImg.src, galleryImg.getBoundingClientRect());
       }
 
       addBtn.textContent = 'Added ✓';
       addBtn.classList.add('added');
       setTimeout(() => { addBtn.textContent = 'Add to Cart'; addBtn.classList.remove('added'); }, 1800);
-    });
+
+      if (openDrawerAfter && window.GlimpseCart && window.GlimpseCart.openCart) {
+        setTimeout(() => { window.GlimpseCart.openCart(); }, 420);
+      }
+    }
+
+    addBtn.addEventListener('click', () => triggerAddToCart(true));
+
+    const stickyBtn = document.getElementById('sticky-atc-btn');
+    if (stickyBtn) {
+      stickyBtn.addEventListener('click', () => triggerAddToCart(true));
+    }
 
     const buyNowBtn = document.getElementById('buy-now');
     buyNowBtn.addEventListener('click', () => {
-      if (!currentProduct.inStock) return;
+      if (!currentProduct || !currentProduct.inStock) return;
       addCurrentProductToCart();
-      window.location.href = 'checkout.html';
+      // Give Meta Pixel AddToCart beacon ~220ms to dispatch before navigating
+      setTimeout(() => { window.location.href = 'checkout.html'; }, 220);
     });
 
-    // Scroll reveal
+    // Show mobile sticky ATC bar only after main Add to Cart scrolls out of view
+    const stickyBar = document.getElementById('sticky-atc');
+    if (stickyBar && addBtn && 'IntersectionObserver' in window) {
+      const stickyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+          stickyBar.classList.toggle('visible', show);
+          stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        });
+      }, { threshold: 0 });
+      stickyObserver.observe(addBtn);
+    }
+
+    // Crisp scroll reveal with safety fallback
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight + 120) el.classList.add('in');
+      });
+    }, 350);
   </script>
 
 </body>

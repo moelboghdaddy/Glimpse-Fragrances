@@ -1,55 +1,68 @@
 /**
- * Glimpse Analytics Tracker (tracker.js)
- * Automatically tracks:
- * - PAGE_VIEW on initial script execution
- * - DWELL_TIME using navigator.sendBeacon on page visibility change or unload
- * 
- * Provides API for custom events:
- * - window.GlimpseTracker.trackAddToCart(item)
- * - window.GlimpseTracker.trackPurchaseSuccess(order)
- * - window.GlimpseTracker.trackEvent(eventType, metadata)
+ * Glimpse Unified Analytics & Meta Pixel Tracker (tracker.js)
+ * Tracks every customer step to BOTH Cloudflare D1 (/api/analytics/event)
+ * AND Meta Pixel (1656239362300196):
+ * - PAGE_VIEW (with UTM source/campaign & referrer attribution)
+ * - PRODUCT_VIEW (product page views per perfume)
+ * - ADD_TO_CART (every add-to-cart + upsell detection)
+ * - UPSELL_CLICK (in-cart free-shipping upsell clicks)
+ * - CHECKOUT_START (checkout initiation)
+ * - PURCHASE_SUCCESS (verified /api/checkout completion)
+ * - DWELL_TIME (time spent per page)
  */
 (function () {
   'use strict';
 
-  const ENDPOINT = '/api/analytics/event';
-  const SESSION_STORAGE_KEY = 'glimpse_analytics_session_id';
+  var ENDPOINT = '/api/analytics/event';
+  var SESSION_STORAGE_KEY = 'glimpse_analytics_session_id';
+  var UTM_STORAGE_KEY = 'glimpse_analytics_utm';
+  var PIXEL_ID = '1656239362300196';
+  var TIKTOK_PIXEL_ID = 'DCPGAGJC77U3NG9AOPD0';
+  var CURRENCY = 'EGP';
 
-  // 1. Session ID Management (persists across page navigations in the current tab/session)
   function getOrCreateSessionId() {
-    let sid = null;
-    try {
-      sid = sessionStorage.getItem(SESSION_STORAGE_KEY);
-    } catch (e) {}
-
+    var sid = null;
+    try { sid = sessionStorage.getItem(SESSION_STORAGE_KEY); } catch (e) {}
     if (!sid) {
-      const rand = Math.random().toString(36).substring(2, 10);
-      const time = Date.now().toString(36);
-      sid = `s_${time}_${rand}`;
-      try {
-        sessionStorage.setItem(SESSION_STORAGE_KEY, sid);
-      } catch (e) {}
+      var rand = Math.random().toString(36).substring(2, 10);
+      var time = Date.now().toString(36);
+      sid = 's_' + time + '_' + rand;
+      try { sessionStorage.setItem(SESSION_STORAGE_KEY, sid); } catch (e) {}
     }
     return sid;
   }
 
-  const sessionId = getOrCreateSessionId();
-  const currentPage = window.location.pathname + window.location.search;
+  function readUtmParams() {
+    var out = {};
+    try {
+      var saved = sessionStorage.getItem(UTM_STORAGE_KEY);
+      if (saved) out = JSON.parse(saved) || {};
+    } catch (e) {}
+    try {
+      var params = new URLSearchParams(window.location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+        var v = params.get(k);
+        if (v) out[k] = v.slice(0, 120);
+      });
+      if (params.get('fbclid') && !out.utm_source) out.utm_source = 'facebook';
+      if (params.get('ttclid') && !out.utm_source) out.utm_source = 'tiktok';
+      if (Object.keys(out).length) sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(out));
+    } catch (e) {}
+    return out;
+  }
 
-  // 2. Transport Utility (Prefers navigator.sendBeacon, falls back to keepalive fetch)
+  var sessionId = getOrCreateSessionId();
+  var utm = readUtmParams();
+  var currentPage = window.location.pathname + window.location.search;
+
   function sendAnalytics(payload) {
-    const bodyStr = JSON.stringify(payload);
-
+    var bodyStr = JSON.stringify(payload);
     if (navigator.sendBeacon) {
       try {
-        const blob = new Blob([bodyStr], { type: 'application/json' });
-        const queued = navigator.sendBeacon(ENDPOINT, blob);
-        if (queued) return true;
-      } catch (err) {
-        // Fall through to fetch
-      }
+        var blob = new Blob([bodyStr], { type: 'application/json' });
+        if (navigator.sendBeacon(ENDPOINT, blob)) return true;
+      } catch (err) {}
     }
-
     if (window.fetch) {
       fetch(ENDPOINT, {
         method: 'POST',
@@ -59,40 +72,27 @@
       }).catch(function () {});
       return true;
     }
-
-    // Fallback: synchronous XMLHttpRequest as last resort during unload
-    try {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', ENDPOINT, false);
-      xhr.setRequestHeader('Content-Type', 'application/json');
-      xhr.send(bodyStr);
-      return true;
-    } catch (e) {
-      return false;
-    }
+    return false;
   }
 
-  // 3. Generic Event Tracking
   function trackEvent(eventType, metadata, extraFields) {
-    const payload = Object.assign({
+    var payload = Object.assign({
       eventType: eventType,
       sessionId: sessionId,
       page: currentPage,
       referrer: document.referrer || '',
       dwellTime: 0,
-      metadata: metadata || {},
+      metadata: Object.assign({}, utm, metadata || {}),
       timestamp: new Date().toISOString()
     }, extraFields || {});
-
     return sendAnalytics(payload);
   }
 
-  // 4. Automatic PAGE_VIEW Tracking
-  let pageViewLogged = false;
+  // 1. PAGE_VIEW
+  var pageViewLogged = false;
   function trackPageView() {
     if (pageViewLogged) return;
     pageViewLogged = true;
-
     trackEvent('PAGE_VIEW', {
       title: document.title,
       viewportWidth: window.innerWidth,
@@ -101,19 +101,16 @@
     });
   }
 
-  // 5. Automatic DWELL_TIME Tracking
-  let sessionStartTime = Date.now();
-  let accumulatedDwellSeconds = 0;
-  let isCurrentlyVisible = !document.hidden;
-  let dwellSent = false;
+  // 2. DWELL_TIME
+  var sessionStartTime = Date.now();
+  var accumulatedDwellSeconds = 0;
+  var isCurrentlyVisible = !document.hidden;
 
   function recordVisibleSegment() {
     if (isCurrentlyVisible) {
-      const now = Date.now();
-      const elapsed = Math.round((now - sessionStartTime) / 1000);
-      if (elapsed > 0) {
-        accumulatedDwellSeconds += elapsed;
-      }
+      var now = Date.now();
+      var elapsed = Math.round((now - sessionStartTime) / 1000);
+      if (elapsed > 0) accumulatedDwellSeconds += elapsed;
       sessionStartTime = now;
     }
   }
@@ -121,19 +118,10 @@
   function flushDwellTime() {
     recordVisibleSegment();
     if (accumulatedDwellSeconds < 1) return;
-
-    trackEvent('DWELL_TIME', {
-      totalSeconds: accumulatedDwellSeconds
-    }, {
-      dwellTime: accumulatedDwellSeconds
-    });
-
-    dwellSent = true;
-    // Reset accumulated seconds after flush to prevent duplicate aggregation
+    trackEvent('DWELL_TIME', { totalSeconds: accumulatedDwellSeconds }, { dwellTime: accumulatedDwellSeconds });
     accumulatedDwellSeconds = 0;
   }
 
-  // Handle visibility changes (tab switching or minimization)
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
       isCurrentlyVisible = false;
@@ -143,37 +131,28 @@
       sessionStartTime = Date.now();
     }
   });
-
-  // Handle page exit (closing tab, navigating away)
   window.addEventListener('pagehide', flushDwellTime);
   window.addEventListener('beforeunload', flushDwellTime);
 
-  // 6. Specific E-Commerce Event Trackers
   function trackAddToCart(item) {
     return trackEvent('ADD_TO_CART', {
-      id: item.id || '',
-      name: item.name || '',
-      price: item.price || 0,
-      qty: item.qty || 1,
-      image: item.image || ''
+      id: (item && item.id) || '',
+      name: (item && item.name) || '',
+      price: (item && item.price) || 0,
+      qty: (item && item.qty) || 1
     });
   }
 
   function trackPurchaseSuccess(order) {
     return trackEvent('PURCHASE_SUCCESS', {
-      orderNumber: order.orderNumber || '',
-      subtotal: order.subtotal || 0,
-      total: order.total || 0,
-      currency: 'EGP',
-      paymentMethod: order.paymentMethod || '',
-      itemCount: Array.isArray(order.items) ? order.items.length : 0,
-      items: order.items || [],
-      customerName: order.customerName || '',
-      phone: order.phone || ''
+      orderNumber: (order && order.orderNumber) || '',
+      total: (order && order.total) || 0,
+      currency: CURRENCY,
+      paymentMethod: (order && order.paymentMethod) || '',
+      itemCount: (order && order.itemCount) || 0
     });
   }
 
-  // Expose Global Object
   window.GlimpseTracker = {
     sessionId: sessionId,
     trackEvent: trackEvent,
@@ -183,55 +162,92 @@
     flushDwellTime: flushDwellTime
   };
 
-  // Trigger initial pageview
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', trackPageView);
-  } else {
-    trackPageView();
+  function onReady(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
   }
-})();
 
-/* =========================================================================
-   Meta Pixel (ID: 1656239362300196)
-   Added alongside the internal Glimpse analytics above — no internal
-   tracking payloads, endpoints or event names were changed.
+  onReady(trackPageView);
 
-   Standard events:
-   - PageView          (automatic on every page that loads tracker.js)
-   - ViewContent       (product.html, after product details render)
-   - AddToCart         (when window.GlimpseCart.addToCart is called)
-   - InitiateCheckout  (checkout.html with items in cart)
-   - Purchase          (when /api/checkout responds with success)
-   ========================================================================= */
-(function () {
-  'use strict';
+  // Meta Pixel bootstrap (deduplicated with <head>)
+  if (!window.fbq) {
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = !0;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = !0;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  }
+  if (!window.__glimpseMetaPixelInit) {
+    window.__glimpseMetaPixelInit = true;
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
 
-  var PIXEL_ID = '1656239362300196';
-  var CURRENCY = 'EGP';
-
-  // Standard Meta Pixel bootstrap
-  !function (f, b, e, v, n, t, s) {
-    if (f.fbq) return;
-    n = f.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    };
-    if (!f._fbq) f._fbq = n;
-    n.push = n;
-    n.loaded = !0;
-    n.version = '2.0';
-    n.queue = [];
-    t = b.createElement(e);
-    t.async = !0;
-    t.src = v;
-    s = b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t, s);
-  }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-
-  window.fbq('init', PIXEL_ID);
-  window.fbq('track', 'PageView');
-
-  function safeTrack(eventName, params) {
+  function safeFbq(eventName, params) {
     try { window.fbq('track', eventName, params || {}); } catch (e) {}
+  }
+
+  // TikTok Pixel bootstrap (deduplicated with <head>)
+  if (!window.ttq) {
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t;
+      var ttq = w[t] = w[t] || [];
+      ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
+      ttq.setAndDefer = function (obj, fn) {
+        obj[fn] = function () { obj.push([fn].concat(Array.prototype.slice.call(arguments, 0))); };
+      };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (id) {
+        for (var e = ttq._i[id] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+        return e;
+      };
+      ttq.load = function (e, n) {
+        var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+        ttq._t = ttq._t || {}; ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+        var s = d.createElement('script'); s.type = 'text/javascript'; s.async = !0; s.src = r + '?sdkid=' + e + '&lib=' + t;
+        var first = d.getElementsByTagName('script')[0]; first.parentNode.insertBefore(s, first);
+      };
+    }(window, document, 'ttq');
+  }
+  if (!window.__glimpseTikTokPixelInit) {
+    window.__glimpseTikTokPixelInit = true;
+    try {
+      window.ttq.load(TIKTOK_PIXEL_ID);
+      window.ttq.page();
+    } catch (e) {}
+  }
+
+  function safeTtq(eventName, params) {
+    try {
+      if (window.ttq && typeof window.ttq.track === 'function') {
+        window.ttq.track(eventName, params || {});
+      }
+    } catch (e) {}
+  }
+
+  function toTikTokContents(items) {
+    return (Array.isArray(items) ? items : []).map(function (item) {
+      return {
+        content_id: String(item.id || ''),
+        content_type: 'product',
+        content_name: String(item.name || ''),
+        price: num(item.price),
+        quantity: num(item.quantity || item.qty) || 1
+      };
+    });
   }
 
   function num(v) {
@@ -244,75 +260,6 @@
     return num(parseFloat(cleaned));
   }
 
-  function onReady(fn) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', fn);
-    } else {
-      fn();
-    }
-  }
-
-  var path = window.location.pathname.toLowerCase();
-  var isProductPage = path.indexOf('product.html') !== -1 || path.indexOf('/product') !== -1;
-  var isCheckoutPage = path.indexOf('checkout.html') !== -1 || path.indexOf('/checkout') !== -1;
-
-  // 1) ViewContent — product page, once the product details have rendered
-  if (isProductPage) {
-    var viewContentSent = false;
-    function sendViewContent() {
-      if (viewContentSent) return true;
-      var nameEl = document.getElementById('product-name');
-      var priceEl = document.getElementById('product-price');
-      if (!nameEl || !nameEl.textContent.trim()) return false;
-      viewContentSent = true;
-
-      var params = new URLSearchParams(window.location.search);
-      var id = params.get('id') || 'portofino';
-      var value = priceEl ? parseAmount(priceEl.textContent) : 0;
-
-      safeTrack('ViewContent', {
-        content_ids: [id],
-        content_name: nameEl.textContent.trim(),
-        content_type: 'product',
-        value: value,
-        currency: CURRENCY
-      });
-      return true;
-    }
-
-    onReady(function () {
-      if (sendViewContent()) return;
-      var checks = 0;
-      var timer = setInterval(function () {
-        checks += 1;
-        if (sendViewContent() || checks > 40) clearInterval(timer);
-      }, 100);
-    });
-  }
-
-  // 2) AddToCart — wrap the existing cart API without changing its behaviour
-  if (window.GlimpseCart && typeof window.GlimpseCart.addToCart === 'function') {
-    var originalAddToCart = window.GlimpseCart.addToCart;
-    window.GlimpseCart.addToCart = function (item) {
-      var result = originalAddToCart.apply(this, arguments);
-      try {
-        var p = item || {};
-        var qty = num(p.qty) || 1;
-        var unitPrice = num(p.price);
-        safeTrack('AddToCart', {
-          content_ids: [String(p.id || '')],
-          content_name: String(p.name || ''),
-          content_type: 'product',
-          value: unitPrice * qty,
-          currency: CURRENCY,
-          num_items: qty
-        });
-      } catch (e) {}
-      return result;
-    };
-  }
-
-  // Helper: build Meta contents array from cart/order items
   function toContents(items) {
     return (Array.isArray(items) ? items : []).map(function (item) {
       var qty = num(item.quantity || item.qty) || 1;
@@ -325,7 +272,102 @@
     });
   }
 
-  // 3) InitiateCheckout — entering checkout with items in the cart
+  var path = window.location.pathname.toLowerCase();
+  var isProductPage = path.indexOf('product.html') !== -1 || path.indexOf('/product') !== -1;
+  var isCheckoutPage = path.indexOf('checkout.html') !== -1 || path.indexOf('/checkout') !== -1;
+
+  // 3. PRODUCT_VIEW + Meta ViewContent
+  if (isProductPage) {
+    var viewContentSent = false;
+    function sendProductView() {
+      if (viewContentSent) return true;
+      var nameEl = document.getElementById('product-name');
+      var priceEl = document.getElementById('product-price');
+      if (!nameEl || !nameEl.textContent.trim()) return false;
+      viewContentSent = true;
+
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id') || 'oud-al-ameer';
+      var name = nameEl.textContent.trim();
+      var value = priceEl ? parseAmount(priceEl.textContent) : 0;
+
+      trackEvent('PRODUCT_VIEW', { id: id, name: name, price: value });
+      safeFbq('ViewContent', {
+        content_ids: [id],
+        content_name: name,
+        content_type: 'product',
+        value: value,
+        currency: CURRENCY
+      });
+      safeTtq('ViewContent', {
+        contents: [{
+          content_id: id,
+          content_type: 'product',
+          content_name: name,
+          price: value,
+          quantity: 1
+        }],
+        value: value,
+        currency: CURRENCY
+      });
+      return true;
+    }
+
+    onReady(function () {
+      if (sendProductView()) return;
+      var checks = 0;
+      var timer = setInterval(function () {
+        checks += 1;
+        if (sendProductView() || checks > 40) clearInterval(timer);
+      }, 100);
+    });
+  }
+
+  // 4. ADD_TO_CART (both D1 analytics + Meta Pixel)
+  if (window.GlimpseCart && typeof window.GlimpseCart.addToCart === 'function') {
+    var originalAddToCart = window.GlimpseCart.addToCart;
+    window.GlimpseCart.addToCart = function (item) {
+      var result = originalAddToCart.apply(this, arguments);
+      try {
+        var p = item || {};
+        var qty = num(p.qty) || 1;
+        var unitPrice = num(p.price);
+        trackAddToCart({ id: String(p.id || ''), name: String(p.name || ''), price: unitPrice, qty: qty });
+        safeFbq('AddToCart', {
+          content_ids: [String(p.id || '')],
+          content_name: String(p.name || ''),
+          content_type: 'product',
+          value: unitPrice * qty,
+          currency: CURRENCY,
+          num_items: qty
+        });
+        safeTtq('AddToCart', {
+          contents: [{
+            content_id: String(p.id || ''),
+            content_type: 'product',
+            content_name: String(p.name || ''),
+            price: unitPrice,
+            quantity: qty
+          }],
+          value: unitPrice * qty,
+          currency: CURRENCY
+        });
+      } catch (e) {}
+      return result;
+    };
+  }
+
+  // Track in-cart upsell clicks
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.cart-upsell-add') : null;
+    if (!btn) return;
+    trackEvent('UPSELL_CLICK', {
+      id: btn.getAttribute('data-upsell-id') || '',
+      name: btn.getAttribute('data-upsell-name') || ''
+    });
+  }, true);
+
+  // 5. CHECKOUT_START + Meta InitiateCheckout
   if (isCheckoutPage) {
     onReady(function () {
       var cart = (window.GlimpseCart && typeof window.GlimpseCart.getCart === 'function')
@@ -334,14 +376,11 @@
       if (!Array.isArray(cart) || !cart.length) return;
 
       var contents = toContents(cart);
-      var value = contents.reduce(function (sum, item) {
-        return sum + item.item_price * item.quantity;
-      }, 0);
-      var numItems = contents.reduce(function (sum, item) {
-        return sum + item.quantity;
-      }, 0);
+      var value = contents.reduce(function (sum, item) { return sum + item.item_price * item.quantity; }, 0);
+      var numItems = contents.reduce(function (sum, item) { return sum + item.quantity; }, 0);
 
-      safeTrack('InitiateCheckout', {
+      trackEvent('CHECKOUT_START', { itemCount: numItems, subtotal: value });
+      safeFbq('InitiateCheckout', {
         content_ids: contents.map(function (i) { return i.id; }),
         content_name: contents.map(function (i) { return i.item_name; }).join(', '),
         content_type: 'product',
@@ -350,27 +389,37 @@
         value: value,
         currency: CURRENCY
       });
+      safeTtq('InitiateCheckout', {
+        contents: toTikTokContents(cart),
+        value: value,
+        currency: CURRENCY
+      });
     });
   }
 
-  // 4) Purchase — fires only when /api/checkout responds with success
+  // 6. PURCHASE_SUCCESS + Meta Purchase
   function sendPurchase(backendPayload, result) {
     var items = (backendPayload && backendPayload.items) || [];
     var contents = toContents(items);
     var value = 0;
-    if (backendPayload && backendPayload.totalPrice != null) {
+    if (result && result.total != null) value = num(result.total);
+    if (!value && backendPayload && backendPayload.totalPrice != null) {
       value = parseAmount(String(backendPayload.totalPrice).replace(/EGP/gi, ''));
     }
     if (!value && window.glimpseCheckout && typeof window.glimpseCheckout.totals === 'function') {
       try { value = num(window.glimpseCheckout.totals().total); } catch (e) {}
     }
-    var numItems = contents.reduce(function (sum, item) {
-      return sum + item.quantity;
-    }, 0);
+    var numItems = contents.reduce(function (sum, item) { return sum + item.quantity; }, 0);
     var orderNumber = (result && result.orderNumber) ||
       (document.getElementById('display-order-number') || {}).textContent || '';
 
-    safeTrack('Purchase', {
+    trackPurchaseSuccess({
+      orderNumber: String(orderNumber).replace(/^#/, '').trim(),
+      total: value,
+      paymentMethod: (backendPayload && backendPayload.paymentMethod) || '',
+      itemCount: numItems
+    });
+    safeFbq('Purchase', {
       content_ids: contents.map(function (i) { return i.id; }),
       content_name: contents.map(function (i) { return i.item_name; }).join(', '),
       content_type: 'product',
@@ -379,6 +428,17 @@
       value: value,
       currency: CURRENCY,
       order_id: String(orderNumber).replace(/^#/, '').trim()
+    });
+    var ttContents = toTikTokContents(items);
+    safeTtq('PlaceAnOrder', {
+      contents: ttContents,
+      value: value,
+      currency: CURRENCY
+    });
+    safeTtq('CompletePayment', {
+      contents: ttContents,
+      value: value,
+      currency: CURRENCY
     });
   }
 
@@ -393,21 +453,15 @@
 
       if (isCheckoutRequest && init && init.body) {
         try {
-          requestPayload = typeof init.body === 'string'
-            ? JSON.parse(init.body)
-            : init.body;
-        } catch (e) {
-          requestPayload = null;
-        }
+          requestPayload = typeof init.body === 'string' ? JSON.parse(init.body) : init.body;
+        } catch (e) { requestPayload = null; }
       }
 
       return originalFetch.apply(this, arguments).then(function (response) {
         if (isCheckoutRequest && response && response.ok) {
           return response.clone().json().then(function (result) {
             if (result && result.success) sendPurchase(requestPayload, result);
-          }).catch(function () {}).then(function () {
-            return response;
-          });
+          }).catch(function () {}).then(function () { return response; });
         }
         return response;
       });

@@ -14,194 +14,53 @@
     rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="assets/cart.css">
+  <link rel="stylesheet" href="assets/cart.css?v=3">
 
   <!-- Clean Favicon Setup -->
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png?v=2">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=2">
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico?v=2">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    window.__glimpseMetaPixelInit = true;
+    fbq('init', '1656239362300196');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1656239362300196&ev=PageView&noscript=1" alt="" /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- TikTok Pixel Code Start -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+      var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+      ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      window.__glimpseTikTokPixelInit = true;
+      ttq.load('DCPGAGJC77U3NG9AOPD0');
+      ttq.page();
+    }(window, document, 'ttq');
+  </script>
+  <!-- TikTok Pixel Code End -->
+
   <style>
-    /* Fix Payment Option Text Contrast */
-    /* Fix Payment Option Text Contrast */
-    .payment-option,
-    .payment-option .po-title,
-    .payment-option .po-sub,
-    #checkout-form label,
-    #checkout-form span,
-    #checkout-form p,
-    option {
-      color: #000000 !important;
-      -webkit-text-fill-color: #000000 !important;
-      opacity: 1 !important;
-    }
-
-    .payment-option {
-      background: #ffffff !important;
-      border: 1px solid #cccccc !important;
-    }
-
-    /* Vertical Mobile Screen Fix */
-    @media (max-width: 768px) {
-
-      /* 1. Reset main outer wrappers so they fit vertical screens without side-scrolling */
-      html,
-      body,
-      main,
-      .wrap,
-      .checkout {
-        width: 100% !important;
-        max-width: 100vw !important;
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-        box-sizing: border-box !important;
-        overflow-x: hidden !important;
-      }
-
-      /* Mobile Navbar Sizing (Keep logo original, make content smaller & well-spaced) */
-      header nav.wrap {
-        height: 56px !important;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-      }
-
-      .logo-img {
-        height: 26px !important; /* Preserved size for logo */
-        width: auto !important;
-      }
-
-      .nav-links {
-        gap: 14px !important;
-        font-size: 11px !important;
-        letter-spacing: 0.04em !important;
-      }
-
-      .nav-links a {
-        padding: 4px 2px !important;
-      }
-
-      .nav-actions {
-        gap: 8px !important;
-      }
-
-      .cart-toggle {
-        width: 32px !important;
-        height: 32px !important;
-      }
-
-      .cart-toggle svg {
-        width: 15px !important;
-        height: 15px !important;
-      }
-
-      .cart-badge {
-        min-width: 15px !important;
-        height: 15px !important;
-        font-size: 9px !important;
-        top: -4px !important;
-        right: -4px !important;
-      }
-
-      /* 2. Force grid to stack vertically */
-      .checkout-grid {
-        display: flex !important;
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 20px !important;
-      }
-
-      /* 3. Strip fixed widths off form & summary card */
-      #checkout-form,
-      .summary-box {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        flex: none !important;
-        box-sizing: border-box !important;
-      }
-
-      /* 4. Force side-by-side inputs (like phone numbers) into 1 vertical column */
-      .field-row {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 12px !important;
-      }
-
-      /* 5. Keep all inputs strictly within screen boundaries */
-      input,
-      textarea,
-      select,
-      .payment-option {
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-      }
-    }
-
-    #checkout-form,
-    .summary-box {
-      width: 100% !important;
-      flex: none !important;
-      max-width: 100% !important;
-      position: static !important;
-    }
-
-    .field-row {
-      grid-template-columns: 1fr !important;
-    }
-
-
-    /* 1. Global Input Fix: Text Visibility & Sizing */
-    input,
-    select,
-    textarea {
-      /* Fixes Light Gray Text on Desktop & Mobile */
-      color: #111111 !important;
-      -webkit-text-fill-color: #111111 !important;
-      background-color: #ffffff !important;
-      opacity: 1 !important;
-
-      /* Fixes Mobile Form Sizing & Overflow */
-      width: 100% !important;
-      /* Forces inputs to fit their container */
-      max-width: 100% !important;
-      /* Prevents horizontal overflow/scrolling */
-      box-sizing: border-box !important;
-      /* Includes padding inside the total width */
-
-      /* Touch & Readability Enhancements */
-      padding: 12px 14px;
-      font-size: 16px !important;
-      /* Prevents iOS auto-zoom on field focus */
-      border: 1px solid #cccccc;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      /* Spacing between fields */
-    }
-
-    /* 2. Clear Placeholder Text Styling */
-    ::placeholder,
-    input::placeholder,
-    textarea::placeholder {
-      color: #666666 !important;
-      -webkit-text-fill-color: #666666 !important;
-      opacity: 1 !important;
-    }
-
-
-
     :root {
-      --ink: #050505;
-      --bordeaux: #161616;
-      --bordeaux-deep: #0D0D0D;
-      --ivory: #F5F5F3;
-      --gold: #FFFFFF;
-      --gold-soft: #C9C9C9;
-      --smoke: #8A8A8A;
+      --ink: #121212;
+      --muted: #555555;
+      --subtle: #767676;
+      --border: rgba(0, 0, 0, 0.14);
+      --surface: #F7F7F5;
+      --accent: #9B1B24;
       --max: 1180px;
     }
 
@@ -216,17 +75,14 @@
     }
 
     body {
-      background: var(--ink);
-      color: var(--ivory);
+      background: #FFFFFF;
+      color: var(--ink);
       font-family: 'Manrope', sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    h1,
-    h2,
-    h3,
-    .serif {
+    h1, h2, h3, .serif {
       font-family: 'Fraunces', serif;
     }
 
@@ -239,8 +95,7 @@
       list-style: none;
     }
 
-    img,
-    svg {
+    img, svg {
       display: block;
     }
 
@@ -255,9 +110,9 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(14, 13, 12, 0.82);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     }
 
     nav.wrap {
@@ -277,19 +132,16 @@
     }
 
     .nav-links a {
+      color: var(--ink);
       opacity: 0.82;
       transition: opacity .25s ease;
     }
 
     .nav-links a:hover {
       opacity: 1;
-      color: var(--gold-soft);
     }
 
     .logo {
-      font-size: 24px;
-      letter-spacing: 0.14em;
-      font-weight: 500;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -298,7 +150,6 @@
     .logo-img {
       height: 26px;
       width: auto;
-      filter: invert(1);
       display: block;
     }
 
@@ -308,17 +159,33 @@
       gap: 20px;
     }
 
-    /* ---------- BREADCRUMB ---------- */
-    .breadcrumb {
-      padding: 28px 0 0;
-      font-size: 12.5px;
+    .nav-cta {
+      font-size: 13px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(244, 238, 226, 0.5);
+      border: 1px solid #121212;
+      color: #121212;
+      padding: 9px 20px;
+      border-radius: 2px;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .nav-cta:hover {
+      background: #121212;
+      color: #FFFFFF;
+    }
+
+    /* ---------- BREADCRUMB ---------- */
+    .breadcrumb {
+      padding: 24px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(18, 18, 18, 0.5);
     }
 
     .breadcrumb a:hover {
-      color: var(--gold);
+      color: var(--ink);
     }
 
     .breadcrumb span {
@@ -328,84 +195,98 @@
 
     /* ---------- CHECKOUT LAYOUT ---------- */
     .checkout {
-      padding: 48px 0 120px;
+      padding: 36px 0 96px;
     }
 
     .checkout h1 {
-      font-size: clamp(30px, 3.6vw, 44px);
+      font-family: 'Fraunces', serif;
+      font-size: clamp(30px, 3.6vw, 42px);
       font-weight: 300;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
+      color: var(--ink);
     }
 
     .checkout-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap: 60px;
+      grid-template-columns: 1.18fr 0.88fr;
+      gap: 56px;
       align-items: flex-start;
     }
 
     /* ---------- FORM ---------- */
     .field {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .field label {
+    .field > label {
       display: block;
-      font-size: 12.5px;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      font-weight: 600;
+      color: #4a4a4a;
       margin-bottom: 8px;
     }
 
     .field .hint {
       font-size: 12px;
-      color: rgba(244, 238, 226, 0.45);
+      color: #666666;
       margin-top: 6px;
+      line-height: 1.45;
     }
 
-    .field input,
+    .field input[type="text"],
+    .field input[type="tel"],
+    .field input[type="email"],
+    .field select,
     .field textarea {
+      display: block;
       width: 100%;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 2px;
-      padding: 13px 16px;
-      color: var(--ivory);
+      max-width: 100%;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      border-radius: 4px;
+      padding: 13px 14px;
+      color: #111111;
+      -webkit-text-fill-color: #111111;
       font-family: 'Manrope', sans-serif;
-      font-size: 14.5px;
+      font-size: 16px;
       outline: none;
       transition: border-color .2s ease;
     }
 
-    .field input:focus,
+    .field input[type="text"]:focus,
+    .field input[type="tel"]:focus,
     .field textarea:focus {
-      border-color: var(--gold);
+      border-color: #121212;
     }
 
     .field input::placeholder,
     .field textarea::placeholder {
-      color: rgba(244, 238, 226, 0.35);
+      color: #777777;
+      -webkit-text-fill-color: #777777;
+      opacity: 1;
     }
 
     .field textarea {
       resize: vertical;
-      min-height: 80px;
+      min-height: 86px;
     }
 
     .field-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .field.error input {
-      border-color: #e2645a;
+    .field.error input,
+    .field.error textarea {
+      border-color: #b91c1c;
     }
 
     .field-error-msg {
       font-size: 12px;
-      color: #e2837a;
+      color: #b91c1c;
       margin-top: 6px;
       display: none;
     }
@@ -414,54 +295,75 @@
       display: block;
     }
 
+    /* ---------- PAYMENT OPTIONS ---------- */
     .payment-options {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 8px;
     }
 
     .payment-option {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 4px;
-      padding: 16px 18px;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 6px;
+      padding: 15px 16px;
       cursor: pointer;
       transition: border-color .2s ease, background .2s ease;
+      text-transform: none;
+      letter-spacing: normal;
+      margin-bottom: 0;
     }
 
     .payment-option:hover {
-      border-color: rgba(255, 255, 255, 0.4);
+      border-color: rgba(0, 0, 0, 0.45);
     }
 
     .payment-option.selected {
-      border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid #121212;
+      background: #F7F7F5;
     }
 
-    .payment-option input {
-      margin-top: 3px;
-      accent-color: var(--gold);
+    .payment-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      flex-shrink: 0;
+      margin: 2px 0 0;
+      accent-color: #121212;
+      cursor: pointer;
+    }
+
+    .payment-option .po-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .payment-option .po-title {
       font-size: 14.5px;
       font-weight: 600;
+      color: #121212;
       margin-bottom: 3px;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .payment-option .po-sub {
       font-size: 12.5px;
-      color: rgba(244, 238, 226, 0.55);
-      line-height: 1.5;
+      color: #555555;
+      line-height: 1.45;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .btn-confirm {
       width: 100%;
-      background: var(--gold);
-      color: var(--ink);
+      background: #121212;
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
       font-size: 13px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -471,65 +373,156 @@
       border-radius: 2px;
       cursor: pointer;
       margin-top: 8px;
-      transition: transform .3s ease, box-shadow .3s ease;
+      transition: transform .25s ease, box-shadow .25s ease, opacity .2s ease;
     }
 
     .btn-confirm:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -10px rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-confirm:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .checkout-trust-line {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #666666;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
     }
 
     .checkout-error {
       display: none;
       margin-top: 14px;
       padding: 13px 16px;
-      border: 1px solid rgba(226, 100, 90, 0.45);
+      border: 1px solid rgba(185, 28, 28, 0.35);
       border-radius: 4px;
-      background: rgba(226, 100, 90, 0.1);
-      color: #f0b3ad;
-      font-size: 13.5px;
+      background: #FEF2F2;
+      color: #991B1B;
+      font-size: 13px;
       line-height: 1.55;
     }
 
     /* ---------- ORDER SUMMARY ---------- */
     .summary-box {
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(0, 0, 0, 0.14);
       border-radius: 6px;
-      padding: 28px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(14, 13, 12, 0.15));
+      padding: 26px;
+      background: #FAFAFA;
       position: sticky;
-      top: 110px;
+      top: 104px;
     }
 
     .summary-box h3 {
-      font-size: 19px;
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
       font-weight: 500;
-      margin-bottom: 20px;
+      color: #121212;
+      margin-bottom: 18px;
     }
 
     .summary-divider {
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      margin: 18px 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin: 16px 0;
     }
 
     .summary-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 14px;
       margin-bottom: 10px;
-      color: rgba(244, 238, 226, 0.7);
+      color: rgba(18, 18, 18, 0.78);
+    }
+
+    .summary-ship-free {
+      color: #121212;
+      font-weight: 700;
+    }
+
+    .summary-ship-nudge {
+      font-size: 11.5px;
+      color: #555555;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      padding: 9px 12px;
+      margin: 4px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-ship-nudge a {
+      color: #9B1B24;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+
+    .discount-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+
+    .discount-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: #111111;
+      -webkit-text-fill-color: #111111;
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .discount-row input[type="text"]:focus {
+      border-color: #121212;
+    }
+
+    .discount-row button {
+      height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 4px;
+      background: #121212;
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .summary-total {
       display: flex;
       justify-content: space-between;
-      font-size: 18px;
-      margin-top: 14px;
+      align-items: baseline;
+      font-size: 17px;
+      margin-top: 12px;
+      color: #121212;
     }
 
     .summary-total strong {
       font-family: 'Fraunces', serif;
-      color: var(--gold);
+      font-size: 22px;
+      color: #121212;
       font-weight: 500;
     }
 
@@ -537,8 +530,8 @@
     .success-panel {
       display: none;
       text-align: center;
-      padding: 60px 20px;
-      max-width: 620px;
+      padding: 56px 20px;
+      max-width: 600px;
       margin: 0 auto;
     }
 
@@ -549,27 +542,24 @@
     }
 
     .success-circle {
-      width: 80px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
     }
 
     .checkmark-svg {
-      width: 80px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       display: block;
       stroke-width: 2.5;
       stroke: #121212;
       stroke-miterlimit: 10;
-      box-shadow: inset 0px 0px 0px #121212;
-      animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
     }
 
     .checkmark-circle {
       stroke-dasharray: 166;
       stroke-dashoffset: 166;
       stroke-width: 2.5;
-      stroke-miterlimit: 10;
       stroke: #121212;
       fill: none;
       animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
@@ -579,468 +569,297 @@
       transform-origin: 50% 50%;
       stroke-dasharray: 48;
       stroke-dashoffset: 48;
-      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
     }
 
     @keyframes stroke {
-      100% {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    @keyframes scale {
-
-      0%,
-      100% {
-        transform: none;
-      }
-
-      50% {
-        transform: scale3d(1.1, 1.1, 1);
-      }
+      100% { stroke-dashoffset: 0; }
     }
 
     .success-title {
-      font-family: 'Didot', 'Bodoni MT', serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #121212 !important;
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: #121212;
       margin-bottom: 8px;
     }
 
     .success-order-num {
-      font-family: 'Didot', 'Bodoni MT', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: #000000 !important;
-      letter-spacing: 1.5px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #121212;
+      letter-spacing: 0.1em;
       margin-bottom: 20px;
     }
 
     .success-msg-body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: #222222 !important;
-      margin-bottom: 36px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #444444;
+      margin-bottom: 32px;
     }
 
     .ig-link {
-      color: #0070e0 !important;
+      color: #121212;
       font-weight: 700;
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .btn-continue-shopping {
       display: inline-block;
       background-color: #121212;
-      color: #ffffff !important;
-      padding: 16px 42px;
-      font-size: 0.9rem;
+      color: #FFFFFF;
+      padding: 15px 36px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      text-decoration: none;
-      border-radius: 4px;
-      border: 1px solid #121212;
-      transition: all 0.3s ease;
+      letter-spacing: 0.1em;
+      border-radius: 2px;
+      transition: opacity .2s ease;
     }
 
-    .btn-continue-shopping:hover {
-      background-color: #333333;
-      border-color: #333333;
-      transform: translateY(-2px);
-    }
+    .btn-continue-shopping:hover { opacity: 0.88; }
 
     /* ---------- FOOTER ---------- */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 70px 0 36px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding: 60px 0 34px;
     }
 
     .footer-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 56px;
+      margin-bottom: 44px;
     }
 
-    .footer-brand .logo {
-      margin-bottom: 16px;
-    }
+    .footer-brand .logo { margin-bottom: 14px; }
 
     .footer-brand p {
-      color: rgba(244, 238, 226, 0.55);
+      color: rgba(18, 18, 18, 0.58);
       font-size: 14px;
       line-height: 1.7;
-      max-width: 320px;
-    }
-
-    .footer-col h4 {
-      font-size: 12.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 20px;
-    }
-
-    .footer-col ul {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .footer-col a {
-      font-size: 14px;
-      color: rgba(244, 238, 226, 0.72);
-      transition: color .2s ease;
-    }
-
-    .footer-col a:hover {
-      color: var(--gold);
+      max-width: 340px;
     }
 
     .footer-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      padding-top: 28px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding-top: 24px;
       font-size: 13px;
-      color: rgba(244, 238, 226, 0.4);
+      color: rgba(18, 18, 18, 0.45);
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .footer-credits {
-      font-size: 13px;
-      color: rgba(18, 18, 18, 0.6);
-    }
+    .footer-credits { color: rgba(18, 18, 18, 0.6); }
 
     .footer-credits a {
       color: #121212;
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 3px;
-      transition: opacity .2s ease;
     }
 
-    .footer-credits a:hover {
-      opacity: 0.7;
-    }
+    .socials { display: flex; gap: 20px; }
+    .socials a { color: rgba(18, 18, 18, 0.65); }
+    .socials a:hover { color: #121212; }
 
-    .socials {
-      display: flex;
-      gap: 22px;
-    }
-
-    .socials a {
-      opacity: 0.6;
-      transition: opacity .2s ease;
-    }
-
-    .socials a:hover {
-      opacity: 1;
-      color: var(--gold);
-    }
-
-    /* ---------- LIGHT MODE OVERRIDES ---------- */
-    body {
-      background: #FFFFFF;
-      color: #121212;
-    }
-
-    header {
-      background: rgba(255, 255, 255, 0.88);
-      border-bottom-color: rgba(0, 0, 0, 0.1);
-    }
-
-    .nav-links a {
-      color: #121212;
-    }
-
-    .logo-img {
-      filter: none;
-    }
-
-    .breadcrumb {
-      color: rgba(18, 18, 18, 0.5);
-    }
-
-    .breadcrumb a:hover {
-      color: #121212;
-    }
-
-    .field label {
-      color: #4a4a4a;
-    }
-
-    .field input,
-    .field textarea {
-      border-color: rgba(0, 0, 0, 0.22);
-      color: #121212;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: #121212;
-    }
-
-    .payment-option {
-      border-color: rgba(0, 0, 0, 0.2);
-    }
-
-    .payment-option.selected {
-      border-color: #121212;
-      background: rgba(0, 0, 0, 0.03);
-    }
-
-    .btn-confirm {
-      background: #121212;
-      color: #fff;
-    }
-
-    .summary-box {
-      border-color: rgba(0, 0, 0, 0.14);
-      background: linear-gradient(165deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.01));
-    }
-
-    .summary-divider {
-      border-top-color: rgba(0, 0, 0, 0.1);
-    }
-
-    .summary-row {
-      color: rgba(18, 18, 18, 0.7);
-    }
-
-    .summary-total strong {
-      color: #121212;
-    }
-
-    footer {
-      border-top-color: rgba(0, 0, 0, 0.1);
-    }
-
-    .footer-brand p {
-      color: rgba(18, 18, 18, 0.55);
-    }
-
-    .footer-col h4 {
-      color: #4a4a4a;
-    }
-
-    .footer-col a {
-      color: rgba(18, 18, 18, 0.72);
-    }
-
-    .footer-bottom {
-      border-top-color: rgba(0, 0, 0, 0.1);
-      color: rgba(18, 18, 18, 0.4);
-    }
-
-    /* Centered Modal Overlay */
+    /* ---------- LIGHT MINIMAL INSTAPAY MODAL ---------- */
     .instapay-modal-overlay {
       display: none;
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.75);
+      inset: 0;
+      background: rgba(18, 18, 18, 0.55);
       backdrop-filter: blur(4px);
       z-index: 9999;
       align-items: center;
       justify-content: center;
+      padding: 18px;
     }
 
     .instapay-modal-overlay.active {
-      display: flex !important;
+      display: flex;
     }
 
     .instapay-modal-content {
-      background: #121212;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 36px 30px;
-      max-width: 440px;
-      width: 90%;
+      background: #FFFFFF;
+      color: #121212;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: 8px;
+      padding: 32px 26px 26px;
+      max-width: 420px;
+      width: 100%;
       text-align: center;
       position: relative;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-      font-family: 'Didot', 'Bodoni MT', 'Cinzel', serif;
-    }
-
-    .instapay-modal-content,
-    .instapay-modal-content * {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
-      opacity: 1 !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
 
     .modal-close-btn {
       position: absolute;
       top: 12px;
-      right: 16px;
+      right: 14px;
       background: transparent;
       border: none;
-      color: #aaa !important;
-      -webkit-text-fill-color: #aaa !important;
-      font-size: 28px;
+      color: #666666;
+      font-size: 26px;
+      line-height: 1;
       cursor: pointer;
     }
 
     .instapay-modal-content h3 {
-      font-size: 1.65rem;
-      margin-bottom: 12px;
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: #121212;
+      margin-bottom: 10px;
     }
 
     .instapay-modal-content p {
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 20px;
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.65;
+      margin-bottom: 18px;
     }
 
     .modal-account-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.3);
+      background: #F7F7F5;
+      border: 1px solid rgba(0, 0, 0, 0.12);
       padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 22px;
+      border-radius: 6px;
+      margin-bottom: 18px;
     }
 
     .account-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #aaa !important;
-      -webkit-text-fill-color: #aaa !important;
+      letter-spacing: 0.14em;
+      color: #666666;
       margin-bottom: 6px;
-      font-family: sans-serif;
+      font-weight: 700;
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .account-id {
-      font-family: 'Didot', 'Bodoni MT', serif;
-      font-size: 1.25rem;
-      color: #d4af37 !important;
-      -webkit-text-fill-color: #d4af37 !important;
-      font-weight: 600;
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      color: #121212;
+      font-weight: 700;
+    }
+
+    .btn-copy-ipa {
+      background: #FFFFFF;
+      color: #121212;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      border-radius: 2px;
+      padding: 5px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .modal-instruction a {
+      color: #121212;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .btn-modal-gotit {
       width: 100%;
       padding: 14px;
-      background: #d4af37 !important;
-      color: #000000 !important;
-      -webkit-text-fill-color: #000000 !important;
+      background: #121212;
+      color: #FFFFFF;
       border: none;
-      border-radius: 6px;
+      border-radius: 2px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
-      font-family: sans-serif;
     }
 
-    .modal-close-btn {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      background: transparent;
-      border: none;
-      color: #aaa;
-      font-size: 28px;
-      cursor: pointer;
-    }
+    /* ---------- MOBILE RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      .wrap {
+        padding: 0 18px;
+      }
 
-    .instapay-modal-content h3 {
-      font-size: 1.65rem;
-      margin-bottom: 12px;
-      color: #fff;
-    }
+      header nav.wrap {
+        height: 56px;
+        padding: 0 16px;
+      }
 
-    .instapay-modal-content p {
-      font-size: 1rem;
-      color: #ddd;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
+      .logo-img {
+        height: 24px;
+      }
 
-    .modal-account-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.3);
-      padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 22px;
-    }
+      .nav-links {
+        display: none;
+      }
 
-    .account-label {
-      display: block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #aaa;
-      margin-bottom: 6px;
-      font-family: sans-serif;
-    }
+      .nav-cta {
+        font-size: 10.5px;
+        padding: 7px 12px;
+        letter-spacing: 0.04em;
+      }
 
-    .account-id {
-      font-family: 'Didot', 'Bodoni MT', serif;
-      font-size: 1.25rem;
-      color: var(--gold, #d4af37);
-      font-weight: 600;
-    }
+      .breadcrumb {
+        padding-top: 18px;
+      }
 
-    .btn-modal-gotit {
-      width: 100%;
-      padding: 14px;
-      background: var(--gold, #d4af37);
-      color: #000;
-      border: none;
-      border-radius: 6px;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      font-family: sans-serif;
-    }
+      .checkout {
+        padding: 20px 0 64px;
+      }
 
+      .checkout h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
 
+      .checkout-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
 
-    /* Fix mobile page width */
-    html,
-    body {
-      width: 100% !important;
-      max-width: 100vw !important;
-      overflow-x: hidden !important;
-    }
+      /* Order Summary appears FIRST on mobile so customer sees total & discount before Confirm */
+      .summary-box {
+        order: -1;
+        position: static;
+        padding: 18px;
+        width: 100%;
+      }
 
+      #checkout-form {
+        width: 100%;
+      }
 
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
 
-    /* Fix invisible light-gray text and bad field sizes */
-    input,
-    select,
-    textarea {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-
-      /* Force solid dark text on white background */
-      color: #000000 !important;
-      -webkit-text-fill-color: #000000 !important;
-      background-color: #ffffff !important;
-      opacity: 1 !important;
-
-      font-size: 16px !important;
-      /* Prevents auto-zoom on mobile */
-      padding: 12px !important;
-      border: 1px solid #cccccc !important;
-      border-radius: 8px !important;
-      margin-bottom: 12px !important;
-    }
-
-    ::placeholder {
-      color: #666666 !important;
-      -webkit-text-fill-color: #666666 !important;
+      .footer-top {
+        flex-direction: column;
+        gap: 28px;
+      }
     }
   </style>
 </head>
@@ -1074,24 +893,25 @@
               <span>Subtotal</span>
               <strong id="cart-subtotal-value">0 EGP</strong>
             </div>
-            <div class="cart-shipping-note">+ 100 EGP shipping at checkout</div>
+            <div class="cart-shipping-note">100 EGP flat shipping · Free on 2+ bottles</div>
             <a href="checkout.html" class="cart-checkout-btn disabled" id="cart-checkout-btn">Checkout</a>
           </div>
         </div>
+        <a href="index.html#bestsellers" class="nav-cta">Shop Now</a>
       </div>
     </nav>
   </header>
 
   <!-- BREADCRUMB -->
   <div class="wrap breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="index.html">Home</a>
     <span>/</span>
     Checkout
   </div>
 
   <!-- CHECKOUT MAIN SECTION -->
-  <main class="checkout wrap" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
-    <h1 style="font-family: serif; font-size: 2rem; margin-bottom: 30px;">Checkout</h1>
+  <main class="checkout wrap">
+    <h1>Checkout</h1>
 
     <!-- SUCCESS PANEL -->
     <div id="success-panel" class="success-panel">
@@ -1104,111 +924,114 @@
         </div>
       </div>
 
-      <h2 class="success-title">Order Confirmation</h2>
+      <h2 class="success-title">Order Confirmed</h2>
       <p class="success-order-num" id="display-order-number">#GLM-0000</p>
 
       <div class="success-msg-body" id="success-message-body"></div>
 
-      <a href="/index.html" class="btn-continue-shopping">Continue Shopping</a>
+      <a href="index.html" class="btn-continue-shopping">Continue Shopping</a>
     </div>
 
     <!-- MAIN CHECKOUT GRID -->
-    <div id="checkout-grid-wrapper"></div>
-    <form id="checkout-form">
-      <!-- Full Name -->
-      <div class="field">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" required placeholder="Your full name">
-        <div class="field-error-msg">Please enter your full name</div>
-      </div>
-
-      <!-- Address -->
-      <div class="field">
-        <label for="address">Delivery Address</label>
-        <textarea id="address" required placeholder="Street, building, floor, city..."></textarea>
-        <div class="field-error-msg">Please enter a valid address</div>
-      </div>
-
-      <!-- Phone Row -->
-      <div class="field-row">
+    <div id="checkout-grid-wrapper" class="checkout-grid">
+      <form id="checkout-form">
+        <!-- Full Name -->
         <div class="field">
-          <label for="phone">Phone Number (WhatsApp)</label>
-          <input type="text" id="phone" required placeholder="e.g. 01XXXXXXXXX">
-          <div class="hint">We'll contact you here — must have WhatsApp.</div>
-          <div class="field-error-msg">Valid phone number required</div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Your full name" autocomplete="name">
+          <div class="field-error-msg">Please enter your full name</div>
         </div>
+
+        <!-- Address -->
         <div class="field">
-          <label for="alt-phone">Second Phone (Optional)</label>
-          <input type="text" id="alt-phone" placeholder="Alternative number">
+          <label for="address">Delivery Address</label>
+          <textarea id="address" required placeholder="Street, building, floor, city, governorate..."></textarea>
+          <div class="field-error-msg">Please enter a valid address</div>
         </div>
-      </div>
 
-      <!-- Payment Method -->
-      <div class="field">
-        <label>Payment Method</label>
-
-        <div class="payment-options">
-          <label class="payment-option selected" id="payment-option-cod">
-            <input type="radio" name="payment" value="cod" checked onclick="selectPaymentMethod('cod')">
-            <div>
-              <div class="po-title">Cash on Delivery</div>
-              <div class="po-sub">Pay in cash when your order arrives.</div>
-            </div>
-          </label>
-
-          <label class="payment-option" id="payment-option-instapay">
-            <input type="radio" name="payment" value="instapay" onclick="selectPaymentMethod('instapay')">
-            <div>
-              <div class="po-title">InstaPay Transfer</div>
-              <div class="po-sub">Direct transfer via InstaPay application.</div>
-            </div>
-          </label>
+        <!-- Phone Row -->
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone Number (WhatsApp)</label>
+            <input type="tel" id="phone" required placeholder="e.g. 01XXXXXXXXX" autocomplete="tel">
+            <div class="hint">We'll contact you here — must have WhatsApp.</div>
+            <div class="field-error-msg">Valid phone number required</div>
+          </div>
+          <div class="field">
+            <label for="alt-phone">Second Phone (Optional)</label>
+            <input type="tel" id="alt-phone" placeholder="Alternative number">
+          </div>
         </div>
-      </div>
 
-      <div id="checkout-error" class="checkout-error" role="alert"></div>
-      <button type="submit" class="btn-confirm" style="width: 100%; margin-top: 16px;">Confirm Order</button>
-    </form>
+        <!-- Payment Method -->
+        <div class="field">
+          <label>Payment Method</label>
 
-    <!-- ORDER SUMMARY CARD -->
-    <div class="summary-box"></div>
-    <h3>Order Summary</h3>
+          <div class="payment-options">
+            <label class="payment-option selected" id="payment-option-cod">
+              <input type="radio" name="payment" value="cod" checked onclick="selectPaymentMethod('cod')">
+              <div class="po-body">
+                <div class="po-title">Cash on Delivery</div>
+                <div class="po-sub">Pay in cash when your order arrives — no extra fees.</div>
+              </div>
+            </label>
 
-    <div id="summary-items"></div>
+            <label class="payment-option" id="payment-option-instapay">
+              <input type="radio" name="payment" value="instapay" onclick="selectPaymentMethod('instapay')">
+              <div class="po-body">
+                <div class="po-title">InstaPay Transfer</div>
+                <div class="po-sub">Direct transfer via InstaPay application.</div>
+              </div>
+            </label>
+          </div>
+        </div>
 
-    <div class="summary-divider"></div>
+        <div id="checkout-error" class="checkout-error" role="alert"></div>
+        <button type="submit" class="btn-confirm">Confirm Order</button>
+        <div class="checkout-trust-line">3-Day Return · 14-Day Exchange · 2–4 Days Delivery Across Egypt</div>
+      </form>
 
-    <div class="summary-row">
-      <span>Subtotal</span>
-      <span id="summary-subtotal">0 EGP</span>
-    </div>
+      <!-- ORDER SUMMARY CARD -->
+      <aside class="summary-box">
+        <h3>Order Summary</h3>
 
-    <div class="summary-row">
-      <span>Shipping</span>
-      <span id="summary-shipping">100 EGP</span>
-    </div>
+        <div id="summary-items"></div>
 
-    <div class="summary-row" id="summary-discount-row" style="display:none;">
-      <span>Discount <span id="summary-discount-code" style="color:#8a6d3b;"></span></span>
-      <span id="summary-discount">−0 EGP</span>
-    </div>
+        <div class="summary-divider"></div>
 
-    <div style="display:flex; gap:8px; margin:12px 0 4px;">
-      <input id="discount-code" type="text" placeholder="Discount code" autocomplete="off"
-        style="flex:1; min-width:0; padding:10px 12px; border:1px solid #d8d0c4; border-radius:8px; font-size:0.85rem; text-transform:uppercase;">
-      <button type="button" id="apply-discount"
-        style="padding:10px 14px; border:0; border-radius:8px; background:#121212; color:#fff; font-size:0.8rem; font-weight:600; cursor:pointer;">Apply</button>
-    </div>
-    <div id="discount-message" style="display:none; font-size:0.78rem; margin-bottom:8px;"></div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">0 EGP</span>
+        </div>
 
-    <div class="summary-divider"></div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="summary-shipping">100 EGP</span>
+        </div>
 
-    <div class="summary-total">
-      <span>Total</span>
-      <strong id="summary-total">100 EGP</strong>
-    </div>
-    </div>
-    </div>
+        <div class="summary-ship-nudge" id="summary-ship-nudge" style="display:none;">
+          <span>Add 1 more bottle for <strong>FREE shipping</strong></span>
+          <a href="index.html#bestsellers">Add another</a>
+        </div>
+
+        <div class="summary-row" id="summary-discount-row" style="display:none;">
+          <span>Discount <span id="summary-discount-code" style="color:#666;"></span></span>
+          <span id="summary-discount">−0 EGP</span>
+        </div>
+
+        <div class="discount-row">
+          <input id="discount-code" type="text" placeholder="Discount code" autocomplete="off">
+          <button type="button" id="apply-discount">Apply</button>
+        </div>
+        <div id="discount-message" style="display:none; font-size:12px; margin-bottom:8px;"></div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="summary-total">0 EGP</strong>
+        </div>
+      </aside>
     </div>
   </main>
 
@@ -1234,21 +1057,24 @@
     </div>
   </footer>
 
-  <!-- INSTAPAY MODAL -->
+  <!-- INSTAPAY MODAL (LIGHT MINIMAL THEME) -->
   <div id="instapay-modal" class="instapay-modal-overlay" onclick="closeInstaPayModal(event)">
     <div class="instapay-modal-content">
-      <button type="button" class="modal-close-btn" onclick="closeInstaPayModal(event)">&times;</button>
+      <button type="button" class="modal-close-btn" onclick="closeInstaPayModal(event)" aria-label="Close">&times;</button>
 
-      <h3>InstaPay Payment Details</h3>
-      <p>Please transfer the total order amount to the following account:</p>
+      <h3>InstaPay Transfer</h3>
+      <p>Transfer your order total to the account below:</p>
 
       <div class="modal-account-box">
         <span class="account-label">InstaPay Address</span>
-        <strong class="account-id">moelboghdady20@instapay</strong>
+        <div class="account-row">
+          <strong class="account-id" id="instapay-address">moelboghdady20@instapay</strong>
+          <button type="button" class="btn-copy-ipa" id="copy-instapay-btn" onclick="copyInstaPayAddress()">Copy</button>
+        </div>
       </div>
 
       <p class="modal-instruction">
-        After confirming your order, send a screenshot of your payment transfer to our Instagram page:
+        After confirming your order, send your transfer screenshot on Instagram:
         <br>
         <a href="https://instagram.com/glimpse.fragrances" target="_blank" rel="noopener">@glimpse.fragrances</a>
       </p>
@@ -1257,8 +1083,8 @@
     </div>
   </div>
 
-  <script src="assets/cart.js"></script>
-  <script src="/tracker.js?v=2"></script>
+  <script src="assets/cart.js?v=3"></script>
+  <script src="/tracker.js?v=4"></script>
   <script>
     // 1. Payment Radio Selector & Modal Handler
     function selectPaymentMethod(method) {
@@ -1276,6 +1102,17 @@
       }
     }
 
+    function copyInstaPayAddress() {
+      const addrEl = document.getElementById('instapay-address');
+      const text = (addrEl && addrEl.textContent.trim()) || 'moelboghdady20@instapay';
+      const btn = document.getElementById('copy-instapay-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (btn) { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1800); }
+        }).catch(() => {});
+      }
+    }
+
     function closeInstaPayModal(event) {
       if (!event || event.target.id === 'instapay-modal' || event.currentTarget.classList.contains('modal-close-btn') || event.currentTarget.classList.contains('btn-modal-gotit')) {
         document.getElementById('instapay-modal')?.classList.remove('active');
@@ -1288,14 +1125,17 @@
       }
     });
 
-    // 2. Render Order Summary Details (shipping + discounts come from the store settings)
+    // 2. Render Order Summary Details (Free shipping automatically synced from admin settings)
     (function liveSummary() {
-      const settings = { shipping_fee: 100, free_shipping_threshold: 0 };
+      const settings = { shipping_fee: 100, free_shipping_min_qty: 2, free_shipping_threshold: 0 };
       let appliedDiscount = null;
 
       function readCart() {
         try {
-          const raw = localStorage.getItem('cart') || localStorage.getItem('glimpse_cart') || '[]';
+          if (window.GlimpseCart && typeof window.GlimpseCart.getCart === 'function') {
+            return window.GlimpseCart.getCart();
+          }
+          const raw = localStorage.getItem('glimpse_cart') || localStorage.getItem('cart') || '[]';
           const parsed = JSON.parse(raw);
           return Array.isArray(parsed) ? parsed : [];
         } catch (err) {
@@ -1305,15 +1145,20 @@
 
       function totals() {
         const cart = readCart();
+        const totalQty = cart.reduce(function (sum, item) {
+          return sum + (Number(item.quantity || item.qty) || 1);
+        }, 0);
         const subtotal = cart.reduce(function (sum, item) {
           return sum + ((Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1));
         }, 0);
         const discount = appliedDiscount ? Math.min(Number(appliedDiscount.amount) || 0, subtotal) : 0;
+        const minQty = Number(settings.free_shipping_min_qty) || 0;
         const threshold = Number(settings.free_shipping_threshold) || 0;
-        const shipping = subtotal > 0 && (threshold <= 0 || subtotal - discount < threshold)
+        const qualifiesFree = (minQty > 0 && totalQty >= minQty) || (threshold > 0 && subtotal - discount >= threshold);
+        const shipping = subtotal > 0 && !qualifiesFree
           ? (Number(settings.shipping_fee) || 0)
           : 0;
-        return { subtotal, discount, shipping, total: Math.max(0, subtotal - discount + shipping) };
+        return { totalQty, subtotal, discount, shipping, qualifiesFree, total: Math.max(0, subtotal - discount + shipping) };
       }
 
       function render() {
@@ -1321,30 +1166,60 @@
           const cart = readCart();
           const summaryItems = document.getElementById('summary-items');
           if (summaryItems) {
-            summaryItems.innerHTML = cart.map(function (item) {
-              const qty = Number(item.quantity || item.qty) || 1;
-              return '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px;">' +
-                '<div style="display:flex; align-items:center; gap:12px;">' +
-                  '<img src="' + (item.image || item.photo || 'assets/boxes.webp') + '" alt="' + (item.name || 'Item') + '" style="width:48px; height:48px; object-fit:cover; border-radius:6px; border:1px solid #eee;">' +
-                  '<div><div style="font-weight:600; font-size:0.9rem; color:#111;">' + (item.name || 'Fragrance') + '</div>' +
-                  '<div style="font-size:0.8rem; color:#666;">Qty: ' + qty + '</div></div>' +
-                '</div>' +
-                '<div style="font-weight:600; font-size:0.9rem;">' + ((Number(item.price) || 0) * qty) + ' EGP</div>' +
-              '</div>';
-            }).join('');
+            if (!cart.length) {
+              summaryItems.innerHTML = '<div style="font-size:13.5px; color:#666; padding:6px 0;">Your cart is empty. <a href="index.html#bestsellers" style="color:#121212; font-weight:600; text-decoration:underline;">Browse perfumes</a></div>';
+            } else {
+              summaryItems.innerHTML = cart.map(function (item) {
+                const qty = Number(item.quantity || item.qty) || 1;
+                const imgSrc = (window.GlimpseCart && window.GlimpseCart.getDisplayImage)
+                  ? window.GlimpseCart.getDisplayImage(item)
+                  : (item.image || item.photo || 'assets/boxes.webp');
+                return '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px;">' +
+                  '<div style="display:flex; align-items:center; gap:12px;">' +
+                    '<img src="' + imgSrc + '" alt="' + (item.name || 'Item') + '" style="width:48px; height:48px; object-fit:contain; background:#fff; padding:2px; border-radius:4px; border:1px solid rgba(0,0,0,0.08);">' +
+                    '<div><div style="font-weight:600; font-size:14px; color:#121212;">' + (item.name || 'Fragrance') + '</div>' +
+                    '<div style="font-size:12px; color:#666;">Qty: ' + qty + '</div></div>' +
+                  '</div>' +
+                  '<div style="font-weight:600; font-size:14px; color:#121212;">' + ((Number(item.price) || 0) * qty).toLocaleString('en-US') + ' EGP</div>' +
+                '</div>';
+              }).join('');
+            }
           }
 
           const t = totals();
-          document.getElementById('summary-subtotal').textContent = t.subtotal + ' EGP';
-          document.getElementById('summary-shipping').textContent = t.shipping + ' EGP';
-          document.getElementById('summary-total').textContent = t.total + ' EGP';
+          document.getElementById('summary-subtotal').textContent = t.subtotal.toLocaleString('en-US') + ' EGP';
+          const shipEl = document.getElementById('summary-shipping');
+          if (shipEl) {
+            if (t.subtotal > 0 && t.shipping === 0) {
+              shipEl.innerHTML = '<span class="summary-ship-free">FREE</span>';
+            } else {
+              shipEl.textContent = (t.subtotal > 0 ? t.shipping : 0) + ' EGP';
+            }
+          }
+
+          const nudgeEl = document.getElementById('summary-ship-nudge');
+          if (nudgeEl) {
+            const minQty = Number(settings.free_shipping_min_qty) || 0;
+            const left = minQty - t.totalQty;
+            if (minQty > 0 && t.totalQty > 0 && left > 0 && !t.qualifiesFree) {
+              const span = nudgeEl.querySelector('span');
+              if (span) {
+                span.innerHTML = 'Add ' + left + ' more ' + (left === 1 ? 'bottle' : 'bottles') + ' for <strong>FREE shipping</strong>';
+              }
+              nudgeEl.style.display = 'flex';
+            } else {
+              nudgeEl.style.display = 'none';
+            }
+          }
+
+          document.getElementById('summary-total').textContent = t.total.toLocaleString('en-US') + ' EGP';
 
           const row = document.getElementById('summary-discount-row');
           const amount = document.getElementById('summary-discount');
           const code = document.getElementById('summary-discount-code');
           if (row && amount && code) {
             row.style.display = appliedDiscount ? 'flex' : 'none';
-            amount.textContent = '−' + t.discount + ' EGP';
+            amount.textContent = '−' + t.discount.toLocaleString('en-US') + ' EGP';
             code.textContent = appliedDiscount ? '(' + appliedDiscount.code + ')' : '';
           }
         } catch (err) {
@@ -1417,12 +1292,23 @@
         render: render
       };
 
+      document.addEventListener('cart:updated', render);
+
       fetch('/api/settings', { headers: { 'Accept': 'application/json' } })
         .then(function (response) { return response.json(); })
         .then(function (data) {
           if (data && data.settings) {
-            settings.shipping_fee = data.settings.shipping_fee;
-            settings.free_shipping_threshold = data.settings.free_shipping_threshold;
+            if (data.settings.shipping_fee !== '' && data.settings.shipping_fee != null) {
+              settings.shipping_fee = Number(data.settings.shipping_fee);
+            }
+            if (data.settings.free_shipping_min_qty !== '' && data.settings.free_shipping_min_qty != null) {
+              settings.free_shipping_min_qty = Number(data.settings.free_shipping_min_qty);
+            }
+            settings.free_shipping_threshold = Number(data.settings.free_shipping_threshold) || 0;
+            if (data.settings.instapay_address) {
+              const addrEl = document.getElementById('instapay-address');
+              if (addrEl) addrEl.textContent = data.settings.instapay_address;
+            }
           }
           render();
         })
@@ -1450,9 +1336,9 @@
 
       let finalOrderNum = 'GLM-' + Math.floor(1000 + Math.random() * 9000);
 
-      // Cart Data
-      const rawCart = localStorage.getItem('cart') || localStorage.getItem('glimpse_cart') || '[]';
-      const cartItems = JSON.parse(rawCart);
+      const cartItems = (window.GlimpseCart && window.GlimpseCart.getCart)
+        ? window.GlimpseCart.getCart()
+        : JSON.parse(localStorage.getItem('glimpse_cart') || localStorage.getItem('cart') || '[]');
       const subtotal = cartItems.reduce((acc, item) => acc + ((Number(item.price) || 0) * (Number(item.quantity || item.qty) || 1)), 0);
       const liveTotals = window.glimpseCheckout && typeof window.glimpseCheckout.totals === 'function'
         ? window.glimpseCheckout.totals()
@@ -1461,21 +1347,6 @@
         ? window.glimpseCheckout.getDiscount()
         : null;
       const totalAmount = liveTotals ? liveTotals.total : (subtotal > 0 ? subtotal + 100 : 0);
-
-      // Submit Payload (Sends paymentMethod under both key options for backend compatibility)
-      const orderPayload = {
-        orderNumber: finalOrderNum,
-        customer: {
-          name: nameInput.value.trim(),
-          phone: phoneInput.value.trim(),
-          altPhone: altPhoneInput?.value.trim() || '',
-          address: addressInput.value.trim()
-        },
-        items: cartItems,
-        totalAmount: totalAmount,
-        paymentMethod: paymentMethodFormatted,
-        payment_method: paymentMethodFormatted
-      };
 
       const submitBtn = this.querySelector('button[type="submit"]');
       const errorBox = document.getElementById('checkout-error');
@@ -1489,7 +1360,6 @@
         submitBtn.textContent = 'Placing Order…';
       }
 
-      // Prepare payload matching your Cloudflare backend fields
       const backendPayload = {
         fullName: nameInput.value.trim(),
         phone: phoneInput.value.trim(),
@@ -1556,11 +1426,10 @@
         }
 
         if (result.orderNumber) {
-          finalOrderNum = result.orderNumber; // Overwrite with server-assigned order number
+          finalOrderNum = result.orderNumber;
         }
       } catch (err) {
         console.error('Order submission failed:', err);
-
         const message = 'Sorry, we could not reach the server. Please check your connection and try again.';
         if (errorBox) {
           errorBox.textContent = message;
@@ -1575,7 +1444,6 @@
         return;
       }
 
-      // Display Success Messages
       document.getElementById('display-order-number').textContent = '#' + finalOrderNum;
       const msgContainer = document.getElementById('success-message-body');
 
@@ -1585,7 +1453,7 @@
           <br><br>
           Your order will be confirmed as soon as you send us a message on Instagram with a screenshot of your payment transfer.
           <br><br>
-          Send screenshot to: 
+          Send screenshot to:
           <a href="https://instagram.com/glimpse.fragrances" target="_blank" rel="noopener noreferrer" class="ig-link">
             @glimpse.fragrances
           </a>
@@ -1598,16 +1466,13 @@
         `;
       }
 
-      // Reset local cart state
       localStorage.removeItem('cart');
       localStorage.removeItem('glimpse_cart');
       if (window.GlimpseCart && typeof window.GlimpseCart.clearCart === 'function') {
         window.GlimpseCart.clearCart();
       }
 
-      // Switch panels
-      document.getElementById('checkout-form').style.display = 'none';
-      document.querySelector('.summary-box').style.display = 'none';
+      document.getElementById('checkout-grid-wrapper').style.display = 'none';
       document.querySelector('main.checkout h1').style.display = 'none';
       document.getElementById('success-panel').style.display = 'block';
 
