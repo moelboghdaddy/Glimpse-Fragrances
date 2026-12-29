@@ -1,4 +1,5 @@
 import {
+  DEFAULT_SETTINGS,
   requireAdmin,
   ensureSchema,
   getSettings,
@@ -14,9 +15,11 @@ const ALLOWED = new Set([
   'store_email',
   'support_phone',
   'instagram',
+  'instapay_address',
   'announcement',
   'currency',
   'shipping_fee',
+  'free_shipping_min_qty',
   'free_shipping_threshold',
   'low_stock_threshold'
 ]);
@@ -28,7 +31,7 @@ export async function onRequestGet(context) {
   try {
     await ensureSchema(auth.db);
     const all = await getSettings(auth.db);
-    const settings = {};
+    const settings = { ...DEFAULT_SETTINGS };
     for (const [key, value] of Object.entries(all)) {
       if (SECRET_KEYS.has(key) || key === 'schema_version') continue;
       settings[key] = value;
