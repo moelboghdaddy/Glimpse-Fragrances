@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <script>try{if(localStorage.getItem('glimpse_lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glimpse â€” Checkout</title>
+  <title>Glimpse — Checkout</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -895,7 +895,7 @@
               <span>Subtotal</span>
               <strong id="cart-subtotal-value">0 EGP</strong>
             </div>
-            <div class="cart-shipping-note">100 EGP flat shipping Â· Free on 2+ bottles</div>
+            <div class="cart-shipping-note">100 EGP flat shipping · Free on 2+ bottles</div>
             <a href="checkout.html" class="cart-checkout-btn disabled" id="cart-checkout-btn">Checkout</a>
           </div>
         </div>
@@ -956,7 +956,7 @@
           <div class="field">
             <label for="phone">Phone Number (WhatsApp)</label>
             <input type="tel" id="phone" required placeholder="e.g. 01XXXXXXXXX" autocomplete="tel">
-            <div class="hint">We'll contact you here â€” must have WhatsApp.</div>
+            <div class="hint">We'll contact you here — must have WhatsApp.</div>
             <div class="field-error-msg">Valid phone number required</div>
           </div>
           <div class="field">
@@ -974,7 +974,7 @@
               <input type="radio" name="payment" value="cod" checked onclick="selectPaymentMethod('cod')">
               <div class="po-body">
                 <div class="po-title">Cash on Delivery</div>
-                <div class="po-sub">Pay in cash when your order arrives â€” no extra fees.</div>
+                <div class="po-sub">Pay in cash when your order arrives — no extra fees.</div>
               </div>
             </label>
 
@@ -990,7 +990,7 @@
 
         <div id="checkout-error" class="checkout-error" role="alert"></div>
         <button type="submit" class="btn-confirm">Confirm Order</button>
-        <div class="checkout-trust-line">3-Day Return Â· 14-Day Exchange Â· 2â€“4 Days Delivery Across Egypt</div>
+        <div class="checkout-trust-line">3-Day Return · 14-Day Exchange · 2–4 Days Delivery Across Egypt</div>
       </form>
 
       <!-- ORDER SUMMARY CARD -->
@@ -1018,7 +1018,7 @@
 
         <div class="summary-row" id="summary-discount-row" style="display:none;">
           <span>Discount <span id="summary-discount-code" style="color:#666;"></span></span>
-          <span id="summary-discount">âˆ’0 EGP</span>
+          <span id="summary-discount">−0 EGP</span>
         </div>
 
         <div class="discount-row">
@@ -1048,7 +1048,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Â© 2026 Glimpse Parfums. All rights reserved.</span>
+        <span>© 2026 Glimpse Parfums. All rights reserved.</span>
         <div class="footer-credits">
           Website developed and designed by <a href="https://instagram.com/moelboghdaddy" target="_blank" rel="noopener">@moelboghdaddy</a>
         </div>
@@ -1221,7 +1221,7 @@
           const code = document.getElementById('summary-discount-code');
           if (row && amount && code) {
             row.style.display = appliedDiscount ? 'flex' : 'none';
-            amount.textContent = 'âˆ’' + t.discount.toLocaleString('en-US') + ' EGP';
+            amount.textContent = '−' + t.discount.toLocaleString('en-US') + ' EGP';
             code.textContent = appliedDiscount ? '(' + appliedDiscount.code + ')' : '';
           }
         } catch (err) {
@@ -1249,7 +1249,7 @@
           if (!t.subtotal) { message('Add something to your cart first.', false); return; }
 
           applyBtn.disabled = true;
-          applyBtn.textContent = 'Checkingâ€¦';
+          applyBtn.textContent = 'Checking…';
           try {
             const response = await fetch('/api/discount', {
               method: 'POST',
@@ -1359,7 +1359,7 @@
       }
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Placing Orderâ€¦';
+        submitBtn.textContent = 'Placing Order…';
       }
 
       const backendPayload = {
@@ -1402,8 +1402,8 @@
               .filter(Boolean);
 
             message = names.length
-              ? `Sorry â€” ${names.join(', ')} ${names.length > 1 ? 'are' : 'is'} out of stock now. Please remove ${names.length > 1 ? 'them' : 'it'} from your cart and try again.`
-              : 'Sorry â€” one of your items just went out of stock. Please review your cart and try again.';
+              ? `Sorry — ${names.join(', ')} ${names.length > 1 ? 'are' : 'is'} out of stock now. Please remove ${names.length > 1 ? 'them' : 'it'} from your cart and try again.`
+              : 'Sorry — one of your items just went out of stock. Please review your cart and try again.';
           }
 
           if (result.error === 'invalid_discount') {

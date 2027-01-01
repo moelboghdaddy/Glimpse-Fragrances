@@ -5,7 +5,7 @@
 <script>try{if(localStorage.getItem('glimpse_admin_lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Glimpse â€” Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</title>
+<title>Glimpse — لوحة التحكم</title>
 <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
@@ -37,7 +37,7 @@
   ::-webkit-scrollbar-track{background:#0a0a0a}
   ::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:10px;border:2px solid #0a0a0a}
 
-  /* ---------- ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ ---------- */
+  /* ---------- تسجيل الدخول ---------- */
   .login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse 60% 55% at 22% 30%,rgba(255,255,255,.09),transparent 60%),radial-gradient(ellipse 90% 80% at 80% 100%,rgba(0,0,0,.9),transparent 70%),var(--ink)}
   .login-card{width:min(420px,100%);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(14,13,12,.25));border:1px solid var(--line);border-radius:var(--radius);padding:42px 34px}
   .login-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:28px}
@@ -54,7 +54,7 @@
   .login-error{margin-top:14px;padding:11px 13px;border-radius:4px;background:var(--red-soft);border:1px solid rgba(226,100,90,.45);color:#f0b3ad;font-size:13px;font-weight:600}
   .login-foot{margin-top:24px;text-align:center;font-size:11.5px;color:var(--muted)}
 
-  /* ---------- Ø§Ù„Ù‡ÙŠÙƒÙ„ Ø§Ù„Ø¹Ø§Ù… RTL ---------- */
+  /* ---------- الهيكل العام RTL ---------- */
   .shell{display:flex;min-height:100vh}
   .sidebar{width:var(--sidebar);flex:0 0 var(--sidebar);background:var(--ink);border-left:1px solid var(--line-soft);color:rgba(245,245,243,.8);display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;z-index:40}
   .brand{padding:22px 20px 18px;border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
@@ -82,7 +82,7 @@
   .top-actions{margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   main#view{padding:24px 30px 70px;max-width:1520px;width:100%;margin:0 auto}
 
-  /* ---------- Ø¹Ù†Ø§ØµØ± Ø§Ù„ÙˆØ§Ø¬Ù‡Ø© ---------- */
+  /* ---------- عناصر الواجهة ---------- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;border-radius:4px;border:1px solid var(--white);background:var(--white);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,transform .15s}
   .btn:hover{background:transparent;color:var(--white)}
   .btn:active{transform:translateY(1px)}
@@ -319,15 +319,15 @@
   <form class="login-card" id="login-form">
     <div class="login-brand">
       <img src="assets/logo.webp" class="login-logo" alt="Glimpse">
-      <span>Ù„ÙˆØ­Ø© Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…ØªØ¬Ø±</span>
+      <span>لوحة إدارة المتجر</span>
     </div>
-    <h1>Ù…Ø±Ø­Ø¨Ù‹Ø§ Ø¨Ø¹ÙˆØ¯ØªÙƒ</h1>
-    <p>Ø³Ø¬Ù‘Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ù„Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ù†ØªØ¬Ø§ØªØŒ Ø§Ù„Ø·Ù„Ø¨Ø§ØªØŒ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†ØŒ Ø£ÙƒÙˆØ§Ø¯ Ø§Ù„Ø®ØµÙ…ØŒ ÙˆØªØ­Ù„ÙŠÙ„Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ø¨Ø§Ù„ÙƒØ§Ù…Ù„.</p>
-    <label for="login-password">ÙƒÙ„Ù…Ø© Ù…Ø±ÙˆØ± Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©</label>
-    <input id="login-password" type="password" autocomplete="current-password" placeholder="Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±" required>
-    <button type="submit" id="login-btn">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„</button>
+    <h1>مرحبًا بعودتك</h1>
+    <p>سجّل الدخول لإدارة المنتجات، الطلبات، المخزون، أكواد الخصم، وتحليلات الموقع بالكامل.</p>
+    <label for="login-password">كلمة مرور الإدارة</label>
+    <input id="login-password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" required>
+    <button type="submit" id="login-btn">تسجيل الدخول</button>
     <div class="login-error" id="login-error" hidden></div>
-    <div class="login-foot">Glimpse Parfums Â· Ù„Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø§Ù„Ø¯Ø§Ø®Ù„ÙŠ ÙÙ‚Ø·</div>
+    <div class="login-foot">Glimpse Parfums · للاستخدام الداخلي فقط</div>
   </form>
 </div>
 
@@ -336,7 +336,7 @@
 <div id="modal" class="modal" hidden>
   <div class="modal-backdrop" data-close-modal></div>
   <div class="modal-panel" id="modal-panel">
-    <button class="modal-close" data-close-modal aria-label="Ø¥ØºÙ„Ø§Ù‚">Ã—</button>
+    <button class="modal-close" data-close-modal aria-label="إغلاق">×</button>
     <div id="modal-body"></div>
   </div>
 </div>
@@ -379,59 +379,59 @@ const ICONS = {
 };
 
 const NAV = [
-  { id: 'dashboard', label: 'Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©' },
-  { id: 'orders', label: 'Ø§Ù„Ø·Ù„Ø¨Ø§Øª' },
-  { id: 'products', label: 'Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª' },
-  { id: 'inventory', label: 'Ø§Ù„Ù…Ø®Ø²ÙˆÙ†' },
-  { id: 'discounts', label: 'Ø£ÙƒÙˆØ§Ø¯ Ø§Ù„Ø®ØµÙ…' },
-  { id: 'customers', label: 'Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡' },
-  { id: 'analytics', label: 'ØªØ­Ù„ÙŠÙ„Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹' },
-  { id: 'settings', label: 'Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª' }
+  { id: 'dashboard', label: 'الرئيسية' },
+  { id: 'orders', label: 'الطلبات' },
+  { id: 'products', label: 'المنتجات' },
+  { id: 'inventory', label: 'المخزون' },
+  { id: 'discounts', label: 'أكواد الخصم' },
+  { id: 'customers', label: 'العملاء' },
+  { id: 'analytics', label: 'تحليلات الموقع' },
+  { id: 'settings', label: 'الإعدادات' }
 ];
 
 const TITLES = {
-  dashboard: ['Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…', 'Ù…Ù„Ø®Øµ Ø³Ø±ÙŠØ¹ Ù„Ø£Ø¯Ø§Ø¡ Ø§Ù„Ù…ØªØ¬Ø± ÙˆØ§Ù„Ù…Ø¨ÙŠØ¹Ø§Øª'],
-  orders: ['Ø§Ù„Ø·Ù„Ø¨Ø§Øª', 'Ù…ØªØ§Ø¨Ø¹Ø© ÙƒÙ„ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹ ÙˆØ§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„ÙŠØ¯ÙˆÙŠØ© ÙˆØ­Ø§Ù„Ø§Øª Ø§Ù„Ø´Ø­Ù†'],
-  products: ['Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª', 'Ø¥Ø¶Ø§ÙØ© ÙˆØªØ¹Ø¯ÙŠÙ„ ÙˆØªØ±ØªÙŠØ¨ ÙˆÙ†Ø´Ø± Ø¹Ø·ÙˆØ± Ø§Ù„Ù…ØªØ¬Ø±'],
-  inventory: ['Ø§Ù„Ù…Ø®Ø²ÙˆÙ†', 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„ÙƒÙ…ÙŠØ§Øª Ø§Ù„Ù…Ø®ÙÙŠØ© â€” Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡ ÙŠØ±ÙˆÙ† ÙÙ‚Ø· Ù…ØªÙˆÙØ± Ø£Ùˆ Ù†ÙØ¯'],
-  discounts: ['Ø£ÙƒÙˆØ§Ø¯ Ø§Ù„Ø®ØµÙ…', 'Ø¥Ù†Ø´Ø§Ø¡ ÙˆØ¥Ø¯Ø§Ø±Ø© Ø§Ù„ÙƒÙˆØ¨ÙˆÙ†Ø§Øª ÙˆØ§Ù„Ø¹Ø±ÙˆØ¶ Ø¹Ù†Ø¯ Ø§Ù„Ø¯ÙØ¹'],
-  customers: ['Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡', 'Ø³Ø¬Ù„ ÙƒÙ„ Ø¹Ù…Ù„Ø§Ø¡ Ø§Ù„Ù…ØªØ¬Ø± ÙˆØªÙØ§ØµÙŠÙ„ Ø·Ù„Ø¨Ø§ØªÙ‡Ù…'],
-  analytics: ['ØªØ­Ù„ÙŠÙ„Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ø§Ù„Ø´Ø§Ù…Ù„Ø©', 'Ù…ØªØ§Ø¨Ø¹Ø© ÙƒÙ„ Ø­Ø±ÙƒØ© ÙˆØ²ÙŠØ§Ø±Ø© ÙˆØªØ­ÙˆÙŠÙ„ Ø¹Ù„Ù‰ Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ'],
-  settings: ['Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù…ØªØ¬Ø±', 'Ø§Ù„Ø´Ø­Ù†ØŒ Ø§Ù„Ø´Ø­Ù† Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØŒ Ø¥Ù†Ø³ØªØ§ Ø¨Ø§ÙŠØŒ Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†ØŒ ÙˆØ§Ù„Ø£Ù…Ø§Ù†']
+  dashboard: ['لوحة التحكم', 'ملخص سريع لأداء المتجر والمبيعات'],
+  orders: ['الطلبات', 'متابعة كل طلبات الموقع والطلبات اليدوية وحالات الشحن'],
+  products: ['المنتجات', 'إضافة وتعديل وترتيب ونشر عطور المتجر'],
+  inventory: ['المخزون', 'إدارة الكميات المخفية — العملاء يرون فقط متوفر أو نفد'],
+  discounts: ['أكواد الخصم', 'إنشاء وإدارة الكوبونات والعروض عند الدفع'],
+  customers: ['العملاء', 'سجل كل عملاء المتجر وتفاصيل طلباتهم'],
+  analytics: ['تحليلات الموقع الشاملة', 'متابعة كل حركة وزيارة وتحويل على الموقع الرئيسي'],
+  settings: ['إعدادات المتجر', 'الشحن، الشحن المجاني، إنستا باي، الإعلان، والأمان']
 };
 
 const STATUS_AR = {
-  new: 'Ø¬Ø¯ÙŠØ¯',
-  confirmed: 'Ù…Ø¤ÙƒØ¯',
-  shipped: 'ØªÙ… Ø§Ù„Ø´Ø­Ù†',
-  delivered: 'ØªÙ… Ø§Ù„ØªØ³Ù„ÙŠÙ…',
-  cancelled: 'Ù…Ù„ØºÙŠ'
+  new: 'جديد',
+  confirmed: 'مؤكد',
+  shipped: 'تم الشحن',
+  delivered: 'تم التسليم',
+  cancelled: 'ملغي'
 };
 
 const PROD_STATUS_AR = {
-  active: 'Ù†Ø´Ø·',
-  draft: 'Ù…Ø³ÙˆØ¯Ø©',
-  archived: 'Ù…Ø¤Ø±Ø´Ù'
+  active: 'نشط',
+  draft: 'مسودة',
+  archived: 'مؤرشف'
 };
 
 const DEVICE_AR = {
-  mobile: 'Ù…ÙˆØ¨Ø§ÙŠÙ„',
-  tablet: 'ØªØ§Ø¨Ù„Øª',
-  desktop: 'ÙƒÙ…Ø¨ÙŠÙˆØªØ±',
-  unknown: 'ØºÙŠØ± Ù…Ø¹Ø±ÙˆÙ'
+  mobile: 'موبايل',
+  tablet: 'تابلت',
+  desktop: 'كمبيوتر',
+  unknown: 'غير معروف'
 };
 
 const EVENT_AR = {
-  PAGE_VIEW: 'Ø²ÙŠØ§Ø±Ø© ØµÙØ­Ø©',
-  PRODUCT_VIEW: 'Ù…Ø´Ø§Ù‡Ø¯Ø© Ø¹Ø·Ø±',
-  ADD_TO_CART: 'Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø³Ù„Ø©',
-  UPSELL_CLICK: 'Ø¶ØºØ· Upsell Ø¨Ø§Ù„Ø³Ù„Ø©',
-  CHECKOUT_START: 'Ø¨Ø¯Ø¡ Ø§Ù„Ø¯ÙØ¹',
-  PURCHASE_SUCCESS: 'Ø¥ØªÙ…Ø§Ù… Ø´Ø±Ø§Ø¡',
-  DWELL_TIME: 'Ù…Ø¯Ø© Ø§Ù„Ø¨Ù‚Ø§Ø¡'
+  PAGE_VIEW: 'زيارة صفحة',
+  PRODUCT_VIEW: 'مشاهدة عطر',
+  ADD_TO_CART: 'إضافة للسلة',
+  UPSELL_CLICK: 'ضغط Upsell بالسلة',
+  CHECKOUT_START: 'بدء الدفع',
+  PURCHASE_SUCCESS: 'إتمام شراء',
+  DWELL_TIME: 'مدة البقاء'
 };
 
-/* ---------- Ø¯ÙˆØ§Ù„ Ù…Ø³Ø§Ø¹Ø¯Ø© ---------- */
+/* ---------- دوال مساعدة ---------- */
 function esc(value) {
   return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -439,7 +439,7 @@ function esc(value) {
 }
 
 function money(n) {
-  return Number(n || 0).toLocaleString('en-US') + ' Ø¬.Ù…';
+  return Number(n || 0).toLocaleString('en-US') + ' ج.م';
 }
 
 function num(n) {
@@ -463,22 +463,22 @@ function deltaHtml(n) {
   if (n === null || n === undefined || Number.isNaN(Number(n))) return '';
   const v = Number(n);
   const cls = v > 0 ? 'pos' : v < 0 ? 'neg' : 'flat';
-  const arrow = v > 0 ? 'â–²' : v < 0 ? 'â–¼' : 'â€¢';
+  const arrow = v > 0 ? '▲' : v < 0 ? '▼' : '•';
   return '<span class="delta ' + cls + '">' + arrow + ' ' + Math.abs(v).toLocaleString('en-US') + '%</span>';
 }
 
 function shortDate(iso) {
-  if (!iso) return 'â€”';
+  if (!iso) return '—';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return esc(iso);
   return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short', year: '2-digit' });
 }
 
 function dateTime(iso) {
-  if (!iso) return 'â€”';
+  if (!iso) return '—';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return esc(iso);
-  return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }) + ' Â· ' +
+  return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }) + ' · ' +
     d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
 }
 
@@ -490,10 +490,10 @@ function dayLabel(key) {
 
 function secondsText(sec) {
   const s = Number(sec || 0);
-  if (!s) return '0 Ø«';
+  if (!s) return '0 ث';
   const m = Math.floor(s / 60);
   const r = Math.round(s % 60);
-  return m ? m + ' Ø¯ ' + r + ' Ø«' : r + ' Ø«';
+  return m ? m + ' د ' + r + ' ث' : r + ' ث';
 }
 
 function debounce(fn, wait) {
@@ -538,11 +538,11 @@ function toast(message, type) {
 }
 
 function loading(label) {
-  return '<div class="loading"><span class="spinner"></span>' + esc(label || 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„â€¦') + '</div>';
+  return '<div class="loading"><span class="spinner"></span>' + esc(label || 'جاري التحميل…') + '</div>';
 }
 
 function errorCard(err) {
-  return '<div class="card"><div class="notice danger">' + esc(err && err.message ? err.message : 'Ø­Ø¯Ø« Ø®Ø·Ø£ ØºÙŠØ± Ù…ØªÙˆÙ‚Ø¹.') + '</div></div>';
+  return '<div class="card"><div class="notice danger">' + esc(err && err.message ? err.message : 'حدث خطأ غير متوقع.') + '</div></div>';
 }
 
 /* ---------- API ---------- */
@@ -560,8 +560,8 @@ async function api(path, options) {
   }));
 
   if (res.status === 401) {
-    showLogin('Ø§Ù†ØªÙ‡Øª Ø¬Ù„Ø³ØªÙƒ. ÙŠØ±Ø¬Ù‰ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰.');
-    const err = new Error('ØºÙŠØ± Ù…ØµØ±Ø­');
+    showLogin('انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.');
+    const err = new Error('غير مصرح');
     err.status = 401;
     throw err;
   }
@@ -570,7 +570,7 @@ async function api(path, options) {
   try { data = await res.json(); } catch (err) { data = {}; }
 
   if (!res.ok || data.success === false) {
-    const err = new Error(data.message || data.error || ('ÙØ´Ù„ Ø§Ù„Ø·Ù„Ø¨ (' + res.status + ')'));
+    const err = new Error(data.message || data.error || ('فشل الطلب (' + res.status + ')'));
     err.status = res.status;
     err.data = data;
     throw err;
@@ -578,7 +578,7 @@ async function api(path, options) {
   return data;
 }
 
-/* ---------- Ø§Ù„Ù…ØµØ§Ø¯Ù‚Ø© ---------- */
+/* ---------- المصادقة ---------- */
 function showLogin(message) {
   state.authed = false;
   $('#app').hidden = true;
@@ -606,7 +606,7 @@ $('#login-form').addEventListener('submit', async (event) => {
   if (!password) return;
 
   btn.disabled = true;
-  btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø¯Ø®ÙˆÙ„â€¦';
+  btn.textContent = 'جاري الدخول…';
   err.hidden = true;
 
   try {
@@ -616,16 +616,16 @@ $('#login-form').addEventListener('submit', async (event) => {
     showApp();
     if (!location.hash) location.hash = '#/dashboard';
   } catch (e) {
-    err.textContent = e.message || 'ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± ØµØ­ÙŠØ­Ø©.';
+    err.textContent = e.message || 'كلمة المرور غير صحيحة.';
     err.hidden = false;
     input.select();
   } finally {
     btn.disabled = false;
-    btn.textContent = 'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„';
+    btn.textContent = 'تسجيل الدخول';
   }
 });
 
-/* ---------- Ø§Ù„ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© ---------- */
+/* ---------- الواجهة الرئيسية ---------- */
 function showApp() {
   state.authed = true;
   $('#login').hidden = true;
@@ -642,20 +642,20 @@ function showApp() {
   app.innerHTML =
     '<div class="shell">' +
       '<aside class="sidebar" id="sidebar">' +
-        '<div class="brand"><img src="assets/logo.webp" class="brand-logo" alt="Glimpse"><span>Ù„ÙˆØ­Ø© Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…ØªØ¬Ø±</span></div>' +
-        '<nav class="nav"><div class="nav-label">Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©</div>' + navHtml + '</nav>' +
+        '<div class="brand"><img src="assets/logo.webp" class="brand-logo" alt="Glimpse"><span>لوحة إدارة المتجر</span></div>' +
+        '<nav class="nav"><div class="nav-label">الإدارة</div>' + navHtml + '</nav>' +
         '<div class="side-foot">' +
-          '<a href="/" target="_blank" rel="noopener">â†— ÙØªØ­ Ø§Ù„Ù…ØªØ¬Ø± Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠ</a>' +
-          '<button type="button" data-logout>â» ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬</button>' +
+          '<a href="/" target="_blank" rel="noopener">↗ فتح المتجر الرئيسي</a>' +
+          '<button type="button" data-logout>⏻ تسجيل الخروج</button>' +
         '</div>' +
       '</aside>' +
       '<div class="main">' +
         '<header class="topbar">' +
-          '<button class="menu-btn" type="button" data-menu aria-label="Ø§Ù„Ù‚Ø§Ø¦Ù…Ø©">â˜°</button>' +
-          '<div><h1 id="page-title">Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</h1><p id="page-sub"></p></div>' +
+          '<button class="menu-btn" type="button" data-menu aria-label="القائمة">☰</button>' +
+          '<div><h1 id="page-title">لوحة التحكم</h1><p id="page-sub"></p></div>' +
           '<div class="top-actions" id="top-actions"></div>' +
         '</header>' +
-        '<main id="view">' + loading('Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„â€¦') + '</main>' +
+        '<main id="view">' + loading('جاري التحميل…') + '</main>' +
       '</div>' +
     '</div>';
 
@@ -697,7 +697,7 @@ async function route() {
   document.body.classList.remove('side-open');
 
   const title = TITLES[valid] || TITLES.dashboard;
-  setHeader(title[0], param && valid === 'products' ? (param === 'new' ? 'Ø¥Ø¶Ø§ÙØ© Ø¹Ø·Ø± Ø¬Ø¯ÙŠØ¯' : 'ØªØ¹Ø¯ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¹Ø·Ø±') : title[1]);
+  setHeader(title[0], param && valid === 'products' ? (param === 'new' ? 'إضافة عطر جديد' : 'تعديل بيانات العطر') : title[1]);
   setTopActions('');
 
   try {
@@ -710,7 +710,7 @@ async function route() {
 
 window.addEventListener('hashchange', () => { if (state.authed) route(); });
 
-/* ---------- Ø§Ù„Ù…ÙˆØ¯Ø§Ù„ ---------- */
+/* ---------- المودال ---------- */
 function openModal(html, wide) {
   const modal = $('#modal');
   $('#modal-panel').classList.toggle('wide', !!wide);
@@ -732,7 +732,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !$('#modal').hidden) closeModal();
 });
 
-/* ---------- Ø§Ù„Ø±Ø³ÙˆÙ… Ø§Ù„Ø¨ÙŠØ§Ù†ÙŠØ© ---------- */
+/* ---------- الرسوم البيانية ---------- */
 function compactNum(value) {
   const v = Number(value || 0);
   if (Math.abs(v) >= 1000000) return (v / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
@@ -741,7 +741,7 @@ function compactNum(value) {
 }
 
 function chart(series, defs) {
-  if (!series || !series.length) return '<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„ÙØªØ±Ø© Ø¨Ø¹Ø¯.</div>';
+  if (!series || !series.length) return '<div class="empty">لا توجد بيانات في هذه الفترة بعد.</div>';
 
   const W = 720, H = 240;
   const pad = { l: 44, r: 14, t: 12, b: 26 };
@@ -779,7 +779,7 @@ function chart(series, defs) {
         const height = Math.max(0, pad.t + innerH - barY);
         marks += '<rect x="' + x + '" y="' + barY + '" width="' + barW + '" height="' + height +
           '" rx="2" fill="' + def.color + '" opacity="' + (defIndex ? '.65' : '.9') + '">' +
-          '<title>' + esc(dayLabel(row.date) + ' â€” ' + def.label + ': ' + value) + '</title></rect>';
+          '<title>' + esc(dayLabel(row.date) + ' — ' + def.label + ': ' + value) + '</title></rect>';
       });
     } else {
       const points = series.map((row, i) => {
@@ -792,7 +792,7 @@ function chart(series, defs) {
       points.forEach(p => {
         marks += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (series.length > 45 ? '1.6' : '2.6') +
           '" fill="#fff" stroke="' + def.color + '" stroke-width="1.8"><title>' +
-          esc(dayLabel(p.date) + ' â€” ' + def.label + ': ' + p.value) + '</title></circle>';
+          esc(dayLabel(p.date) + ' — ' + def.label + ': ' + p.value) + '</title></circle>';
       });
     }
   });
@@ -817,17 +817,17 @@ function miniCard(label, value) {
 }
 
 function rangeLabel(days) {
-  if (days === 1) return '24 Ø³Ø§Ø¹Ø©';
-  if (days === 7) return '7 Ø£ÙŠØ§Ù…';
-  if (days === 30) return '30 ÙŠÙˆÙ…';
-  if (days === 90) return '90 ÙŠÙˆÙ…';
-  if (days === 365) return 'Ø³Ù†Ø©';
-  return days + ' ÙŠÙˆÙ…';
+  if (days === 1) return '24 ساعة';
+  if (days === 7) return '7 أيام';
+  if (days === 30) return '30 يوم';
+  if (days === 90) return '90 يوم';
+  if (days === 365) return 'سنة';
+  return days + ' يوم';
 }
 
 function rangeSeg() {
   return '<div class="seg" data-range>' + [
-    [1, 'Ø§Ù„ÙŠÙˆÙ…'], [7, '7 Ø£ÙŠØ§Ù…'], [30, '30 ÙŠÙˆÙ…'], [90, '90 ÙŠÙˆÙ…'], [365, 'Ø³Ù†Ø©']
+    [1, 'اليوم'], [7, '7 أيام'], [30, '30 يوم'], [90, '90 يوم'], [365, 'سنة']
   ].map(([d, lbl]) =>
     '<button type="button" data-days="' + d + '" class="' + (d === state.range ? 'active' : '') + '">' + lbl + '</button>'
   ).join('') + '</div>';
@@ -850,13 +850,13 @@ function setOrderCount(count) {
 }
 
 /* =====================================================================
-   1. Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© (DASHBOARD)
+   1. الرئيسية (DASHBOARD)
    ===================================================================== */
 async function renderDashboard() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…â€¦');
+  $('#view').innerHTML = loading('جاري تحميل لوحة التحكم…');
   setTopActions(
-    '<button class="btn ghost small" type="button" id="dash-manual-order">+ Ø·Ù„Ø¨ ÙŠØ¯ÙˆÙŠ</button>' +
-    '<a class="btn small" href="#/products/new">+ Ù…Ù†ØªØ¬ Ø¬Ø¯ÙŠØ¯</a>'
+    '<button class="btn ghost small" type="button" id="dash-manual-order">+ طلب يدوي</button>' +
+    '<a class="btn small" href="#/products/new">+ منتج جديد</a>'
   );
 
   const data = await api('/api/admin/overview?days=' + state.range);
@@ -877,7 +877,7 @@ async function renderDashboard() {
     const itemCount = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
     return '<tr class="clickable" data-order="' + order.id + '">' +
       '<td class="nowrap"><b class="mono">' + esc(order.order_number) + '</b></td>' +
-      '<td>' + esc(order.customer_name || 'â€”') + '<div class="muted tiny mono">' + esc(order.phone || '') + '</div></td>' +
+      '<td>' + esc(order.customer_name || '—') + '<div class="muted tiny mono">' + esc(order.phone || '') + '</div></td>' +
       '<td class="num">' + itemCount + '</td>' +
       '<td class="num nowrap">' + money(order.total) + '</td>' +
       '<td>' + statusBadge(order.status) + '</td>' +
@@ -887,47 +887,47 @@ async function renderDashboard() {
 
   $('#view').innerHTML =
     '<div class="page-actions">' + rangeSeg() +
-      '<button class="btn ghost" type="button" id="dash-refresh">ØªØ­Ø¯ÙŠØ«</button>' +
+      '<button class="btn ghost" type="button" id="dash-refresh">تحديث</button>' +
       '<div class="spacer"></div>' +
-      '<a class="btn ghost" href="#/analytics">Ø§Ù„ØªØ­Ù„ÙŠÙ„Ø§Øª Ø§Ù„ØªÙØµÙŠÙ„ÙŠØ© â†</a>' +
+      '<a class="btn ghost" href="#/analytics">التحليلات التفصيلية ←</a>' +
     '</div>' +
     '<div class="kpis">' +
-      kpiCard('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª', money(t.revenue), c.revenue, 'Ù…Ù‚Ø§Ø±Ù†Ø© Ø¨Ø¢Ø®Ø± ' + rangeLabel(state.range) + ' Ø³Ø§Ø¨Ù‚Ø©') +
-      kpiCard('Ø¹Ø¯Ø¯ Ø§Ù„Ø·Ù„Ø¨Ø§Øª', num(t.orders), c.orders, num(t.units) + ' Ø²Ø¬Ø§Ø¬Ø© Ù…Ø¨Ø§Ø¹Ø©') +
-      kpiCard('Ù…ØªÙˆØ³Ø· Ù‚ÙŠÙ…Ø© Ø§Ù„Ø·Ù„Ø¨', money(t.aov), c.aov, 'Ù…ØªÙˆØ³Ø· ' + (t.upt || 0) + ' Ø²Ø¬Ø§Ø¬Ø©/Ø·Ù„Ø¨') +
-      kpiCard('Ø²ÙŠØ§Ø±Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹', num(traffic.sessions), c.sessions, 'Ù…Ø¹Ø¯Ù„ Ø§Ù„ØªØ­ÙˆÙŠÙ„: ' + pct(traffic.conversion)) +
+      kpiCard('إجمالي الإيرادات', money(t.revenue), c.revenue, 'مقارنة بآخر ' + rangeLabel(state.range) + ' سابقة') +
+      kpiCard('عدد الطلبات', num(t.orders), c.orders, num(t.units) + ' زجاجة مباعة') +
+      kpiCard('متوسط قيمة الطلب', money(t.aov), c.aov, 'متوسط ' + (t.upt || 0) + ' زجاجة/طلب') +
+      kpiCard('زيارات الموقع', num(traffic.sessions), c.sessions, 'معدل التحويل: ' + pct(traffic.conversion)) +
     '</div>' +
     '<div class="grid-2">' +
-      '<section class="card"><div class="card-head"><h2>Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª Ø§Ù„ÙŠÙˆÙ…ÙŠØ©</h2><span class="muted">Ø¢Ø®Ø± ' + rangeLabel(state.range) + '</span></div>' +
-        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª (Ø¬.Ù…)' }]) +
+      '<section class="card"><div class="card-head"><h2>الإيرادات اليومية</h2><span class="muted">آخر ' + rangeLabel(state.range) + '</span></div>' +
+        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'الإيرادات (ج.م)' }]) +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø­Ø±ÙƒØ© Ø§Ù„Ø²ÙˆØ§Ø±</h2><span class="muted">Ø§Ù„Ø¬Ù„Ø³Ø§Øª ÙˆØ§Ù„Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</span></div>' +
+      '<section class="card"><div class="card-head"><h2>حركة الزوار</h2><span class="muted">الجلسات والمشاهدات</span></div>' +
         chart(data.series, [
-          { key: 'sessions', type: 'line', color: '#8A8A8A', label: 'Ø§Ù„Ø¬Ù„Ø³Ø§Øª' },
-          { key: 'views', type: 'line', color: '#FFFFFF', label: 'Ù…Ø´Ø§Ù‡Ø¯Ø§Øª Ø§Ù„ØµÙØ­Ø§Øª' }
+          { key: 'sessions', type: 'line', color: '#8A8A8A', label: 'الجلسات' },
+          { key: 'views', type: 'line', color: '#FFFFFF', label: 'مشاهدات الصفحات' }
         ]) +
       '</section>' +
     '</div>' +
     '<div class="grid-3">' +
-      '<section class="card"><div class="card-head"><h2>Ø§Ù„Ø£ÙƒØ«Ø± Ù…Ø¨ÙŠØ¹Ù‹Ø§</h2><a class="link tiny" href="#/products">Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª</a></div>' +
+      '<section class="card"><div class="card-head"><h2>الأكثر مبيعًا</h2><a class="link tiny" href="#/products">إدارة المنتجات</a></div>' +
         (topProducts.length ? topProducts.map((p, index) =>
           '<div class="list-row"><span class="rank">' + (index + 1) + '</span>' +
             '<div class="l-wrap"><div class="l-name">' + esc(p.name) + '</div>' +
               '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round((Number(p.revenue) || 0) / maxProductRevenue * 100) + '%"></div></div>' +
             '</div><span class="l-value">' + money(p.revenue) + '</span></div>'
-        ).join('') : '<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø¨ÙŠØ¹Ø§Øª ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„ÙØªØ±Ø© Ø¨Ø¹Ø¯.</div>') +
+        ).join('') : '<div class="empty">لا توجد مبيعات في هذه الفترة بعد.</div>') +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>ØªÙ†Ø¨ÙŠÙ‡Ø§Øª Ø§Ù„Ù…Ø®Ø²ÙˆÙ†</h2><a class="link tiny" href="#/inventory">Ø§Ù„Ù…Ø®Ø²ÙˆÙ†</a></div>' +
+      '<section class="card"><div class="card-head"><h2>تنبيهات المخزون</h2><a class="link tiny" href="#/inventory">المخزون</a></div>' +
         (lowStock.length ? lowStock.map(p => {
           const remaining = Number(p.remaining) || 0;
           return '<div class="list-row">' +
             '<span class="stock-pill ' + (remaining <= 0 ? 'out' : 'low') + '"><span class="dot"></span>' +
-              (remaining <= 0 ? 'Ù†ÙØ¯' : 'Ø¨Ø§Ù‚ÙŠ ' + remaining) + '</span>' +
+              (remaining <= 0 ? 'نفد' : 'باقي ' + remaining) + '</span>' +
             '<span class="l-name">' + esc(p.name) + '</span>' +
             '<span class="muted tiny mono">' + Number(p.sold) + '/' + Number(p.stock_limit) + '</span></div>';
-        }).join('') : '<div class="empty">Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ù…Ø³ØªÙ‚Ø± ØªÙ…Ø§Ù…Ù‹Ø§ Ø­Ø§Ù„ÙŠÙ‹Ø§.</div>') +
+        }).join('') : '<div class="empty">المخزون مستقر تمامًا حاليًا.</div>') +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø­Ø§Ù„Ø§Øª Ø§Ù„Ø·Ù„Ø¨Ø§Øª</h2><a class="link tiny" href="#/orders">Ø¹Ø±Ø¶ Ø§Ù„ÙƒÙ„</a></div>' +
+      '<section class="card"><div class="card-head"><h2>حالات الطلبات</h2><a class="link tiny" href="#/orders">عرض الكل</a></div>' +
         statusOrder.map(key => {
           const count = Number(data.statuses[key]) || 0;
           const width = statusTotal ? Math.round(count / statusTotal * 100) : 0;
@@ -936,25 +936,25 @@ async function renderDashboard() {
               (key === 'cancelled' ? '#555555' : key === 'delivered' ? '#8FBF9F' : key === 'new' ? '#FFFFFF' : '#9A9A9A') + '"></div></div></div>' +
             '<span class="l-value">' + count + '</span></div>';
         }).join('') +
-        (statusTotal ? '' : '<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø·Ù„Ø¨Ø§Øª Ø¨Ø¹Ø¯.</div>') +
+        (statusTotal ? '' : '<div class="empty">لا توجد طلبات بعد.</div>') +
       '</section>' +
     '</div>' +
     '<div class="grid-2 even">' +
-      '<section class="card"><div class="card-head"><h2>Ø³Ù„ÙˆÙƒ Ø§Ù„Ø²ÙˆØ§Ø±</h2><a class="link tiny" href="#/analytics">ØªØ­Ù„ÙŠÙ„ ÙƒØ§Ù…Ù„</a></div>' +
+      '<section class="card"><div class="card-head"><h2>سلوك الزوار</h2><a class="link tiny" href="#/analytics">تحليل كامل</a></div>' +
         '<div class="mini-grid">' +
-          miniCard('Ù…Ø´Ø§Ù‡Ø¯Ø§Øª Ø§Ù„ØµÙØ­Ø§Øª', num(traffic.views)) +
-          miniCard('Ù…Ø´Ø§Ù‡Ø¯Ø§Øª Ø§Ù„Ø¹Ø·ÙˆØ±', num(traffic.productViews)) +
-          miniCard('Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø³Ù„Ø©', num(traffic.addToCart)) +
-          miniCard('Ø¨Ø¯Ø¡ Ø§Ù„Ø¯ÙØ¹', num(traffic.checkoutStarts)) +
-          miniCard('Ù…Ø¹Ø¯Ù„ Ø§Ù„Ø§Ø±ØªØ¯Ø§Ø¯', pct(traffic.bounceRate)) +
-          miniCard('Ù…ØªÙˆØ³Ø· Ø§Ù„Ø¨Ù‚Ø§Ø¡', secondsText(traffic.avgDwell)) +
-          miniCard('Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ (2+)', pct(t.freeShippingRate)) +
-          miniCard('Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡', num(t.customers)) +
+          miniCard('مشاهدات الصفحات', num(traffic.views)) +
+          miniCard('مشاهدات العطور', num(traffic.productViews)) +
+          miniCard('إضافة للسلة', num(traffic.addToCart)) +
+          miniCard('بدء الدفع', num(traffic.checkoutStarts)) +
+          miniCard('معدل الارتداد', pct(traffic.bounceRate)) +
+          miniCard('متوسط البقاء', secondsText(traffic.avgDwell)) +
+          miniCard('شحن مجاني (2+)', pct(t.freeShippingRate)) +
+          miniCard('العملاء', num(t.customers)) +
         '</div>' +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø£Ø­Ø¯Ø« Ø§Ù„Ø·Ù„Ø¨Ø§Øª</h2><a class="link tiny" href="#/orders">Ø¹Ø±Ø¶ Ø§Ù„ÙƒÙ„</a></div>' +
-        '<div class="table-scroll"><table class="data"><thead><tr><th>Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨</th><th>Ø§Ù„Ø¹Ù…ÙŠÙ„</th><th class="num">Ø§Ù„Ù‚Ø·Ø¹</th><th class="num">Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th>Ø§Ù„ØªØ§Ø±ÙŠØ®</th></tr></thead>' +
-        '<tbody>' + (recentOrders || '<tr><td colspan="6"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø·Ù„Ø¨Ø§Øª Ø­ØªÙ‰ Ø§Ù„Ø¢Ù†.</div></td></tr>') + '</tbody></table></div>' +
+      '<section class="card"><div class="card-head"><h2>أحدث الطلبات</h2><a class="link tiny" href="#/orders">عرض الكل</a></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>رقم الطلب</th><th>العميل</th><th class="num">القطع</th><th class="num">الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead>' +
+        '<tbody>' + (recentOrders || '<tr><td colspan="6"><div class="empty">لا توجد طلبات حتى الآن.</div></td></tr>') + '</tbody></table></div>' +
       '</section>' +
     '</div>';
 
@@ -965,7 +965,7 @@ async function renderDashboard() {
 }
 
 /* =====================================================================
-   2. Ø§Ù„Ø·Ù„Ø¨Ø§Øª (ORDERS + Ø¥Ø¶Ø§ÙØ© Ø·Ù„Ø¨ ÙŠØ¯ÙˆÙŠ + ÙˆØ§ØªØ³Ø§Ø¨ Ù…ØµØ±ÙŠ)
+   2. الطلبات (ORDERS + إضافة طلب يدوي + واتساب مصري)
    ===================================================================== */
 function cleanItemName(name) {
   return String(name || '').replace(/\s*\(x\d+\)\s*$/i, '').trim();
@@ -990,52 +990,52 @@ function itemThumbs(item, big) {
   const size = big ? ' big' : '';
   const images = itemImages(item);
   if (!images.length) {
-    return '<span class="oi-thumb blank' + size + '">â€¢</span>';
+    return '<span class="oi-thumb blank' + size + '">•</span>';
   }
   return images.map(src => '<img class="oi-thumb' + size + '" src="' + esc(src) + '" alt="" loading="lazy">').join('');
 }
 
 function itemsCell(items) {
-  if (!items.length) return '<span class="muted">â€”</span>';
+  if (!items.length) return '<span class="muted">—</span>';
   return '<div class="oi-stack">' + items.map(item => {
     const qty = Number(item.qty) || 1;
     return '<div class="oi-line">' + itemThumbs(item) +
       '<span class="oi-name"><b>' + esc(cleanItemName(item.name)) + '</b>' +
-      (qty > 1 ? ' <span class="qty">Ã—' + qty + '</span>' : '') + '</span></div>';
+      (qty > 1 ? ' <span class="qty">×' + qty + '</span>' : '') + '</span></div>';
   }).join('') + '</div>';
 }
 
 async function renderOrders() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨Ø§Øªâ€¦');
+  $('#view').innerHTML = loading('جاري تحميل الطلبات…');
   await ensureProducts(false).catch(() => {});
   const query = state.orderQuery ? '&q=' + encodeURIComponent(state.orderQuery) : '';
   const data = await api('/api/admin/orders?status=' + encodeURIComponent(state.orderStatus) + query + '&limit=100');
   state.orders = data;
   setOrderCount(data.counts.new);
   setTopActions(
-    '<button class="btn ghost small" type="button" id="orders-export">ØªØµØ¯ÙŠØ± Excel (CSV)</button>' +
-    '<button class="btn small" type="button" id="orders-add-manual">+ Ø¥Ø¶Ø§ÙØ© Ø·Ù„Ø¨ ÙŠØ¯ÙˆÙŠ</button>'
+    '<button class="btn ghost small" type="button" id="orders-export">تصدير Excel (CSV)</button>' +
+    '<button class="btn small" type="button" id="orders-add-manual">+ إضافة طلب يدوي</button>'
   );
 
   const statuses = [
-    ['all', 'Ø§Ù„ÙƒÙ„', data.counts.all],
-    ['new', 'Ø¬Ø¯ÙŠØ¯', data.counts.new],
-    ['confirmed', 'Ù…Ø¤ÙƒØ¯', data.counts.confirmed],
-    ['shipped', 'ØªÙ… Ø§Ù„Ø´Ø­Ù†', data.counts.shipped],
-    ['delivered', 'ØªÙ… Ø§Ù„ØªØ³Ù„ÙŠÙ…', data.counts.delivered],
-    ['cancelled', 'Ù…Ù„ØºÙŠ', data.counts.cancelled]
+    ['all', 'الكل', data.counts.all],
+    ['new', 'جديد', data.counts.new],
+    ['confirmed', 'مؤكد', data.counts.confirmed],
+    ['shipped', 'تم الشحن', data.counts.shipped],
+    ['delivered', 'تم التسليم', data.counts.delivered],
+    ['cancelled', 'ملغي', data.counts.cancelled]
   ];
 
   const rows = (data.orders || []).map(order => {
     const items = Array.isArray(order.items) ? order.items : [];
     return '<tr class="clickable" data-order="' + order.id + '">' +
       '<td class="nowrap"><b class="mono">' + esc(order.orderNumber) + '</b><div class="muted tiny">' + dateTime(order.createdAt) + '</div></td>' +
-      '<td><b>' + esc(order.customerName || 'â€”') + '</b><div class="muted tiny mono">' + esc(order.phone || '') + '</div></td>' +
-      '<td>' + esc((order.address || '').slice(0, 42)) + (order.address && order.address.length > 42 ? 'â€¦' : '') + '</td>' +
+      '<td><b>' + esc(order.customerName || '—') + '</b><div class="muted tiny mono">' + esc(order.phone || '') + '</div></td>' +
+      '<td>' + esc((order.address || '').slice(0, 42)) + (order.address && order.address.length > 42 ? '…' : '') + '</td>' +
       '<td>' + itemsCell(items) + '</td>' +
       '<td class="num nowrap"><b>' + money(order.total) + '</b>' +
-        (order.shipping === 0 ? '<div class="muted tiny">Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ</div>' : '') +
-        (order.discountAmount ? '<div class="muted tiny">Ø®ØµÙ… âˆ’' + money(order.discountAmount) + '</div>' : '') + '</td>' +
+        (order.shipping === 0 ? '<div class="muted tiny">شحن مجاني</div>' : '') +
+        (order.discountAmount ? '<div class="muted tiny">خصم −' + money(order.discountAmount) + '</div>' : '') + '</td>' +
       '<td>' + esc(order.paymentMethod || 'COD') + '</td>' +
       '<td>' + statusBadge(order.status) + '</td>' +
       '</tr>';
@@ -1044,10 +1044,10 @@ async function renderOrders() {
   $('#view').innerHTML =
     '<div class="toolbar">' +
       '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
-        '<input id="order-search" type="search" placeholder="Ø§Ø¨Ø­Ø« Ø¨Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨ Ø£Ùˆ Ø§Ù„Ø§Ø³Ù… Ø£Ùˆ Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„â€¦" value="' + esc(state.orderQuery) + '"></div>' +
-      '<button class="btn ghost" type="button" id="order-search-btn">Ø¨Ø­Ø«</button>' +
+        '<input id="order-search" type="search" placeholder="ابحث برقم الطلب أو الاسم أو الموبايل…" value="' + esc(state.orderQuery) + '"></div>' +
+      '<button class="btn ghost" type="button" id="order-search-btn">بحث</button>' +
       '<div class="spacer" style="flex:1"></div>' +
-      '<span class="muted tiny">' + num(data.total) + ' Ø·Ù„Ø¨ Â· Ø¥Ø¬Ù…Ø§Ù„ÙŠ ' + money(data.revenue) + '</span>' +
+      '<span class="muted tiny">' + num(data.total) + ' طلب · إجمالي ' + money(data.revenue) + '</span>' +
     '</div>' +
     '<div class="tabs" id="order-tabs">' + statuses.map(([key, label, count]) =>
       '<button type="button" data-status="' + key + '" class="' + (state.orderStatus === key ? 'active' : '') + '">' +
@@ -1055,9 +1055,9 @@ async function renderOrders() {
     ).join('') + '</div>' +
     '<section class="card" style="padding:6px 10px">' +
       '<div class="table-scroll"><table class="data"><thead><tr>' +
-        '<th>Ø§Ù„Ø·Ù„Ø¨</th><th>Ø§Ù„Ø¹Ù…ÙŠÙ„</th><th>Ø§Ù„Ø¹Ù†ÙˆØ§Ù†</th><th>Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª</th><th class="num">Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</th><th>Ø§Ù„Ø¯ÙØ¹</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th>' +
+        '<th>الطلب</th><th>العميل</th><th>العنوان</th><th>المنتجات</th><th class="num">الإجمالي</th><th>الدفع</th><th>الحالة</th>' +
       '</tr></thead><tbody>' +
-        (rows || '<tr><td colspan="7"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø·Ù„Ø¨Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø© Ù„Ù‡Ø°Ø§ Ø§Ù„ÙÙ„ØªØ±.</div></td></tr>') +
+        (rows || '<tr><td colspan="7"><div class="empty">لا توجد طلبات مطابقة لهذا الفلتر.</div></td></tr>') +
       '</tbody></table></div>' +
     '</section>';
 
@@ -1074,9 +1074,9 @@ async function renderOrders() {
   $$('[data-order]').forEach(row => row.addEventListener('click', () => openOrder(row.dataset.order)));
 
   $('#orders-export')?.addEventListener('click', () => {
-    const rowsCsv = [['Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨', 'Ø§Ù„ØªØ§Ø±ÙŠØ®', 'Ø§Ù„Ø¹Ù…ÙŠÙ„', 'Ø§Ù„Ù‡Ø§ØªÙ', 'Ø§Ù„Ø¹Ù†ÙˆØ§Ù†', 'Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª', 'Ø§Ù„Ù…Ø¬Ù…ÙˆØ¹ Ø§Ù„ÙØ±Ø¹ÙŠ', 'Ø§Ù„Ø´Ø­Ù†', 'ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ…', 'Ø§Ù„Ø®ØµÙ…', 'Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ', 'Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹', 'Ø§Ù„Ø­Ø§Ù„Ø©']];
+    const rowsCsv = [['رقم الطلب', 'التاريخ', 'العميل', 'الهاتف', 'العنوان', 'المنتجات', 'المجموع الفرعي', 'الشحن', 'كود الخصم', 'الخصم', 'الإجمالي', 'طريقة الدفع', 'الحالة']];
     (data.orders || []).forEach(order => {
-      const itemText = (order.items || []).map(item => item.name + ' Ã—' + item.qty).join(' | ');
+      const itemText = (order.items || []).map(item => item.name + ' ×' + item.qty).join(' | ');
       rowsCsv.push([
         order.orderNumber, order.createdAt, order.customerName, order.phone, order.address,
         itemText, order.subtotal, order.shipping, order.discountCode, order.discountAmount,
@@ -1084,7 +1084,7 @@ async function renderOrders() {
       ]);
     });
     downloadCsv('glimpse-orders-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
-    toast('ØªÙ… ØªØµØ¯ÙŠØ± Ù…Ù„Ù Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø¨Ù†Ø¬Ø§Ø­.');
+    toast('تم تصدير ملف الطلبات بنجاح.');
   });
 }
 
@@ -1092,32 +1092,32 @@ async function openManualOrderModal() {
   await ensureProducts(false).catch(() => {});
   const activeProducts = (state.products || []).filter(p => p.status === 'active');
   const optionsHtml = activeProducts.map(p =>
-    '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + money(p.price) + ' Â· Ù…ØªØ§Ø­ ' + (Number(p.remaining) || 0) + ')</option>'
+    '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + money(p.price) + ' · متاح ' + (Number(p.remaining) || 0) + ')</option>'
   ).join('');
 
   openModal(
-    '<div class="modal-head"><h2>Ø¥Ø¶Ø§ÙØ© Ø·Ù„Ø¨ ÙŠØ¯ÙˆÙŠ</h2>' +
-      '<p>Ø³Ø¬Ù‘Ù„ Ø£ÙˆØ±Ø¯Ø±Ø§Øª Ø§Ù„ÙˆØ§ØªØ³Ø§Ø¨ Ø£Ùˆ Ø¥Ù†Ø³ØªØ¬Ø±Ø§Ù… Ù„ÙŠØªÙ… Ø®ØµÙ…Ù‡Ø§ Ù…Ù† Ø§Ù„Ù…Ø®Ø²ÙˆÙ† ÙˆØ­Ø³Ø§Ø¨Ù‡Ø§ ÙÙŠ Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§.</p></div>' +
+    '<div class="modal-head"><h2>إضافة طلب يدوي</h2>' +
+      '<p>سجّل أوردرات الواتساب أو إنستجرام ليتم خصمها من المخزون وحسابها في الإيرادات تلقائيًا.</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field"><label>Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„</label><input id="mo-name" placeholder="Ø§Ù„Ø§Ø³Ù… Ø«Ù„Ø§Ø«ÙŠ"></div>' +
-      '<div class="field"><label>Ø±Ù‚Ù… Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ (ÙˆØ§ØªØ³Ø§Ø¨)</label><input id="mo-phone" placeholder="01XXXXXXXXX"></div>' +
-      '<div class="field"><label>Ø±Ù‚Ù… Ø¨Ø¯ÙŠÙ„ (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label><input id="mo-alt" placeholder="Ø±Ù‚Ù… Ø¢Ø®Ø±"></div>' +
-      '<div class="field"><label>Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹</label><select id="mo-pay"><option value="COD">Ø§Ù„Ø¯ÙØ¹ Ø¹Ù†Ø¯ Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù… (COD)</option><option value="InstaPay">InstaPay</option></select></div>' +
-      '<div class="field full"><label>Ø§Ù„Ø¹Ù†ÙˆØ§Ù† Ø¨Ø§Ù„ØªÙØµÙŠÙ„</label><input id="mo-address" placeholder="Ø§Ù„Ø´Ø§Ø±Ø¹ØŒ Ø§Ù„Ø¹Ù…Ø§Ø±Ø©ØŒ Ø§Ù„Ø¯ÙˆØ±ØŒ Ø§Ù„Ù…Ù†Ø·Ù‚Ø©ØŒ Ø§Ù„Ù…Ø­Ø§ÙØ¸Ø©"></div>' +
-      '<div class="field full"><label>Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª</label>' +
-        '<div id="mo-items"><div class="manual-item-row"><select class="mo-prod">' + optionsHtml + '</select><input class="mo-qty" type="number" min="1" value="1"><button type="button" class="btn ghost small mo-rm">Ã—</button></div></div>' +
-        '<button type="button" class="btn ghost small" id="mo-add-row" style="align-self:flex-start;margin-top:4px">+ Ø¥Ø¶Ø§ÙØ© Ø¹Ø·Ø± Ø¢Ø®Ø±</button>' +
+      '<div class="field"><label>اسم العميل</label><input id="mo-name" placeholder="الاسم ثلاثي"></div>' +
+      '<div class="field"><label>رقم الموبايل (واتساب)</label><input id="mo-phone" placeholder="01XXXXXXXXX"></div>' +
+      '<div class="field"><label>رقم بديل (اختياري)</label><input id="mo-alt" placeholder="رقم آخر"></div>' +
+      '<div class="field"><label>طريقة الدفع</label><select id="mo-pay"><option value="COD">الدفع عند الاستلام (COD)</option><option value="InstaPay">InstaPay</option></select></div>' +
+      '<div class="field full"><label>العنوان بالتفصيل</label><input id="mo-address" placeholder="الشارع، العمارة، الدور، المنطقة، المحافظة"></div>' +
+      '<div class="field full"><label>المنتجات</label>' +
+        '<div id="mo-items"><div class="manual-item-row"><select class="mo-prod">' + optionsHtml + '</select><input class="mo-qty" type="number" min="1" value="1"><button type="button" class="btn ghost small mo-rm">×</button></div></div>' +
+        '<button type="button" class="btn ghost small" id="mo-add-row" style="align-self:flex-start;margin-top:4px">+ إضافة عطر آخر</button>' +
       '</div>' +
-      '<div class="field"><label>Ø®ØµÙ… ÙŠØ¯ÙˆÙŠ (Ø¬.Ù…)</label><input id="mo-discount" type="number" min="0" value="0"></div>' +
-      '<div class="field"><label>Ø­Ø§Ù„Ø© Ø§Ù„Ø·Ù„Ø¨</label><select id="mo-status">' +
-        '<option value="confirmed" selected>Ù…Ø¤ÙƒØ¯</option><option value="new">Ø¬Ø¯ÙŠØ¯</option><option value="shipped">ØªÙ… Ø§Ù„Ø´Ø­Ù†</option><option value="delivered">ØªÙ… Ø§Ù„ØªØ³Ù„ÙŠÙ…</option>' +
+      '<div class="field"><label>خصم يدوي (ج.م)</label><input id="mo-discount" type="number" min="0" value="0"></div>' +
+      '<div class="field"><label>حالة الطلب</label><select id="mo-status">' +
+        '<option value="confirmed" selected>مؤكد</option><option value="new">جديد</option><option value="shipped">تم الشحن</option><option value="delivered">تم التسليم</option>' +
       '</select></div>' +
-      '<div class="field full"><label>Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø¯Ø§Ø®Ù„ÙŠØ©</label><textarea id="mo-notes" rows="2" placeholder="Ø£ÙˆØ±Ø¯Ø± Ù…Ù† Ø±Ø³Ø§Ø¦Ù„ Ø¥Ù†Ø³ØªØ¬Ø±Ø§Ù… / ÙˆØ§ØªØ³Ø§Ø¨â€¦"></textarea></div>' +
+      '<div class="field full"><label>ملاحظات داخلية</label><textarea id="mo-notes" rows="2" placeholder="أوردر من رسائل إنستجرام / واتساب…"></textarea></div>' +
     '</div>' +
-    '<div class="notice info tiny" style="margin-top:12px">Ø§Ù„Ø´Ø­Ù† Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠ ÙŠÙØ·Ø¨Ù‚ Ø£ÙˆØªÙˆÙ…Ø§ØªÙŠÙƒ Ø¹Ù†Ø¯ Ù‚Ø·Ø¹ØªÙŠÙ† ÙØ£ÙƒØªØ± (ÙˆØ§Ù„Ù…Ø®Ø²ÙˆÙ† ÙŠÙØ®ØµÙ… ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§).</div>' +
+    '<div class="notice info tiny" style="margin-top:12px">الشحن المجاني يُطبق أوتوماتيك عند قطعتين فأكتر (والمخزون يُخصم تلقائيًا).</div>' +
     '<div class="modal-actions">' +
-      '<button class="btn ghost" type="button" data-close-modal>Ø¥Ù„ØºØ§Ø¡</button>' +
-      '<button class="btn" type="button" id="mo-save">Ø­ÙØ¸ Ø§Ù„Ø·Ù„Ø¨</button>' +
+      '<button class="btn ghost" type="button" data-close-modal>إلغاء</button>' +
+      '<button class="btn" type="button" id="mo-save">حفظ الطلب</button>' +
     '</div>',
     true
   );
@@ -1125,7 +1125,7 @@ async function openManualOrderModal() {
   $('#mo-add-row').addEventListener('click', () => {
     const row = document.createElement('div');
     row.className = 'manual-item-row';
-    row.innerHTML = '<select class="mo-prod">' + optionsHtml + '</select><input class="mo-qty" type="number" min="1" value="1"><button type="button" class="btn ghost small mo-rm">Ã—</button>';
+    row.innerHTML = '<select class="mo-prod">' + optionsHtml + '</select><input class="mo-qty" type="number" min="1" value="1"><button type="button" class="btn ghost small mo-rm">×</button>';
     $('#mo-items').appendChild(row);
   });
 
@@ -1153,30 +1153,30 @@ async function openManualOrderModal() {
     };
 
     if (!payload.customerName || !payload.phone || !payload.address) {
-      toast('ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„ ÙˆØ±Ù‚Ù… Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ ÙˆØ§Ù„Ø¹Ù†ÙˆØ§Ù†.', 'error');
+      toast('يرجى إدخال اسم العميل ورقم الموبايل والعنوان.', 'error');
       return;
     }
 
     const btn = $('#mo-save');
     btn.disabled = true;
-    btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø­ÙØ¸â€¦';
+    btn.textContent = 'جاري الحفظ…';
     try {
       await api('/api/admin/orders', { method: 'POST', body: JSON.stringify(payload) });
       closeModal();
-      toast('ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨ ÙˆØ®ØµÙ… Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ø¨Ù†Ø¬Ø§Ø­.');
+      toast('تم تسجيل الطلب وخصم المخزون بنجاح.');
       state.products = null;
       if (state.section === 'orders') renderOrders();
       else renderDashboard();
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Ø­ÙØ¸ Ø§Ù„Ø·Ù„Ø¨';
+      btn.textContent = 'حفظ الطلب';
       toast(err.message, 'error');
     }
   });
 }
 
 async function openOrder(id) {
-  openModal('<div class="loading"><span class="spinner"></span>Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ ØªÙØ§ØµÙŠÙ„ Ø§Ù„Ø·Ù„Ø¨â€¦</div>', true);
+  openModal('<div class="loading"><span class="spinner"></span>جاري تحميل تفاصيل الطلب…</div>', true);
   try {
     const data = await api('/api/admin/orders/' + encodeURIComponent(id));
     await ensureProducts(false).catch(() => {});
@@ -1194,53 +1194,53 @@ function renderOrderModal(order) {
     const qty = Number(item.qty) || 0;
     return '<div class="order-item">' + itemThumbs(item, true) +
       '<span class="name"><b>' + esc(cleanItemName(item.name)) + '</b>' +
-      '<div class="muted tiny">' + money(item.price) + ' Ù„Ù„Ø²Ø¬Ø§Ø¬Ø©</div></span>' +
-      '<span class="qty">Ã—' + qty + '</span>' +
+      '<div class="muted tiny">' + money(item.price) + ' للزجاجة</div></span>' +
+      '<span class="qty">×' + qty + '</span>' +
       '<span class="l-value" style="width:95px;text-align:left">' + money((Number(item.price) || 0) * qty) + '</span></div>';
-  }).join('') || '<div class="order-item"><span class="name muted">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†ØªØ¬Ø§Øª Ù…Ø³Ø¬Ù„Ø©.</span></div>';
+  }).join('') || '<div class="order-item"><span class="name muted">لا توجد منتجات مسجلة.</span></div>';
 
   const statusOptions = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'].map(status =>
     '<option value="' + status + '"' + (order.status === status ? ' selected' : '') + '>' + STATUS_AR[status] + '</option>'
   ).join('');
 
-  const waText = 'Ø£Ù‡Ù„Ø§Ù‹ Ø£/ ' + (order.customerName || '') + 'ØŒ Ù…Ø¹Ø§Ùƒ ÙØ±ÙŠÙ‚ Glimpse Fragrances. Ø¨Ù†Ø£ÙƒØ¯ Ù…Ø¹ Ø­Ø¶Ø±ØªÙƒ Ø£ÙˆØ±Ø¯Ø± Ø±Ù‚Ù… #' +
-    order.orderNumber + ' Ø¨Ø¥Ø¬Ù…Ø§Ù„ÙŠ ' + order.total + ' Ø¬.Ù… Ø¹Ù„Ù‰ Ø¹Ù†ÙˆØ§Ù†: ' + (order.address || '') + '. Ù‡Ù„ Ø§Ù„Ø¹Ù†ÙˆØ§Ù† ÙˆØ§Ù„Ù…ÙˆØ¹Ø¯ Ù…Ù†Ø§Ø³Ø¨ÙŠÙ† Ù„Ù„Ø´Ø­Ù†ØŸ';
+  const waText = 'أهلاً أ/ ' + (order.customerName || '') + '، معاك فريق Glimpse Fragrances. بنأكد مع حضرتك أوردر رقم #' +
+    order.orderNumber + ' بإجمالي ' + order.total + ' ج.م على عنوان: ' + (order.address || '') + '. هل العنوان والموعد مناسبين للشحن؟';
 
   openModal(
     '<div class="modal-head"><h2 class="mono">' + esc(order.orderNumber) + '</h2>' +
-      '<p>' + dateTime(order.createdAt) + ' Â· ' + esc(order.paymentMethod || 'COD') + ' Â· ' + statusBadge(order.status) + '</p></div>' +
+      '<p>' + dateTime(order.createdAt) + ' · ' + esc(order.paymentMethod || 'COD') + ' · ' + statusBadge(order.status) + '</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field"><label>Ø­Ø§Ù„Ø© Ø§Ù„Ø·Ù„Ø¨</label><select id="o-status">' + statusOptions + '</select></div>' +
-      '<div class="field"><label>Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹</label><input value="' + esc(order.paymentMethod || 'COD') + '" disabled></div>' +
-      '<div class="field"><label>Ø§Ø³Ù… Ø§Ù„Ø¹Ù…ÙŠÙ„</label><input id="o-name" value="' + esc(order.customerName) + '"></div>' +
-      '<div class="field"><label>Ø±Ù‚Ù… Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„</label><input id="o-phone" value="' + esc(order.phone) + '"></div>' +
-      '<div class="field"><label>Ø±Ù‚Ù… Ø¨Ø¯ÙŠÙ„</label><input id="o-alt" value="' + esc(order.altPhone || '') + '"></div>' +
-      '<div class="field"><label>Ø§Ù„Ø¹Ù†ÙˆØ§Ù†</label><input id="o-address" value="' + esc(order.address) + '"></div>' +
-      '<div class="field full"><label>Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø¯Ø§Ø®Ù„ÙŠØ©</label><textarea id="o-notes" rows="2" placeholder="Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ø´Ø­Ù† Ø£Ùˆ Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø© Ù…Ø¹ Ø§Ù„Ø¹Ù…ÙŠÙ„â€¦">' + esc(order.notes || '') + '</textarea></div>' +
+      '<div class="field"><label>حالة الطلب</label><select id="o-status">' + statusOptions + '</select></div>' +
+      '<div class="field"><label>طريقة الدفع</label><input value="' + esc(order.paymentMethod || 'COD') + '" disabled></div>' +
+      '<div class="field"><label>اسم العميل</label><input id="o-name" value="' + esc(order.customerName) + '"></div>' +
+      '<div class="field"><label>رقم الموبايل</label><input id="o-phone" value="' + esc(order.phone) + '"></div>' +
+      '<div class="field"><label>رقم بديل</label><input id="o-alt" value="' + esc(order.altPhone || '') + '"></div>' +
+      '<div class="field"><label>العنوان</label><input id="o-address" value="' + esc(order.address) + '"></div>' +
+      '<div class="field full"><label>ملاحظات داخلية</label><textarea id="o-notes" rows="2" placeholder="ملاحظات الشحن أو المتابعة مع العميل…">' + esc(order.notes || '') + '</textarea></div>' +
     '</div>' +
-    '<div class="card-head" style="margin:18px 0 8px"><h2>Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª</h2><span class="muted tiny">' + items.length + ' ØµÙ†Ù</span></div>' +
+    '<div class="card-head" style="margin:18px 0 8px"><h2>المنتجات</h2><span class="muted tiny">' + items.length + ' صنف</span></div>' +
     '<div class="order-items">' + itemRows + '</div>' +
     '<div class="totals">' +
-      '<div class="t-row"><span>Ø§Ù„Ù…Ø¬Ù…ÙˆØ¹ Ø§Ù„ÙØ±Ø¹ÙŠ</span><b>' + money(order.subtotal) + '</b></div>' +
-      '<div class="t-row"><span>Ø§Ù„Ø´Ø­Ù†</span><b>' + (order.shipping === 0 ? 'Ù…Ø¬Ø§Ù†ÙŠ' : money(order.shipping)) + '</b></div>' +
-      (order.discountCode ? '<div class="t-row"><span>Ø®ØµÙ… (' + esc(order.discountCode) + ')</span><b>âˆ’' + money(order.discountAmount) + '</b></div>' : '') +
-      '<div class="t-row grand"><span>Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ</span><span>' + money(order.total) + '</span></div>' +
+      '<div class="t-row"><span>المجموع الفرعي</span><b>' + money(order.subtotal) + '</b></div>' +
+      '<div class="t-row"><span>الشحن</span><b>' + (order.shipping === 0 ? 'مجاني' : money(order.shipping)) + '</b></div>' +
+      (order.discountCode ? '<div class="t-row"><span>خصم (' + esc(order.discountCode) + ')</span><b>−' + money(order.discountAmount) + '</b></div>' : '') +
+      '<div class="t-row grand"><span>الإجمالي</span><span>' + money(order.total) + '</span></div>' +
     '</div>' +
     '<div class="modal-actions">' +
-      '<button class="btn danger small" type="button" id="o-delete">Ø­Ø°Ù Ø§Ù„Ø·Ù„Ø¨</button>' +
-      (order.phone ? '<a class="btn whatsapp small" href="' + esc(egyptWa(order.phone, waText)) + '" target="_blank" rel="noopener">ØªØ£ÙƒÙŠØ¯ Ø¹Ø¨Ø± ÙˆØ§ØªØ³Ø§Ø¨</a>' : '') +
+      '<button class="btn danger small" type="button" id="o-delete">حذف الطلب</button>' +
+      (order.phone ? '<a class="btn whatsapp small" href="' + esc(egyptWa(order.phone, waText)) + '" target="_blank" rel="noopener">تأكيد عبر واتساب</a>' : '') +
       '<div class="spacer"></div>' +
       (order.status === 'cancelled'
-        ? '<button class="btn ghost" type="button" id="o-reopen">Ø¥Ø¹Ø§Ø¯Ø© ÙØªØ­ Ø§Ù„Ø·Ù„Ø¨</button>'
-        : '<button class="btn ghost" type="button" id="o-cancel">Ø¥Ù„ØºØ§Ø¡ ÙˆØ¥Ø±Ø¬Ø§Ø¹ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†</button>') +
-      '<button class="btn" type="button" id="o-save">Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª</button>' +
+        ? '<button class="btn ghost" type="button" id="o-reopen">إعادة فتح الطلب</button>'
+        : '<button class="btn ghost" type="button" id="o-cancel">إلغاء وإرجاع المخزون</button>') +
+      '<button class="btn" type="button" id="o-save">حفظ التعديلات</button>' +
     '</div>',
     true
   );
 
   $('#o-save').addEventListener('click', () => saveOrder(order));
   $('#o-cancel')?.addEventListener('click', () => {
-    if (!confirm('Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø·Ù„Ø¨ ÙˆØ¥Ø±Ø¬Ø§Ø¹ Ø§Ù„Ù‚Ø·Ø¹ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†ØŸ')) return;
+    if (!confirm('إلغاء الطلب وإرجاع القطع إلى المخزون؟')) return;
     $('#o-status').value = 'cancelled';
     saveOrder(order);
   });
@@ -1249,11 +1249,11 @@ function renderOrderModal(order) {
     saveOrder(order);
   });
   $('#o-delete').addEventListener('click', async () => {
-    if (!confirm('Ø­Ø°Ù Ù‡Ø°Ø§ Ø§Ù„Ø·Ù„Ø¨ Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ØŸ Ø³ÙŠØªÙ… Ø¥Ø±Ø¬Ø§Ø¹ Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ø¥Ø°Ø§ Ù„Ù… ÙŠÙƒÙ† Ù…Ù„ØºÙŠÙ‹Ø§.')) return;
+    if (!confirm('حذف هذا الطلب نهائيًا؟ سيتم إرجاع المخزون إذا لم يكن ملغيًا.')) return;
     try {
       await api('/api/admin/orders/' + encodeURIComponent(order.id), { method: 'DELETE' });
       closeModal();
-      toast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ø·Ù„Ø¨.');
+      toast('تم حذف الطلب.');
       if (state.section === 'orders') renderOrders();
       else renderDashboard();
     } catch (err) { toast(err.message, 'error'); }
@@ -1271,25 +1271,25 @@ async function saveOrder(order) {
   };
   const btn = $('#o-save');
   btn.disabled = true;
-  btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø­ÙØ¸â€¦';
+  btn.textContent = 'جاري الحفظ…';
   try {
     const data = await api('/api/admin/orders/' + encodeURIComponent(order.id), {
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
     closeModal();
-    toast(data.restocked ? 'ØªÙ… Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø·Ù„Ø¨ ÙˆØ¥Ø±Ø¬Ø§Ø¹ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†.' : 'ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø·Ù„Ø¨ Ø¨Ù†Ø¬Ø§Ø­.');
+    toast(data.restocked ? 'تم إلغاء الطلب وإرجاع المخزون.' : 'تم تحديث الطلب بنجاح.');
     if (state.section === 'orders') renderOrders();
     else renderDashboard();
   } catch (err) {
     btn.disabled = false;
-    btn.textContent = 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª';
+    btn.textContent = 'حفظ التعديلات';
     toast(err.message, 'error');
   }
 }
 
 /* =====================================================================
-   3. Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª (PRODUCTS)
+   3. المنتجات (PRODUCTS)
    ===================================================================== */
 async function ensureProducts(force) {
   if (!state.products || force) {
@@ -1300,9 +1300,9 @@ async function ensureProducts(force) {
 }
 
 async function renderProducts() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øªâ€¦');
+  $('#view').innerHTML = loading('جاري تحميل المنتجات…');
   await ensureProducts(false);
-  setTopActions('<a class="btn small" href="#/products/new">+ Ø¥Ø¶Ø§ÙØ© Ø¹Ø·Ø± Ø¬Ø¯ÙŠØ¯</a>');
+  setTopActions('<a class="btn small" href="#/products/new">+ إضافة عطر جديد</a>');
 
   const query = state.productQuery.toLowerCase().trim();
   const list = state.products.filter(product => {
@@ -1324,40 +1324,40 @@ async function renderProducts() {
       '<td class="num nowrap">' + money(product.price) +
         (product.oldPrice ? '<div class="muted tiny" style="text-decoration:line-through">' + money(product.oldPrice) + '</div>' : '') + '</td>' +
       '<td><span class="stock-pill ' + (remaining <= 0 ? 'out' : low ? 'low' : '') + '"><span class="dot"></span>' +
-        (remaining <= 0 ? 'Ù†ÙØ¯' : 'Ù…ØªØ¨Ù‚ÙŠ ' + remaining) + '</span>' +
-        '<div class="muted tiny">Ù…Ø¨Ø§Ø¹ ' + Number(product.sold) + ' Ù…Ù† ' + Number(product.stockLimit) + '</div></td>' +
+        (remaining <= 0 ? 'نفد' : 'متبقي ' + remaining) + '</span>' +
+        '<div class="muted tiny">مباع ' + Number(product.sold) + ' من ' + Number(product.stockLimit) + '</div></td>' +
       '<td class="num">' + Number(product.sortOrder) + '</td>' +
       '<td><div class="row-actions">' +
-        '<button class="btn ghost icon" type="button" title="ØªØ­Ø±ÙŠÙƒ Ù„Ø£Ø¹Ù„Ù‰" data-move="up" data-id="' + esc(product.id) + '">â†‘</button>' +
-        '<button class="btn ghost icon" type="button" title="ØªØ­Ø±ÙŠÙƒ Ù„Ø£Ø³ÙÙ„" data-move="down" data-id="' + esc(product.id) + '">â†“</button>' +
-        '<a class="btn ghost small" href="#/products/' + encodeURIComponent(product.id) + '">ØªØ¹Ø¯ÙŠÙ„</a>' +
-        '<a class="btn ghost small" href="/product.html?id=' + encodeURIComponent(product.id) + '" target="_blank" rel="noopener">Ù…Ø¹Ø§ÙŠÙ†Ø©</a>' +
+        '<button class="btn ghost icon" type="button" title="تحريك لأعلى" data-move="up" data-id="' + esc(product.id) + '">↑</button>' +
+        '<button class="btn ghost icon" type="button" title="تحريك لأسفل" data-move="down" data-id="' + esc(product.id) + '">↓</button>' +
+        '<a class="btn ghost small" href="#/products/' + encodeURIComponent(product.id) + '">تعديل</a>' +
+        '<a class="btn ghost small" href="/product.html?id=' + encodeURIComponent(product.id) + '" target="_blank" rel="noopener">معاينة</a>' +
         '<button class="btn ghost small" type="button" data-archive="' + esc(product.id) + '">' +
-          (product.status === 'archived' ? 'Ø§Ø³ØªØ¹Ø§Ø¯Ø©' : 'Ø£Ø±Ø´ÙØ©') + '</button>' +
-        '<button class="btn danger small" type="button" data-delete="' + esc(product.id) + '">Ø­Ø°Ù</button>' +
+          (product.status === 'archived' ? 'استعادة' : 'أرشفة') + '</button>' +
+        '<button class="btn danger small" type="button" data-delete="' + esc(product.id) + '">حذف</button>' +
       '</div></td></tr>';
   }).join('');
 
   $('#view').innerHTML =
     '<div class="toolbar">' +
       '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
-        '<input id="product-search" type="search" placeholder="Ø§Ø¨Ø­Ø« Ø¨Ø§Ø³Ù… Ø§Ù„Ø¹Ø·Ø± Ø£Ùˆ Ø§Ù„Ù…Ø³ØªÙˆØ­Ù‰ Ù…Ù†Ù‡â€¦" value="' + esc(state.productQuery) + '"></div>' +
-      '<button class="btn ghost small" type="button" id="products-refresh">ØªØ­Ø¯ÙŠØ«</button>' +
+        '<input id="product-search" type="search" placeholder="ابحث باسم العطر أو المستوحى منه…" value="' + esc(state.productQuery) + '"></div>' +
+      '<button class="btn ghost small" type="button" id="products-refresh">تحديث</button>' +
       '<div class="spacer" style="flex:1"></div>' +
-      '<button class="btn ghost small" type="button" id="products-export">ØªØµØ¯ÙŠØ± CSV</button>' +
-      '<span class="muted tiny">Ù…Ø¹Ø±ÙˆØ¶ ' + list.length + ' Ù…Ù†ØªØ¬</span>' +
+      '<button class="btn ghost small" type="button" id="products-export">تصدير CSV</button>' +
+      '<span class="muted tiny">معروض ' + list.length + ' منتج</span>' +
     '</div>' +
     '<div class="tabs" id="product-tabs">' + [
-      ['all', 'Ø§Ù„ÙƒÙ„', counts.all], ['active', 'Ù†Ø´Ø·', counts.active],
-      ['draft', 'Ù…Ø³ÙˆØ¯Ø©', counts.draft], ['archived', 'Ù…Ø¤Ø±Ø´Ù', counts.archived]
+      ['all', 'الكل', counts.all], ['active', 'نشط', counts.active],
+      ['draft', 'مسودة', counts.draft], ['archived', 'مؤرشف', counts.archived]
     ].map(([key, label, count]) =>
       '<button type="button" data-status="' + key + '" class="' + (state.productFilter === key ? 'active' : '') + '">' +
       label + '<span class="n">' + count + '</span></button>'
     ).join('') + '</div>' +
     '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
-      '<th>Ø§Ù„Ù…Ù†ØªØ¬</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th class="num">Ø§Ù„Ø³Ø¹Ø±</th><th>Ø§Ù„Ù…Ø®Ø²ÙˆÙ†</th><th class="num">Ø§Ù„ØªØ±ØªÙŠØ¨</th><th>Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª</th>' +
+      '<th>المنتج</th><th>الحالة</th><th class="num">السعر</th><th>المخزون</th><th class="num">الترتيب</th><th>إجراءات</th>' +
     '</tr></thead><tbody>' +
-      (rows || '<tr><td colspan="6"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†ØªØ¬Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø©.</div></td></tr>') +
+      (rows || '<tr><td colspan="6"><div class="empty">لا توجد منتجات مطابقة.</div></td></tr>') +
     '</tbody></table></div></section>';
 
   const search = $('#product-search');
@@ -1373,7 +1373,7 @@ async function renderProducts() {
       const next = product.status === 'archived' ? 'active' : 'archived';
       try {
         await api('/api/admin/products/' + encodeURIComponent(product.id), { method: 'PATCH', body: JSON.stringify({ status: next }) });
-        toast(next === 'archived' ? 'ØªÙ…Øª Ø£Ø±Ø´ÙØ© Ø§Ù„Ù…Ù†ØªØ¬.' : 'ØªÙ…Øª Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ù…Ù†ØªØ¬.');
+        toast(next === 'archived' ? 'تمت أرشفة المنتج.' : 'تمت استعادة المنتج.');
         await ensureProducts(true);
         renderProducts();
       } catch (err) { toast(err.message, 'error'); }
@@ -1384,10 +1384,10 @@ async function renderProducts() {
     btn.addEventListener('click', async () => {
       const product = state.products.find(item => item.id === btn.dataset.delete);
       if (!product) return;
-      if (!confirm('Ø­Ø°Ù "' + product.name + '" Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ØŸ Ø³ØªØ¨Ù‚Ù‰ Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø³Ø§Ø¨Ù‚Ø© ÙƒÙ…Ø§ Ù‡ÙŠ.')) return;
+      if (!confirm('حذف "' + product.name + '" نهائيًا؟ ستبقى الطلبات السابقة كما هي.')) return;
       try {
         await api('/api/admin/products/' + encodeURIComponent(product.id), { method: 'DELETE' });
-        toast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ù†ØªØ¬.');
+        toast('تم حذف المنتج.');
         await ensureProducts(true);
         renderProducts();
       } catch (err) { toast(err.message, 'error'); }
@@ -1395,10 +1395,10 @@ async function renderProducts() {
   });
 
   $('#products-export')?.addEventListener('click', () => {
-    const rowsCsv = [['Ø§Ù„Ù…Ø¹Ø±Ù', 'Ø§Ù„Ø§Ø³Ù…', 'Ø§Ù„Ø­Ø§Ù„Ø©', 'Ø§Ù„Ø³Ø¹Ø±', 'Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ù‚Ø¯ÙŠÙ…', 'Ø­Ø¯ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†', 'Ø§Ù„Ù…Ø¨Ø§Ø¹', 'Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ', 'Ù…Ø³ØªÙˆØ­Ù‰ Ù…Ù†']];
+    const rowsCsv = [['المعرف', 'الاسم', 'الحالة', 'السعر', 'السعر القديم', 'حد المخزون', 'المباع', 'المتبقي', 'مستوحى من']];
     state.products.forEach(p => rowsCsv.push([p.id, p.name, PROD_STATUS_AR[p.status] || p.status, p.price, p.oldPrice || '', p.stockLimit, p.sold, p.remaining, p.inspired]));
     downloadCsv('glimpse-products-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
-    toast('ØªÙ… ØªØµØ¯ÙŠØ± Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª.');
+    toast('تم تصدير المنتجات.');
   });
 }
 
@@ -1415,14 +1415,14 @@ async function moveProduct(id, direction) {
   } catch (err) { toast(err.message, 'error'); }
 }
 
-/* ---------- Ù…Ø­Ø±Ø± Ø§Ù„Ù…Ù†ØªØ¬ ---------- */
+/* ---------- محرر المنتج ---------- */
 function blankProduct() {
   return {
     id: '', name: '', price: 799, oldPrice: 1100, badge: 'Unisex',
-    size: '50 ML Â· Eau de Parfum Â· Unisex', inspired: '', inspiredImage: '',
+    size: '50 ML · Eau de Parfum · Unisex', inspired: '', inspiredImage: '',
     hoursText: 'LASTS 10+ HRS On Clothes', images: [], description: '',
     feelsLike: [], whenToUse: [], notes: { top: [], heart: [], base: [] },
-    longevity: { skinLabel: '6â€“9 HRS', skinPercent: 54, clothesLabel: '10+ HRS', clothesPercent: 21, sillageLabel: '3â€“5 HRS', sillageDots: 2, note: '', compareType: 'match', compareText: '', source: '', tip: '' },
+    longevity: { skinLabel: '6–9 HRS', skinPercent: 54, clothesLabel: '10+ HRS', clothesPercent: 21, sillageLabel: '3–5 HRS', sillageDots: 2, note: '', compareType: 'match', compareText: '', source: '', tip: '' },
     stockLimit: 10, sold: 0, status: 'active', sortOrder: 0
   };
 }
@@ -1445,20 +1445,20 @@ function numberField(label, key, value, min, max) {
 function listField(label, key, arr, span) {
   return '<div class="field ' + (span || '') + '"><label>' + esc(label) + '</label>' +
     '<input type="text" data-list="' + key + '" value="' + esc((arr || []).join(', ')) + '">' +
-    '<span class="hint">Ø§ÙØµÙ„ Ø¨ÙŠÙ† Ø§Ù„Ù‚ÙŠÙ… Ø¨ÙØ§ØµÙ„Ø© (,)</span></div>';
+    '<span class="hint">افصل بين القيم بفاصلة (,)</span></div>';
 }
 
 function imagesHtml() {
   const imgs = state.editor.images || [];
-  if (!imgs.length) return '<div class="empty" style="grid-column:1/-1;padding:18px 0">Ù„Ø§ ØªÙˆØ¬Ø¯ ØµÙˆØ± Ø¨Ø¹Ø¯.</div>';
+  if (!imgs.length) return '<div class="empty" style="grid-column:1/-1;padding:18px 0">لا توجد صور بعد.</div>';
   return imgs.map((src, i) =>
     '<div class="img-tile">' +
-      (i === 0 ? '<span class="primary">Ø±Ø¦ÙŠØ³ÙŠØ©</span>' : '') +
+      (i === 0 ? '<span class="primary">رئيسية</span>' : '') +
       '<img src="' + esc(src) + '" alt="">' +
       '<div class="img-actions">' +
-        '<button type="button" title="ØªØ­Ø±ÙŠÙƒ" data-img-prev="' + i + '">â†’</button>' +
-        '<button type="button" title="ØªØ¹ÙŠÙŠÙ† ÙƒØ±Ø¦ÙŠØ³ÙŠØ©" data-img-main="' + i + '">â˜…</button>' +
-        '<button type="button" title="Ø­Ø°Ù" data-img-remove="' + i + '">Ã—</button>' +
+        '<button type="button" title="تحريك" data-img-prev="' + i + '">→</button>' +
+        '<button type="button" title="تعيين كرئيسية" data-img-main="' + i + '">★</button>' +
+        '<button type="button" title="حذف" data-img-remove="' + i + '">×</button>' +
       '</div></div>'
   ).join('');
 }
@@ -1487,11 +1487,11 @@ function moveImage(index, direction) {
 }
 
 async function renderProductEditor(id) {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…Ù†ØªØ¬â€¦');
+  $('#view').innerHTML = loading('جاري تحميل بيانات المنتج…');
   await ensureProducts(false);
   const isNew = id === 'new';
   const existing = isNew ? null : state.products.find(p => p.id === id);
-  if (!isNew && !existing) { $('#view').innerHTML = errorCard(new Error('Ø§Ù„Ù…Ù†ØªØ¬ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.')); return; }
+  if (!isNew && !existing) { $('#view').innerHTML = errorCard(new Error('المنتج غير موجود.')); return; }
   state.editorIsNew = isNew;
   state.editor = JSON.parse(JSON.stringify(existing || blankProduct()));
   state.editor.images = Array.isArray(state.editor.images) ? state.editor.images : [];
@@ -1509,119 +1509,119 @@ function drawEditor() {
   const remaining = Math.max(0, (Number(p.stockLimit) || 0) - (Number(p.sold) || 0));
 
   setTopActions(
-    '<a class="btn ghost small" href="#/products">â†’ Ø§Ù„Ø¹ÙˆØ¯Ø© Ù„Ù„Ù…Ù†ØªØ¬Ø§Øª</a>' +
-    (!isNew ? '<a class="btn ghost small" target="_blank" rel="noopener" href="/product.html?id=' + encodeURIComponent(p.id) + '">Ù…Ø¹Ø§ÙŠÙ†Ø©</a>' : '') +
-    '<button class="btn small" type="button" id="save-product-top">' + (isNew ? 'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ù…Ù†ØªØ¬' : 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª') + '</button>'
+    '<a class="btn ghost small" href="#/products">→ العودة للمنتجات</a>' +
+    (!isNew ? '<a class="btn ghost small" target="_blank" rel="noopener" href="/product.html?id=' + encodeURIComponent(p.id) + '">معاينة</a>' : '') +
+    '<button class="btn small" type="button" id="save-product-top">' + (isNew ? 'إنشاء المنتج' : 'حفظ التعديلات') + '</button>'
   );
 
   $('#view').innerHTML =
     '<div class="editor-layout">' +
       '<div class="editor-main">' +
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¹Ø·Ø± Ø§Ù„Ø£Ø³Ø§Ø³ÙŠØ©</h2><span class="muted tiny mono">' + (isNew ? 'Ù…Ù†ØªØ¬ Ø¬Ø¯ÙŠØ¯' : esc(p.id)) + '</span></div>' +
+          '<div class="section-title"><h2>بيانات العطر الأساسية</h2><span class="muted tiny mono">' + (isNew ? 'منتج جديد' : esc(p.id)) + '</span></div>' +
           '<div class="form-grid">' +
-            field('Ø§Ø³Ù… Ø§Ù„Ø¹Ø·Ø±', 'name', p.name, 'text', 'full') +
-            field('Ø§Ù„ØªØµÙ†ÙŠÙ (Badge)', 'badge', p.badge, 'text') +
-            field('Ø³Ø·Ø± Ø§Ù„Ø­Ø¬Ù… ÙˆØ§Ù„ØªØ±ÙƒÙŠØ²', 'size', p.size, 'text') +
-            field('Ù…Ø³ØªÙˆØ­Ù‰ Ù…Ù† (Inspired by)', 'inspired', p.inspired, 'text', 'full', 'Ù…Ø«Ø§Ù„: Inspired by Parfums de Marly AlthaÃ¯r') +
-            field('Ø±Ø§Ø¨Ø· ØµÙˆØ±Ø© Ø§Ù„Ø¹Ø·Ø± Ø§Ù„Ø£ØµÙ„ÙŠ', 'inspiredImage', p.inspiredImage, 'text', 'full', 'Ù…Ø«Ø§Ù„: assets/originals/althair.webp') +
-            field('Ù†Øµ Ø§Ù„Ø«Ø¨Ø§Øª Ø¹Ù„Ù‰ Ø§Ù„ÙƒØ§Ø±Øª', 'hoursText', p.hoursText, 'text', 'full', 'Ù…Ø«Ø§Ù„: LASTS 24+ HRS On Clothes') +
-            '<div class="field full"><label>ÙˆØµÙ Ø§Ù„Ø¹Ø·Ø±</label><textarea id="editor-description" rows="6" data-field="description">' + esc(p.description) + '</textarea>' +
-              '<span class="hint">Ø§ÙØµÙ„ Ø¨ÙŠÙ† Ø§Ù„ÙÙ‚Ø±Ø§Øª Ø¨Ø³Ø·Ø± ÙØ§Ø±Øº.</span></div>' +
+            field('اسم العطر', 'name', p.name, 'text', 'full') +
+            field('التصنيف (Badge)', 'badge', p.badge, 'text') +
+            field('سطر الحجم والتركيز', 'size', p.size, 'text') +
+            field('مستوحى من (Inspired by)', 'inspired', p.inspired, 'text', 'full', 'مثال: Inspired by Parfums de Marly Althaïr') +
+            field('رابط صورة العطر الأصلي', 'inspiredImage', p.inspiredImage, 'text', 'full', 'مثال: assets/originals/althair.webp') +
+            field('نص الثبات على الكارت', 'hoursText', p.hoursText, 'text', 'full', 'مثال: LASTS 24+ HRS On Clothes') +
+            '<div class="field full"><label>وصف العطر</label><textarea id="editor-description" rows="6" data-field="description">' + esc(p.description) + '</textarea>' +
+              '<span class="hint">افصل بين الفقرات بسطر فارغ.</span></div>' +
           '</div>' +
         '</section>' +
 
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø§Ù„Ù‡Ø±Ù… Ø§Ù„Ø¹Ø·Ø±ÙŠ ÙˆØ§Ù„Ø£Ø¬ÙˆØ§Ø¡</h2></div>' +
+          '<div class="section-title"><h2>الهرم العطري والأجواء</h2></div>' +
           '<div class="form-grid">' +
-            listField('Ø§Ù„Ø¥Ø­Ø³Ø§Ø³ (Feels like)', 'feelsLike', p.feelsLike, 'full') +
-            listField('Ù…Ù†Ø§Ø³Ø¨ Ù„Ù€ (When to use)', 'whenToUse', p.whenToUse, 'full') +
+            listField('الإحساس (Feels like)', 'feelsLike', p.feelsLike, 'full') +
+            listField('مناسب لـ (When to use)', 'whenToUse', p.whenToUse, 'full') +
           '</div>' +
           '<div class="form-grid" style="margin-top:14px">' +
-            '<div class="field"><label>Ø§Ù„Ù…Ù‚Ø¯Ù…Ø© (Top Notes)</label><textarea rows="3" data-note="top">' + esc((p.notes.top || []).join(', ')) + '</textarea></div>' +
-            '<div class="field"><label>Ø§Ù„Ù‚Ù„Ø¨ (Heart Notes)</label><textarea rows="3" data-note="heart">' + esc((p.notes.heart || []).join(', ')) + '</textarea></div>' +
-            '<div class="field"><label>Ø§Ù„Ù‚Ø§Ø¹Ø¯Ø© (Base Notes)</label><textarea rows="3" data-note="base">' + esc((p.notes.base || []).join(', ')) + '</textarea></div>' +
+            '<div class="field"><label>المقدمة (Top Notes)</label><textarea rows="3" data-note="top">' + esc((p.notes.top || []).join(', ')) + '</textarea></div>' +
+            '<div class="field"><label>القلب (Heart Notes)</label><textarea rows="3" data-note="heart">' + esc((p.notes.heart || []).join(', ')) + '</textarea></div>' +
+            '<div class="field"><label>القاعدة (Base Notes)</label><textarea rows="3" data-note="base">' + esc((p.notes.base || []).join(', ')) + '</textarea></div>' +
           '</div>' +
-          '<span class="hint">Ø§ÙØµÙ„ Ø§Ù„Ù†ÙˆØªØ§Øª Ø¨ÙØ§ØµÙ„Ø© (,)</span>' +
+          '<span class="hint">افصل النوتات بفاصلة (,)</span>' +
         '</section>' +
 
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø§Ù„Ø£Ø¯Ø§Ø¡ ÙˆØ§Ù„Ø«Ø¨Ø§Øª ÙˆØ§Ù„Ù…Ù‚Ø§Ø±Ù†Ø©</h2></div>' +
+          '<div class="section-title"><h2>الأداء والثبات والمقارنة</h2></div>' +
           '<div class="form-grid">' +
-            field('Ø§Ù„Ø«Ø¨Ø§Øª Ø¹Ù„Ù‰ Ø§Ù„Ø¬Ù„Ø¯', 'long-skinLabel', l.skinLabel, 'text') +
-            numberField('Ù†Ø³Ø¨Ø© Ø´Ø±ÙŠØ· Ø§Ù„Ø¬Ù„Ø¯ (%)', 'long-skinPercent', l.skinPercent, 0, 100) +
-            field('Ø§Ù„Ø«Ø¨Ø§Øª Ø¹Ù„Ù‰ Ø§Ù„Ù…Ù„Ø§Ø¨Ø³', 'long-clothesLabel', l.clothesLabel, 'text') +
-            numberField('Ù†Ø³Ø¨Ø© Ø´Ø±ÙŠØ· Ø§Ù„Ù…Ù„Ø§Ø¨Ø³ (%)', 'long-clothesPercent', l.clothesPercent, 0, 100) +
-            field('Ø§Ù„ÙÙˆØ­Ø§Ù† (Projection)', 'long-sillageLabel', l.sillageLabel, 'text') +
-            numberField('Ù†Ù‚Ø§Ø· Ø§Ù„ÙÙˆØ­Ø§Ù† (0â€“4)', 'long-sillageDots', l.sillageDots, 0, 4) +
-            '<div class="field"><label>Ù†ÙˆØ¹ Ø§Ù„Ù…Ù‚Ø§Ø±Ù†Ø©</label><select data-long="compareType">' +
-              '<option value="match"' + (l.compareType === 'match' ? ' selected' : '') + '>Ù…Ø·Ø§Ø¨Ù‚ (Match)</option>' +
-              '<option value="upgrade"' + (l.compareType === 'upgrade' ? ' selected' : '') + '>Ø£Ù‚ÙˆÙ‰ Ù…Ù† Ø§Ù„Ø£ØµÙ„ÙŠ (Upgrade)</option>' +
+            field('الثبات على الجلد', 'long-skinLabel', l.skinLabel, 'text') +
+            numberField('نسبة شريط الجلد (%)', 'long-skinPercent', l.skinPercent, 0, 100) +
+            field('الثبات على الملابس', 'long-clothesLabel', l.clothesLabel, 'text') +
+            numberField('نسبة شريط الملابس (%)', 'long-clothesPercent', l.clothesPercent, 0, 100) +
+            field('الفوحان (Projection)', 'long-sillageLabel', l.sillageLabel, 'text') +
+            numberField('نقاط الفوحان (0–4)', 'long-sillageDots', l.sillageDots, 0, 4) +
+            '<div class="field"><label>نوع المقارنة</label><select data-long="compareType">' +
+              '<option value="match"' + (l.compareType === 'match' ? ' selected' : '') + '>مطابق (Match)</option>' +
+              '<option value="upgrade"' + (l.compareType === 'upgrade' ? ' selected' : '') + '>أقوى من الأصلي (Upgrade)</option>' +
             '</select></div>' +
-            field('Ù†Øµ Ø´Ø§Ø±Ø© Ø§Ù„Ù…Ù‚Ø§Ø±Ù†Ø©', 'long-compareText', l.compareText, 'text') +
-            '<div class="field full"><label>Ù…Ù„Ø­ÙˆØ¸Ø© Ø§Ù„Ø£Ø¯Ø§Ø¡</label><textarea rows="3" data-long="note">' + esc(l.note) + '</textarea></div>' +
-            '<div class="field full"><label>Ø§Ù„Ù…ØµØ¯Ø±</label><textarea rows="2" data-long="source">' + esc(l.source) + '</textarea></div>' +
-            '<div class="field full"><label>Ù†ØµÙŠØ­Ø© Ø¥Ø¶Ø§ÙÙŠØ© (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label><textarea rows="2" data-long="tip">' + esc(l.tip) + '</textarea></div>' +
+            field('نص شارة المقارنة', 'long-compareText', l.compareText, 'text') +
+            '<div class="field full"><label>ملحوظة الأداء</label><textarea rows="3" data-long="note">' + esc(l.note) + '</textarea></div>' +
+            '<div class="field full"><label>المصدر</label><textarea rows="2" data-long="source">' + esc(l.source) + '</textarea></div>' +
+            '<div class="field full"><label>نصيحة إضافية (اختياري)</label><textarea rows="2" data-long="tip">' + esc(l.tip) + '</textarea></div>' +
           '</div>' +
         '</section>' +
       '</div>' +
 
       '<div class="editor-side">' +
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø§Ù„Ù†Ø´Ø± ÙˆØ§Ù„ØªØ±ØªÙŠØ¨</h2></div>' +
+          '<div class="section-title"><h2>النشر والترتيب</h2></div>' +
           '<div class="form-grid" style="grid-template-columns:1fr">' +
-            '<div class="field"><label>Ø­Ø§Ù„Ø© Ø§Ù„Ù…Ù†ØªØ¬</label><select data-field="status">' +
+            '<div class="field"><label>حالة المنتج</label><select data-field="status">' +
               ['active', 'draft', 'archived'].map(st =>
                 '<option value="' + st + '"' + (p.status === st ? ' selected' : '') + '>' + PROD_STATUS_AR[st] + '</option>'
               ).join('') + '</select></div>' +
-            '<div class="field"><label>Ø§Ù„Ù…Ø¹Ø±Ù‘Ù (Slug)</label><input class="mono" value="' + esc(isNew ? 'ÙŠÙÙˆÙ„Ù‘Ø¯ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ù…Ù† Ø§Ù„Ø§Ø³Ù…' : p.id) + '" disabled></div>' +
-            numberField('ØªØ±ØªÙŠØ¨ Ø§Ù„Ø¹Ø±Ø¶', 'sortOrder', p.sortOrder, 0, 9999) +
+            '<div class="field"><label>المعرّف (Slug)</label><input class="mono" value="' + esc(isNew ? 'يُولّد تلقائيًا من الاسم' : p.id) + '" disabled></div>' +
+            numberField('ترتيب العرض', 'sortOrder', p.sortOrder, 0, 9999) +
           '</div>' +
         '</section>' +
 
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø§Ù„ØªØ³Ø¹ÙŠØ±</h2></div>' +
+          '<div class="section-title"><h2>التسعير</h2></div>' +
           '<div class="form-grid" style="grid-template-columns:1fr 1fr">' +
-            numberField('Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ø­Ø§Ù„ÙŠ (Ø¬.Ù…)', 'price', p.price, 0, 1000000) +
-            numberField('Ø§Ù„Ø³Ø¹Ø± Ø§Ù„Ù‚Ø¯ÙŠÙ… (Ø¬.Ù…)', 'oldPrice', p.oldPrice, 0, 1000000) +
+            numberField('السعر الحالي (ج.م)', 'price', p.price, 0, 1000000) +
+            numberField('السعر القديم (ج.م)', 'oldPrice', p.oldPrice, 0, 1000000) +
           '</div>' +
         '</section>' +
 
         '<section class="card">' +
-          '<div class="section-title"><h2>Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ø§Ù„Ø³Ø±ÙŠ</h2><span class="muted tiny">Ù…Ø®ÙÙŠ Ø¹Ù† Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡</span></div>' +
+          '<div class="section-title"><h2>المخزون السري</h2><span class="muted tiny">مخفي عن العملاء</span></div>' +
           '<div class="form-grid" style="grid-template-columns:1fr 1fr">' +
-            numberField('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†', 'stockLimit', p.stockLimit, 0, 100000) +
-            numberField('Ø§Ù„ÙƒÙ…ÙŠØ© Ø§Ù„Ù…Ø¨Ø§Ø¹Ø©', 'sold', p.sold, 0, 100000) +
+            numberField('إجمالي المخزون', 'stockLimit', p.stockLimit, 0, 100000) +
+            numberField('الكمية المباعة', 'sold', p.sold, 0, 100000) +
           '</div>' +
-          '<div class="stat-row" style="margin-top:10px"><span>Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ Ø­Ø§Ù„ÙŠÙ‹Ø§</span><b id="editor-remaining">' + remaining + '</b></div>' +
+          '<div class="stat-row" style="margin-top:10px"><span>المتبقي حاليًا</span><b id="editor-remaining">' + remaining + '</b></div>' +
         '</section>' +
 
         '<section class="card">' +
-          '<div class="section-title"><h2>ØµÙˆØ± Ø§Ù„Ø¹Ø·Ø±</h2><span class="muted tiny">Ø§Ù„Ø£ÙˆÙ„Ù‰ Ù‡ÙŠ Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</span></div>' +
+          '<div class="section-title"><h2>صور العطر</h2><span class="muted tiny">الأولى هي الرئيسية</span></div>' +
           '<div class="img-grid" id="img-grid">' + imagesHtml() + '</div>' +
           '<div class="dropzone" id="dropzone">' +
-            '<div>Ø§Ø³Ø­Ø¨ Ø§Ù„ØµÙˆØ± Ù‡Ù†Ø§ØŒ Ø£Ùˆ</div>' +
-            '<label class="btn ghost small" for="img-file">Ø§Ø®ØªØ± ØµÙˆØ± Ù…Ù† Ø¬Ù‡Ø§Ø²Ùƒ</label>' +
+            '<div>اسحب الصور هنا، أو</div>' +
+            '<label class="btn ghost small" for="img-file">اختر صور من جهازك</label>' +
             '<input id="img-file" type="file" accept="image/*" multiple>' +
             '<div class="hint" id="upload-status" style="margin-top:6px"></div>' +
           '</div>' +
           '<div class="field-row" style="margin-top:10px">' +
-            '<div class="field"><input id="img-url" type="url" placeholder="Ø±Ø§Ø¨Ø· ØµÙˆØ±Ø© Ù…Ø¨Ø§Ø´Ø± Ø£Ùˆ assets/file.webp"></div>' +
-            '<button class="btn ghost small" type="button" id="img-url-add">Ø¥Ø¶Ø§ÙØ©</button>' +
+            '<div class="field"><input id="img-url" type="url" placeholder="رابط صورة مباشر أو assets/file.webp"></div>' +
+            '<button class="btn ghost small" type="button" id="img-url-add">إضافة</button>' +
           '</div>' +
         '</section>' +
 
-        (!isNew ? '<section class="card"><div class="section-title"><h2>Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø¥Ø¶Ø§ÙÙŠØ©</h2></div>' +
+        (!isNew ? '<section class="card"><div class="section-title"><h2>إجراءات إضافية</h2></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button class="btn ghost small" type="button" id="archive-product">' + (p.status === 'archived' ? 'Ø§Ø³ØªØ¹Ø§Ø¯Ø©' : 'Ø£Ø±Ø´ÙØ©') + '</button>' +
-            '<button class="btn danger small" type="button" id="delete-product">Ø­Ø°Ù Ø§Ù„Ù…Ù†ØªØ¬</button>' +
+            '<button class="btn ghost small" type="button" id="archive-product">' + (p.status === 'archived' ? 'استعادة' : 'أرشفة') + '</button>' +
+            '<button class="btn danger small" type="button" id="delete-product">حذف المنتج</button>' +
           '</div></section>' : '') +
       '</div>' +
     '</div>' +
     '<div class="page-actions" style="margin-top:18px">' +
-      '<a class="btn ghost" href="#/products">Ø¥Ù„ØºØ§Ø¡</a>' +
+      '<a class="btn ghost" href="#/products">إلغاء</a>' +
       '<div class="spacer"></div>' +
-      '<button class="btn" type="button" id="save-product">' + (isNew ? 'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ù…Ù†ØªØ¬' : 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª') + '</button>' +
+      '<button class="btn" type="button" id="save-product">' + (isNew ? 'إنشاء المنتج' : 'حفظ التعديلات') + '</button>' +
     '</div>';
 
   bindEditorInputs();
@@ -1634,17 +1634,17 @@ function drawEditor() {
     try {
       await api('/api/admin/products/' + encodeURIComponent(state.editor.id), { method: 'PATCH', body: JSON.stringify({ status: next }) });
       state.editor.status = next;
-      toast(next === 'archived' ? 'ØªÙ…Øª Ø£Ø±Ø´ÙØ© Ø§Ù„Ù…Ù†ØªØ¬.' : 'ØªÙ…Øª Ø§Ø³ØªØ¹Ø§Ø¯Ø© Ø§Ù„Ù…Ù†ØªØ¬.');
+      toast(next === 'archived' ? 'تمت أرشفة المنتج.' : 'تمت استعادة المنتج.');
       state.products = null;
       drawEditor();
     } catch (err) { toast(err.message, 'error'); }
   });
 
   $('#delete-product')?.addEventListener('click', async () => {
-    if (!confirm('Ø­Ø°Ù "' + state.editor.name + '" Ù†Ù‡Ø§Ø¦ÙŠÙ‹Ø§ØŸ')) return;
+    if (!confirm('حذف "' + state.editor.name + '" نهائيًا؟')) return;
     try {
       await api('/api/admin/products/' + encodeURIComponent(state.editor.id), { method: 'DELETE' });
-      toast('ØªÙ… Ø­Ø°Ù Ø§Ù„Ù…Ù†ØªØ¬.');
+      toast('تم حذف المنتج.');
       state.products = null;
       location.hash = '#/products';
     } catch (err) { toast(err.message, 'error'); }
@@ -1719,7 +1719,7 @@ function compressImage(file) {
       const match = dataUrl.match(/^data:([^;]+);base64,/);
       resolve({ dataUrl, mime: match ? match[1] : 'image/webp' });
     };
-    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ØªØ¹Ø°Ø± Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„ØµÙˆØ±Ø©.')); };
+    image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذر قراءة الصورة.')); };
     image.src = url;
   });
 }
@@ -1728,7 +1728,7 @@ async function uploadFiles(files) {
   const status = $('#upload-status');
   for (const file of files) {
     try {
-      status.textContent = 'Ø¬Ø§Ø±ÙŠ Ø¶ØºØ· ÙˆØ±ÙØ¹ ' + file.name + 'â€¦';
+      status.textContent = 'جاري ضغط ورفع ' + file.name + '…';
       const compressed = await compressImage(file);
       const result = await api('/api/admin/upload', {
         method: 'POST',
@@ -1736,15 +1736,15 @@ async function uploadFiles(files) {
       });
       state.editor.images.push(result.url);
       refreshImages();
-    } catch (err) { toast(err.message || 'ÙØ´Ù„ Ø±ÙØ¹ Ø§Ù„ØµÙˆØ±Ø©', 'error'); }
+    } catch (err) { toast(err.message || 'فشل رفع الصورة', 'error'); }
   }
   status.textContent = '';
 }
 
 async function saveProduct() {
   const p = state.editor;
-  if (!String(p.name || '').trim()) { toast('Ø§Ø³Ù… Ø§Ù„Ù…Ù†ØªØ¬ Ù…Ø·Ù„ÙˆØ¨.', 'error'); return; }
-  if (!(Number(p.price) > 0)) { toast('Ø§Ù„Ø³Ø¹Ø± ÙŠØ¬Ø¨ Ø£Ù† ÙŠÙƒÙˆÙ† Ø£ÙƒØ¨Ø± Ù…Ù† 0.', 'error'); return; }
+  if (!String(p.name || '').trim()) { toast('اسم المنتج مطلوب.', 'error'); return; }
+  if (!(Number(p.price) > 0)) { toast('السعر يجب أن يكون أكبر من 0.', 'error'); return; }
 
   const payload = {
     name: p.name, price: p.price, oldPrice: p.oldPrice, badge: p.badge, size: p.size,
@@ -1754,29 +1754,29 @@ async function saveProduct() {
   };
 
   const buttons = [$('#save-product'), $('#save-product-top')].filter(Boolean);
-  buttons.forEach(btn => { btn.disabled = true; btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø­ÙØ¸â€¦'; });
+  buttons.forEach(btn => { btn.disabled = true; btn.textContent = 'جاري الحفظ…'; });
 
   try {
     if (state.editorIsNew) {
       await api('/api/admin/products', { method: 'POST', body: JSON.stringify(payload) });
-      toast('ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ù…Ù†ØªØ¬ Ø¨Ù†Ø¬Ø§Ø­.');
+      toast('تم إنشاء المنتج بنجاح.');
     } else {
       await api('/api/admin/products/' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify(payload) });
-      toast('ØªÙ… Ø­ÙØ¸ ØªØ¹Ø¯ÙŠÙ„Ø§Øª Ø§Ù„Ù…Ù†ØªØ¬.');
+      toast('تم حفظ تعديلات المنتج.');
     }
     state.products = null;
     location.hash = '#/products';
   } catch (err) {
-    buttons.forEach(btn => { btn.disabled = false; btn.textContent = state.editorIsNew ? 'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„Ù…Ù†ØªØ¬' : 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª'; });
+    buttons.forEach(btn => { btn.disabled = false; btn.textContent = state.editorIsNew ? 'إنشاء المنتج' : 'حفظ التعديلات'; });
     toast(err.message, 'error');
   }
 }
 
 /* =====================================================================
-   4. Ø§Ù„Ù…Ø®Ø²ÙˆÙ† (INVENTORY)
+   4. المخزون (INVENTORY)
    ===================================================================== */
 async function renderInventory() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†â€¦');
+  $('#view').innerHTML = loading('جاري تحميل المخزون…');
   await ensureProducts(true);
   if (!state.settings) {
     try { state.settings = (await api('/api/admin/settings')).settings; } catch (err) { state.settings = {}; }
@@ -1794,18 +1794,18 @@ async function renderInventory() {
     return acc;
   }, { limit: 0, sold: 0, remaining: 0, low: 0, out: 0 });
 
-  setTopActions('<button class="btn ghost small" type="button" id="inventory-refresh">ØªØ­Ø¯ÙŠØ«</button>');
+  setTopActions('<button class="btn ghost small" type="button" id="inventory-refresh">تحديث</button>');
 
   $('#view').innerHTML =
     '<div class="kpis">' +
-      kpiCard('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…ØªØ§Ø­ Ø­Ø§Ù„ÙŠÙ‹Ø§', num(totals.remaining), null, 'Ø²Ø¬Ø§Ø¬Ø© Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„Ø¨ÙŠØ¹') +
-      kpiCard('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø¨Ø§Ø¹', num(totals.sold), null, 'Ù…Ù† Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª') +
-      kpiCard('Ù‚Ø§Ø±Ø¨ Ø¹Ù„Ù‰ Ø§Ù„Ù†ÙØ§Ø¯', num(totals.low), null, 'Ø£Ù‚Ù„ Ù…Ù† Ø£Ùˆ ÙŠØ³Ø§ÙˆÙŠ ' + threshold + ' Ù‚Ø·Ø¹') +
-      kpiCard('Ù†ÙØ¯ Ù…Ù† Ø§Ù„Ù…Ø®Ø²ÙˆÙ†', num(totals.out), null, 'ÙŠØ¸Ù‡Ø± Ù„Ù„Ø¹Ù…Ù„Ø§Ø¡ Out of Stock') +
+      kpiCard('إجمالي المتاح حاليًا', num(totals.remaining), null, 'زجاجة جاهزة للبيع') +
+      kpiCard('إجمالي المباع', num(totals.sold), null, 'من قاعدة البيانات') +
+      kpiCard('قارب على النفاد', num(totals.low), null, 'أقل من أو يساوي ' + threshold + ' قطع') +
+      kpiCard('نفد من المخزون', num(totals.out), null, 'يظهر للعملاء Out of Stock') +
     '</div>' +
-    '<div class="notice info" style="margin-bottom:14px">Ø§Ù„Ø£Ø±Ù‚Ø§Ù… Ø¯ÙŠ Ø³Ø±ÙŠØ© ØªÙ…Ø§Ù…Ù‹Ø§ ÙˆÙ…Ø¨ØªØ¸Ù‡Ø±Ø´ Ù„Ù„Ø¹Ù…Ù„Ø§Ø¡ â€” Ø§Ù„Ø¹Ù…ÙŠÙ„ Ø¨ÙŠØ´ÙˆÙ Ø¨Ø³ Ù‡Ù„ Ø§Ù„Ø¹Ø·Ø± Ù…ØªÙˆÙØ± ÙˆÙ„Ø§ Out of Stock. Ø²ÙˆØ¯ Â«Ø­Ø¯ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†Â» Ù„Ù…Ø§ ØªÙ†Ø²Ù„ Ø¯ÙØ¹Ø© Ø¬Ø¯ÙŠØ¯Ø©.</div>' +
+    '<div class="notice info" style="margin-bottom:14px">الأرقام دي سرية تمامًا ومبتظهرش للعملاء — العميل بيشوف بس هل العطر متوفر ولا Out of Stock. زود «حد المخزون» لما تنزل دفعة جديدة.</div>' +
     '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
-      '<th>Ø§Ù„Ø¹Ø·Ø±</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th class="num">Ø­Ø¯ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†</th><th class="num">Ø§Ù„Ù…Ø¨Ø§Ø¹</th><th class="num">Ø§Ù„Ù…ØªØ¨Ù‚ÙŠ</th><th>Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø³Ø±ÙŠØ¹Ø©</th>' +
+      '<th>العطر</th><th>الحالة</th><th class="num">حد المخزون</th><th class="num">المباع</th><th class="num">المتبقي</th><th>إجراءات سريعة</th>' +
     '</tr></thead><tbody>' +
       rows.map(product => {
         const remaining = Math.max(0, (Number(product.stockLimit) || 0) - (Number(product.sold) || 0));
@@ -1817,11 +1817,11 @@ async function renderInventory() {
           '<td class="num"><input class="stock-input" type="number" min="0" data-stock="' + esc(product.id) + '" value="' + (Number(product.stockLimit) || 0) + '"></td>' +
           '<td class="num"><input class="stock-input" type="number" min="0" data-sold="' + esc(product.id) + '" value="' + (Number(product.sold) || 0) + '"></td>' +
           '<td class="num"><span class="stock-pill ' + (product.status !== 'active' ? '' : remaining <= 0 ? 'out' : low ? 'low' : '') + '"><span class="dot"></span>' +
-            (remaining <= 0 ? 'Ù†ÙØ¯' : 'Ø¨Ø§Ù‚ÙŠ ' + remaining) + '</span></td>' +
+            (remaining <= 0 ? 'نفد' : 'باقي ' + remaining) + '</span></td>' +
           '<td><div class="row-actions">' +
             '<button class="btn ghost small" type="button" data-restock="' + esc(product.id) + '" data-add="5">+5</button>' +
             '<button class="btn ghost small" type="button" data-restock="' + esc(product.id) + '" data-add="10">+10</button>' +
-            '<button class="btn small" type="button" data-save-stock="' + esc(product.id) + '">Ø­ÙØ¸</button>' +
+            '<button class="btn small" type="button" data-save-stock="' + esc(product.id) + '">حفظ</button>' +
           '</div></td></tr>';
       }).join('') +
     '</tbody></table></div></section>';
@@ -1841,13 +1841,13 @@ async function saveStock(id, button) {
   const soldInput = $('[data-sold="' + id + '"]');
   if (!stockInput || !soldInput) return;
   const original = button.textContent;
-  button.disabled = true; button.textContent = 'Ø¬Ø§Ø±ÙŠâ€¦';
+  button.disabled = true; button.textContent = 'جاري…';
   try {
     await api('/api/admin/products/' + encodeURIComponent(id), {
       method: 'PATCH',
       body: JSON.stringify({ stockLimit: Math.max(0, Number(stockInput.value) || 0), sold: Math.max(0, Number(soldInput.value) || 0) })
     });
-    toast('ØªÙ… ØªØ­Ø¯ÙŠØ« Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ø¨Ù†Ø¬Ø§Ø­.');
+    toast('تم تحديث المخزون بنجاح.');
     await ensureProducts(true);
     renderInventory();
   } catch (err) {
@@ -1857,39 +1857,39 @@ async function saveStock(id, button) {
 }
 
 /* =====================================================================
-   5. Ø£ÙƒÙˆØ§Ø¯ Ø§Ù„Ø®ØµÙ… (DISCOUNTS)
+   5. أكواد الخصم (DISCOUNTS)
    ===================================================================== */
 async function renderDiscounts() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø£ÙƒÙˆØ§Ø¯ Ø§Ù„Ø®ØµÙ…â€¦');
+  $('#view').innerHTML = loading('جاري تحميل أكواد الخصم…');
   const data = await api('/api/admin/discounts');
   state.discounts = data.discounts || [];
-  setTopActions('<button class="btn small" type="button" id="new-discount">+ ÙƒÙˆØ¯ Ø®ØµÙ… Ø¬Ø¯ÙŠØ¯</button>');
+  setTopActions('<button class="btn small" type="button" id="new-discount">+ كود خصم جديد</button>');
 
   const rows = state.discounts.map(d => {
-    const badge = d.live ? '<span class="badge live">Ø´ØºÙ‘Ø§Ù„</span>'
-      : d.expired ? '<span class="badge off">Ù…Ù†ØªÙ‡ÙŠ</span>'
-      : d.exhausted ? '<span class="badge off">Ù…ÙƒØªÙ…Ù„ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…</span>'
-      : '<span class="badge off">Ù…ØªÙˆÙ‚Ù</span>';
+    const badge = d.live ? '<span class="badge live">شغّال</span>'
+      : d.expired ? '<span class="badge off">منتهي</span>'
+      : d.exhausted ? '<span class="badge off">مكتمل الاستخدام</span>'
+      : '<span class="badge off">متوقف</span>';
     return '<tr>' +
       '<td><b class="mono">' + esc(d.code) + '</b></td>' +
       '<td><b>' + (d.type === 'percent' ? d.value + '%' : money(d.value)) + '</b>' +
-        '<div class="muted tiny">' + (d.type === 'percent' ? 'Ø®ØµÙ… Ù†Ø³Ø¨Ø© Ù…Ø¦ÙˆÙŠØ©' : 'Ø®ØµÙ… Ù…Ø¨Ù„Øº Ø«Ø§Ø¨Øª') + '</div></td>' +
-      '<td class="num">' + (d.minSubtotal ? money(d.minSubtotal) : 'â€”') + '</td>' +
+        '<div class="muted tiny">' + (d.type === 'percent' ? 'خصم نسبة مئوية' : 'خصم مبلغ ثابت') + '</div></td>' +
+      '<td class="num">' + (d.minSubtotal ? money(d.minSubtotal) : '—') + '</td>' +
       '<td class="num">' + d.usedCount + (d.usageLimit ? ' / ' + d.usageLimit : '') + '</td>' +
-      '<td class="nowrap">' + (d.expiresAt ? shortDate(d.expiresAt) : 'Ø¨Ø¯ÙˆÙ† Ø§Ù†ØªÙ‡Ø§Ø¡') + '</td>' +
+      '<td class="nowrap">' + (d.expiresAt ? shortDate(d.expiresAt) : 'بدون انتهاء') + '</td>' +
       '<td>' + badge + '</td>' +
       '<td><div class="row-actions">' +
-        '<button class="btn ghost small" type="button" data-toggle-discount="' + d.id + '">' + (d.active ? 'Ø¥ÙŠÙ‚Ø§Ù' : 'ØªÙØ¹ÙŠÙ„') + '</button>' +
-        '<button class="btn ghost small" type="button" data-edit-discount="' + d.id + '">ØªØ¹Ø¯ÙŠÙ„</button>' +
-        '<button class="btn danger small" type="button" data-delete-discount="' + d.id + '">Ø­Ø°Ù</button>' +
+        '<button class="btn ghost small" type="button" data-toggle-discount="' + d.id + '">' + (d.active ? 'إيقاف' : 'تفعيل') + '</button>' +
+        '<button class="btn ghost small" type="button" data-edit-discount="' + d.id + '">تعديل</button>' +
+        '<button class="btn danger small" type="button" data-delete-discount="' + d.id + '">حذف</button>' +
       '</div></td></tr>';
   }).join('');
 
   $('#view').innerHTML =
     '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
-      '<th>Ø§Ù„ÙƒÙˆØ¯</th><th>Ø§Ù„Ù‚ÙŠÙ…Ø©</th><th class="num">Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ø¯Ù†Ù‰</th><th class="num">Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…</th><th>ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ù†ØªÙ‡Ø§Ø¡</th><th>Ø§Ù„Ø­Ø§Ù„Ø©</th><th>Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª</th>' +
+      '<th>الكود</th><th>القيمة</th><th class="num">الحد الأدنى</th><th class="num">الاستخدام</th><th>تاريخ الانتهاء</th><th>الحالة</th><th>إجراءات</th>' +
     '</tr></thead><tbody>' +
-      (rows || '<tr><td colspan="7"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£ÙƒÙˆØ§Ø¯ Ø®ØµÙ… Ø¨Ø¹Ø¯. Ø£Ù†Ø´Ø¦ Ø£ÙˆÙ„ ÙƒÙˆØ¯ Ø®ØµÙ… Ø§Ù„Ø¢Ù†.</div></td></tr>') +
+      (rows || '<tr><td colspan="7"><div class="empty">لا توجد أكواد خصم بعد. أنشئ أول كود خصم الآن.</div></td></tr>') +
     '</tbody></table></div></section>';
 
   $('#new-discount')?.addEventListener('click', () => openDiscountModal(null));
@@ -1902,16 +1902,16 @@ async function renderDiscounts() {
     if (!d) return;
     try {
       await api('/api/admin/discounts/' + d.id, { method: 'PATCH', body: JSON.stringify({ active: !d.active }) });
-      toast(d.active ? 'ØªÙ… Ø¥ÙŠÙ‚Ø§Ù Ø§Ù„ÙƒÙˆØ¯.' : 'ØªÙ… ØªÙØ¹ÙŠÙ„ Ø§Ù„ÙƒÙˆØ¯.');
+      toast(d.active ? 'تم إيقاف الكود.' : 'تم تفعيل الكود.');
       renderDiscounts();
     } catch (err) { toast(err.message, 'error'); }
   }));
   $$('[data-delete-discount]').forEach(btn => btn.addEventListener('click', async () => {
     const d = state.discounts.find(i => String(i.id) === btn.dataset.deleteDiscount);
-    if (!d || !confirm('Ø­Ø°Ù ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ… ' + d.code + 'ØŸ')) return;
+    if (!d || !confirm('حذف كود الخصم ' + d.code + '؟')) return;
     try {
       await api('/api/admin/discounts/' + d.id, { method: 'DELETE' });
-      toast('ØªÙ… Ø­Ø°Ù ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ….');
+      toast('تم حذف كود الخصم.');
       renderDiscounts();
     } catch (err) { toast(err.message, 'error'); }
   }));
@@ -1921,25 +1921,25 @@ function openDiscountModal(discount) {
   const isNew = !discount;
   const d = discount || { code: '', type: 'percent', value: 10, minSubtotal: 0, usageLimit: 0, active: true, expiresAt: '' };
   openModal(
-    '<div class="modal-head"><h2>' + (isNew ? 'ÙƒÙˆØ¯ Ø®ØµÙ… Ø¬Ø¯ÙŠØ¯' : 'ØªØ¹Ø¯ÙŠÙ„ ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ…') + '</h2>' +
-      '<p>ÙŠØªÙ… Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„ÙƒÙˆØ¯ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ ÙÙŠ Ø§Ù„Ø³ÙŠØ±ÙØ± Ø¹Ù†Ø¯ Ø§Ù„Ø¯ÙØ¹.</p></div>' +
+    '<div class="modal-head"><h2>' + (isNew ? 'كود خصم جديد' : 'تعديل كود الخصم') + '</h2>' +
+      '<p>يتم التحقق من الكود تلقائيًا في السيرفر عند الدفع.</p></div>' +
     '<div class="form-grid">' +
-      '<div class="field"><label>Ø§Ù„ÙƒÙˆØ¯</label><input id="d-code" class="mono" value="' + esc(d.code) + '" placeholder="WELCOME10"></div>' +
-      '<div class="field"><label>Ù†ÙˆØ¹ Ø§Ù„Ø®ØµÙ…</label><select id="d-type">' +
-        '<option value="percent"' + (d.type === 'percent' ? ' selected' : '') + '>Ù†Ø³Ø¨Ø© Ù…Ø¦ÙˆÙŠØ© (%)</option>' +
-        '<option value="fixed"' + (d.type === 'fixed' ? ' selected' : '') + '>Ù…Ø¨Ù„Øº Ø«Ø§Ø¨Øª (Ø¬.Ù…)</option>' +
+      '<div class="field"><label>الكود</label><input id="d-code" class="mono" value="' + esc(d.code) + '" placeholder="WELCOME10"></div>' +
+      '<div class="field"><label>نوع الخصم</label><select id="d-type">' +
+        '<option value="percent"' + (d.type === 'percent' ? ' selected' : '') + '>نسبة مئوية (%)</option>' +
+        '<option value="fixed"' + (d.type === 'fixed' ? ' selected' : '') + '>مبلغ ثابت (ج.م)</option>' +
       '</select></div>' +
-      '<div class="field"><label>Ø§Ù„Ù‚ÙŠÙ…Ø©</label><input id="d-value" type="number" min="1" value="' + esc(d.value) + '"><span class="hint">Ù†Ø³Ø¨Ø© (1â€“100) Ø£Ùˆ Ù…Ø¨Ù„Øº Ø¨Ø§Ù„Ø¬Ù†ÙŠÙ‡.</span></div>' +
-      '<div class="field"><label>Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ø¯Ù†Ù‰ Ù„Ù„Ø·Ù„Ø¨ (Ø¬.Ù…)</label><input id="d-min" type="number" min="0" value="' + esc(d.minSubtotal || 0) + '"></div>' +
-      '<div class="field"><label>Ø­Ø¯ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…</label><input id="d-usage" type="number" min="0" value="' + esc(d.usageLimit || 0) + '"><span class="hint">0 = Ø¨Ø¯ÙˆÙ† Ø­Ø¯ Ø£Ù‚ØµÙ‰.</span></div>' +
-      '<div class="field"><label>ÙŠÙ†ØªÙ‡ÙŠ ÙÙŠ</label><input id="d-expires" type="date" value="' + esc(d.expiresAt ? String(d.expiresAt).slice(0, 10) : '') + '"></div>' +
-      '<div class="field full"><label>Ø§Ù„Ø­Ø§Ù„Ø©</label><select id="d-active">' +
-        '<option value="1"' + (d.active ? ' selected' : '') + '>Ù…ÙØ¹Ù‘Ù„</option>' +
-        '<option value="0"' + (!d.active ? ' selected' : '') + '>Ù…ØªÙˆÙ‚Ù</option>' +
+      '<div class="field"><label>القيمة</label><input id="d-value" type="number" min="1" value="' + esc(d.value) + '"><span class="hint">نسبة (1–100) أو مبلغ بالجنيه.</span></div>' +
+      '<div class="field"><label>الحد الأدنى للطلب (ج.م)</label><input id="d-min" type="number" min="0" value="' + esc(d.minSubtotal || 0) + '"></div>' +
+      '<div class="field"><label>حد الاستخدام</label><input id="d-usage" type="number" min="0" value="' + esc(d.usageLimit || 0) + '"><span class="hint">0 = بدون حد أقصى.</span></div>' +
+      '<div class="field"><label>ينتهي في</label><input id="d-expires" type="date" value="' + esc(d.expiresAt ? String(d.expiresAt).slice(0, 10) : '') + '"></div>' +
+      '<div class="field full"><label>الحالة</label><select id="d-active">' +
+        '<option value="1"' + (d.active ? ' selected' : '') + '>مفعّل</option>' +
+        '<option value="0"' + (!d.active ? ' selected' : '') + '>متوقف</option>' +
       '</select></div>' +
     '</div>' +
-    '<div class="modal-actions"><button class="btn ghost" type="button" data-close-modal>Ø¥Ù„ØºØ§Ø¡</button>' +
-      '<button class="btn" type="button" id="d-save">' + (isNew ? 'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„ÙƒÙˆØ¯' : 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª') + '</button></div>'
+    '<div class="modal-actions"><button class="btn ghost" type="button" data-close-modal>إلغاء</button>' +
+      '<button class="btn" type="button" id="d-save">' + (isNew ? 'إنشاء الكود' : 'حفظ التعديلات') + '</button></div>'
   );
 
   $('#d-save').addEventListener('click', async () => {
@@ -1947,9 +1947,9 @@ function openDiscountModal(discount) {
     const type = $('#d-type').value;
     const value = Number($('#d-value').value) || 0;
     const expires = $('#d-expires').value;
-    if (!code) { toast('ÙŠØ±Ø¬Ù‰ Ø¥Ø¯Ø®Ø§Ù„ ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ….', 'error'); return; }
-    if (value <= 0) { toast('Ø§Ù„Ù‚ÙŠÙ…Ø© ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† Ø£ÙƒØ¨Ø± Ù…Ù† 0.', 'error'); return; }
-    if (type === 'percent' && value > 100) { toast('Ø§Ù„Ù†Ø³Ø¨Ø© Ù„Ø§ ÙŠÙ…ÙƒÙ† Ø£Ù† ØªØ²ÙŠØ¯ Ø¹Ù† 100%.', 'error'); return; }
+    if (!code) { toast('يرجى إدخال كود الخصم.', 'error'); return; }
+    if (value <= 0) { toast('القيمة يجب أن تكون أكبر من 0.', 'error'); return; }
+    if (type === 'percent' && value > 100) { toast('النسبة لا يمكن أن تزيد عن 100%.', 'error'); return; }
 
     const payload = {
       code, type, value,
@@ -1958,69 +1958,69 @@ function openDiscountModal(discount) {
       active: $('#d-active').value === '1',
       expiresAt: expires ? expires + 'T23:59:59.000Z' : ''
     };
-    const btn = $('#d-save'); btn.disabled = true; btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø­ÙØ¸â€¦';
+    const btn = $('#d-save'); btn.disabled = true; btn.textContent = 'جاري الحفظ…';
     try {
       if (isNew) await api('/api/admin/discounts', { method: 'POST', body: JSON.stringify(payload) });
       else await api('/api/admin/discounts/' + d.id, { method: 'PATCH', body: JSON.stringify(payload) });
       closeModal();
-      toast(isNew ? 'ØªÙ… Ø¥Ù†Ø´Ø§Ø¡ ÙƒÙˆØ¯ Ø§Ù„Ø®ØµÙ….' : 'ØªÙ… Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª.');
+      toast(isNew ? 'تم إنشاء كود الخصم.' : 'تم حفظ التعديلات.');
       renderDiscounts();
     } catch (err) {
-      btn.disabled = false; btn.textContent = isNew ? 'Ø¥Ù†Ø´Ø§Ø¡ Ø§Ù„ÙƒÙˆØ¯' : 'Ø­ÙØ¸ Ø§Ù„ØªØ¹Ø¯ÙŠÙ„Ø§Øª';
+      btn.disabled = false; btn.textContent = isNew ? 'إنشاء الكود' : 'حفظ التعديلات';
       toast(err.message, 'error');
     }
   });
 }
 
 /* =====================================================================
-   6. Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡ (CUSTOMERS + ÙˆØ§ØªØ³Ø§Ø¨ Ù…ØµØ±ÙŠ Ø³Ù„ÙŠÙ…)
+   6. العملاء (CUSTOMERS + واتساب مصري سليم)
    ===================================================================== */
 async function renderCustomers() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡â€¦');
+  $('#view').innerHTML = loading('جاري تحميل بيانات العملاء…');
   const query = state.customerQuery ? '?q=' + encodeURIComponent(state.customerQuery) : '';
   const data = await api('/api/admin/customers' + query);
   state.customers = data.customers || [];
-  setTopActions('<button class="btn ghost small" type="button" id="customers-export">ØªØµØ¯ÙŠØ± Excel (CSV)</button>');
+  setTopActions('<button class="btn ghost small" type="button" id="customers-export">تصدير Excel (CSV)</button>');
 
   const rows = state.customers.map(customer =>
     '<tr>' +
-      '<td><b>' + esc(customer.name || 'â€”') + '</b><div class="muted tiny">' + esc((customer.address || '').slice(0, 52)) + '</div></td>' +
+      '<td><b>' + esc(customer.name || '—') + '</b><div class="muted tiny">' + esc((customer.address || '').slice(0, 52)) + '</div></td>' +
       '<td><span class="mono">' + esc(customer.phone) + '</span>' +
         '<div class="row-actions" style="justify-content:flex-start;margin-top:4px">' +
-          '<button class="btn ghost small" type="button" data-copy="' + esc(customer.phone) + '">Ù†Ø³Ø®</button>' +
-          '<a class="btn whatsapp small" href="' + esc(egyptWa(customer.phone)) + '" target="_blank" rel="noopener">ÙˆØ§ØªØ³Ø§Ø¨</a>' +
+          '<button class="btn ghost small" type="button" data-copy="' + esc(customer.phone) + '">نسخ</button>' +
+          '<a class="btn whatsapp small" href="' + esc(egyptWa(customer.phone)) + '" target="_blank" rel="noopener">واتساب</a>' +
         '</div></td>' +
       '<td class="num">' + customer.orders + '</td>' +
       '<td class="num nowrap"><b>' + money(customer.spent) + '</b></td>' +
       '<td class="num nowrap">' + money(customer.averageOrder) + '</td>' +
       '<td class="nowrap">' + shortDate(customer.lastOrder) + '</td>' +
-      '<td><button class="btn ghost small" type="button" data-customer-orders="' + esc(customer.phone) + '">Ø§Ù„Ø·Ù„Ø¨Ø§Øª</button></td>' +
+      '<td><button class="btn ghost small" type="button" data-customer-orders="' + esc(customer.phone) + '">الطلبات</button></td>' +
     '</tr>'
   ).join('');
 
   $('#view').innerHTML =
     '<div class="kpis">' +
-      kpiCard('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡', num(data.summary.customers), null, 'Ø£Ø±Ù‚Ø§Ù… Ù‡ÙˆØ§ØªÙ ÙØ±ÙŠØ¯Ø©') +
-      kpiCard('Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…Ø´ØªØ±ÙŠØ§Øª', money(data.summary.spent), null, 'Ù…Ù† ÙƒÙ„ Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡') +
-      kpiCard('Ø¹Ù…Ù„Ø§Ø¡ Ù…ØªÙƒØ±Ø±ÙŠÙ†', num(data.summary.repeatCustomers), null, 'Ø·Ù„Ø¨ÙˆØ§ Ø£ÙƒØ«Ø± Ù…Ù† Ù…Ø±Ø©') +
-      kpiCard('Ù…ØªÙˆØ³Ø· Ø¥Ù†ÙØ§Ù‚ Ø§Ù„Ø¹Ù…ÙŠÙ„', money(data.summary.customers ? Math.round(data.summary.spent / data.summary.customers) : 0), null, 'Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ã· Ø¹Ø¯Ø¯ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡') +
+      kpiCard('إجمالي العملاء', num(data.summary.customers), null, 'أرقام هواتف فريدة') +
+      kpiCard('إجمالي المشتريات', money(data.summary.spent), null, 'من كل طلبات العملاء') +
+      kpiCard('عملاء متكررين', num(data.summary.repeatCustomers), null, 'طلبوا أكثر من مرة') +
+      kpiCard('متوسط إنفاق العميل', money(data.summary.customers ? Math.round(data.summary.spent / data.summary.customers) : 0), null, 'الإجمالي ÷ عدد العملاء') +
     '</div>' +
     '<div class="toolbar">' +
       '<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>' +
-        '<input id="customer-search" type="search" placeholder="Ø§Ø¨Ø­Ø« Ø¨Ø§Ù„Ø§Ø³Ù… Ø£Ùˆ Ø±Ù‚Ù… Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„â€¦" value="' + esc(state.customerQuery) + '"></div>' +
-      '<span class="muted tiny">' + state.customers.length + ' Ø¹Ù…ÙŠÙ„</span>' +
+        '<input id="customer-search" type="search" placeholder="ابحث بالاسم أو رقم الموبايل…" value="' + esc(state.customerQuery) + '"></div>' +
+      '<span class="muted tiny">' + state.customers.length + ' عميل</span>' +
     '</div>' +
     '<section class="card" style="padding:6px 10px"><div class="table-scroll"><table class="data"><thead><tr>' +
-      '<th>Ø§Ù„Ø¹Ù…ÙŠÙ„</th><th>Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„</th><th class="num">Ø§Ù„Ø·Ù„Ø¨Ø§Øª</th><th class="num">Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¥Ù†ÙØ§Ù‚</th><th class="num">Ù…ØªÙˆØ³Ø· Ø§Ù„Ø·Ù„Ø¨</th><th>Ø¢Ø®Ø± Ø·Ù„Ø¨</th><th></th>' +
+      '<th>العميل</th><th>الموبايل</th><th class="num">الطلبات</th><th class="num">إجمالي الإنفاق</th><th class="num">متوسط الطلب</th><th>آخر طلب</th><th></th>' +
     '</tr></thead><tbody>' +
-      (rows || '<tr><td colspan="7"><div class="empty">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø¹Ù…Ù„Ø§Ø¡ Ø¨Ø¹Ø¯.</div></td></tr>') +
+      (rows || '<tr><td colspan="7"><div class="empty">لا يوجد عملاء بعد.</div></td></tr>') +
     '</tbody></table></div></section>';
 
   const search = $('#customer-search');
   search.addEventListener('input', debounce(() => { state.customerQuery = search.value.trim(); renderCustomers(); }, 260));
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); toast('ØªÙ… Ù†Ø³Ø® Ø§Ù„Ø±Ù‚Ù….'); }
-    catch (err) { toast('ØªØ¹Ø°Ø± Ø§Ù„Ù†Ø³Ø®.', 'error'); }
+    try { await navigator.clipboard.writeText(btn.dataset.copy); toast('تم نسخ الرقم.'); }
+    catch (err) { toast('تعذر النسخ.', 'error'); }
   }));
   $$('[data-customer-orders]').forEach(btn => btn.addEventListener('click', () => {
     state.orderQuery = btn.dataset.customerOrders;
@@ -2028,18 +2028,18 @@ async function renderCustomers() {
     location.hash = '#/orders';
   }));
   $('#customers-export')?.addEventListener('click', () => {
-    const rowsCsv = [['Ø§Ù„Ø§Ø³Ù…', 'Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„', 'Ø§Ù„Ø¹Ù†ÙˆØ§Ù†', 'Ø¹Ø¯Ø¯ Ø§Ù„Ø·Ù„Ø¨Ø§Øª', 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¥Ù†ÙØ§Ù‚', 'Ù…ØªÙˆØ³Ø· Ø§Ù„Ø·Ù„Ø¨', 'Ø£ÙˆÙ„ Ø·Ù„Ø¨', 'Ø¢Ø®Ø± Ø·Ù„Ø¨']];
+    const rowsCsv = [['الاسم', 'الموبايل', 'العنوان', 'عدد الطلبات', 'إجمالي الإنفاق', 'متوسط الطلب', 'أول طلب', 'آخر طلب']];
     state.customers.forEach(c => rowsCsv.push([c.name, c.phone, c.address, c.orders, c.spent, c.averageOrder, c.firstOrder, c.lastOrder]));
     downloadCsv('glimpse-customers-' + new Date().toISOString().slice(0, 10) + '.csv', rowsCsv);
-    toast('ØªÙ… ØªØµØ¯ÙŠØ± Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡.');
+    toast('تم تصدير قائمة العملاء.');
   });
 }
 
 /* =====================================================================
-   7. ØªØ­Ù„ÙŠÙ„Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ø§Ù„Ø´Ø§Ù…Ù„Ø© (ANALYTICS)
+   7. تحليلات الموقع الشاملة (ANALYTICS)
    ===================================================================== */
 async function renderAnalytics() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù„ÙŠÙ„ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹â€¦');
+  $('#view').innerHTML = loading('جاري تحليل بيانات الموقع…');
   const data = await api('/api/admin/overview?days=' + state.range);
   state.overview = data;
   const t = data.totals;
@@ -2048,11 +2048,11 @@ async function renderAnalytics() {
   const c = data.compare;
 
   const funnel = [
-    ['Ø²ÙŠØ§Ø±Ø§Øª Ø§Ù„Ù…ÙˆÙ‚Ø¹', traffic.sessions],
-    ['Ù…Ø´Ø§Ù‡Ø¯Ø© Ø¹Ø·Ø±', traffic.productViews],
-    ['Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø³Ù„Ø©', traffic.addToCart],
-    ['Ø¨Ø¯Ø¡ Ø§Ù„Ø¯ÙØ¹', traffic.checkoutStarts],
-    ['Ø¥ØªÙ…Ø§Ù… Ø§Ù„Ø´Ø±Ø§Ø¡', t.orders]
+    ['زيارات الموقع', traffic.sessions],
+    ['مشاهدة عطر', traffic.productViews],
+    ['إضافة للسلة', traffic.addToCart],
+    ['بدء الدفع', traffic.checkoutStarts],
+    ['إتمام الشراء', t.orders]
   ];
   const funnelMax = Math.max(1, ...funnel.map(step => Number(step[1]) || 0));
 
@@ -2074,60 +2074,60 @@ async function renderAnalytics() {
       '<td class="num">' + num(p.qty) + '</td>' +
       '<td class="num"><b>' + money(p.revenue) + '</b></td>' +
       '<td class="num muted">' + pct(conv) + '</td></tr>';
-  }).join('') || '<tr><td colspan="6"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª Ø¹Ø·ÙˆØ± Ø¨Ø¹Ø¯ ÙÙŠ Ù‡Ø°Ù‡ Ø§Ù„ÙØªØ±Ø©.</div></td></tr>';
+  }).join('') || '<tr><td colspan="6"><div class="empty">لا توجد بيانات عطور بعد في هذه الفترة.</div></td></tr>';
 
   const pageRows = (data.topPages || []).map(page =>
     '<tr><td class="mono tiny">' + esc(page.page) + '</td><td class="num">' + num(page.views) + '</td><td class="num">' + num(page.visitors) + '</td></tr>'
-  ).join('') || '<tr><td colspan="3"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø²ÙŠØ§Ø±Ø§Øª ØµÙØ­Ø§Øª Ø¨Ø¹Ø¯.</div></td></tr>';
+  ).join('') || '<tr><td colspan="3"><div class="empty">لا توجد زيارات صفحات بعد.</div></td></tr>';
 
   const referrerRows = (data.referrers || []).map(ref =>
     '<tr><td>' + esc(ref.source) + '</td><td class="num">' + num(ref.views) + '</td><td class="num">' + num(ref.visitors) + '</td></tr>'
-  ).join('') || '<tr><td colspan="3"><div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…ØµØ§Ø¯Ø± Ù…Ø³Ø¬Ù„Ø© Ø¨Ø¹Ø¯.</div></td></tr>';
+  ).join('') || '<tr><td colspan="3"><div class="empty">لا توجد مصادر مسجلة بعد.</div></td></tr>';
 
   const campaignRows = (data.campaigns || []).map(cm =>
     '<tr><td>' + esc(cm.campaign) + '</td><td class="num">' + num(cm.views) + '</td><td class="num">' + num(cm.visitors) + '</td></tr>'
-  ).join('') || '<tr><td colspan="3"><div class="empty">Ø£Ø¶Ù UTM Ù„Ø±ÙˆØ§Ø¨Ø· Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†Ø§Øª (Ù…Ø«Ù„ utm_source=meta) Ù„Ù…ØªØ§Ø¨Ø¹Ø© ÙƒÙ„ Ø­Ù…Ù„Ø© Ù‡Ù†Ø§.</div></td></tr>';
+  ).join('') || '<tr><td colspan="3"><div class="empty">أضف UTM لروابط الإعلانات (مثل utm_source=meta) لمتابعة كل حملة هنا.</div></td></tr>';
 
   const paymentRows = (data.paymentBreakdown || []).map(pm =>
-    '<div class="stat-row"><span>' + esc(pm.method === 'COD' ? 'Ø§Ù„Ø¯ÙØ¹ Ø¹Ù†Ø¯ Ø§Ù„Ø§Ø³ØªÙ„Ø§Ù… (COD)' : pm.method) + '</span>' +
-      '<b>' + num(pm.orders) + ' Ø·Ù„Ø¨ Â· ' + money(pm.revenue) + '</b></div>'
-  ).join('') || '<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª Ø¯ÙØ¹ Ø¨Ø¹Ø¯.</div>';
+    '<div class="stat-row"><span>' + esc(pm.method === 'COD' ? 'الدفع عند الاستلام (COD)' : pm.method) + '</span>' +
+      '<b>' + num(pm.orders) + ' طلب · ' + money(pm.revenue) + '</b></div>'
+  ).join('') || '<div class="empty">لا توجد بيانات دفع بعد.</div>';
 
   const countryRows = (data.countries || []).map(country =>
-    '<div class="stat-row"><span>' + esc(country.country || 'ØºÙŠØ± Ù…Ø¹Ø±ÙˆÙ') + '</span><b>' + num(country.visitors) + ' Ø²Ø§Ø¦Ø±</b></div>'
-  ).join('') || '<div class="empty">Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¨ÙŠØ§Ù†Ø§Øª Ø¯ÙˆÙ„ Ø¨Ø¹Ø¯.</div>';
+    '<div class="stat-row"><span>' + esc(country.country || 'غير معروف') + '</span><b>' + num(country.visitors) + ' زائر</b></div>'
+  ).join('') || '<div class="empty">لا توجد بيانات دول بعد.</div>';
 
   const activityRows = (data.recentActivity || []).map(ev =>
     '<tr><td><b>' + esc(EVENT_AR[ev.eventType] || ev.eventType) + '</b></td>' +
       '<td class="mono tiny">' + esc(ev.page) + '</td>' +
-      '<td>' + esc(ev.detail || 'â€”') + '</td>' +
-      '<td>' + esc(DEVICE_AR[ev.device] || ev.device) + (ev.country ? ' Â· ' + esc(ev.country) : '') + '</td>' +
+      '<td>' + esc(ev.detail || '—') + '</td>' +
+      '<td>' + esc(DEVICE_AR[ev.device] || ev.device) + (ev.country ? ' · ' + esc(ev.country) : '') + '</td>' +
       '<td class="muted tiny nowrap">' + dateTime(ev.createdAt) + '</td></tr>'
-  ).join('') || '<tr><td colspan="5"><div class="empty">Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ù†Ø´Ø§Ø· Ù…Ø³Ø¬Ù„ Ø­ØªÙ‰ Ø§Ù„Ø¢Ù†.</div></td></tr>';
+  ).join('') || '<tr><td colspan="5"><div class="empty">لا يوجد نشاط مسجل حتى الآن.</div></td></tr>';
 
-  setTopActions('<a class="btn ghost small" href="#/dashboard">â†’ Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</a>');
+  setTopActions('<a class="btn ghost small" href="#/dashboard">→ لوحة التحكم</a>');
 
   $('#view').innerHTML =
-    '<div class="page-actions">' + rangeSeg() + '<button class="btn ghost" type="button" id="analytics-refresh">ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª</button></div>' +
+    '<div class="page-actions">' + rangeSeg() + '<button class="btn ghost" type="button" id="analytics-refresh">تحديث البيانات</button></div>' +
     '<div class="kpis">' +
-      kpiCard('Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª', money(t.revenue), c.revenue, 'Ø§Ù„ÙØªØ±Ø© Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©: ' + money(prev.revenue || 0)) +
-      kpiCard('Ø§Ù„Ø·Ù„Ø¨Ø§Øª', num(t.orders), c.orders, num(t.units) + ' Ø²Ø¬Ø§Ø¬Ø© Â· ' + (t.upt || 0) + ' Ù‚Ø·Ø¹Ø©/Ø·Ù„Ø¨') +
-      kpiCard('Ù…Ø¹Ø¯Ù„ Ø§Ù„ØªØ­ÙˆÙŠÙ„', pct(traffic.conversion), null, 'Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ã· Ø§Ù„Ø¬Ù„Ø³Ø§Øª (' + num(traffic.sessions) + ' Ø¬Ù„Ø³Ø©)') +
-      kpiCard('Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ (2+)', pct(t.freeShippingRate), null, num(t.freeShippingOrders) + ' Ø·Ù„Ø¨ Â· ' + num(traffic.upsellClicks) + ' Ø¶ØºØ·Ø© Upsell') +
+      kpiCard('الإيرادات', money(t.revenue), c.revenue, 'الفترة السابقة: ' + money(prev.revenue || 0)) +
+      kpiCard('الطلبات', num(t.orders), c.orders, num(t.units) + ' زجاجة · ' + (t.upt || 0) + ' قطعة/طلب') +
+      kpiCard('معدل التحويل', pct(traffic.conversion), null, 'الطلبات ÷ الجلسات (' + num(traffic.sessions) + ' جلسة)') +
+      kpiCard('شحن مجاني (2+)', pct(t.freeShippingRate), null, num(t.freeShippingOrders) + ' طلب · ' + num(traffic.upsellClicks) + ' ضغطة Upsell') +
     '</div>' +
     '<div class="grid-2">' +
-      '<section class="card"><div class="card-head"><h2>Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª ÙˆØ§Ù„Ø·Ù„Ø¨Ø§Øª</h2><span class="muted">Ø¢Ø®Ø± ' + rangeLabel(state.range) + '</span></div>' +
-        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª (Ø¬.Ù…)' }]) +
+      '<section class="card"><div class="card-head"><h2>الإيرادات والطلبات</h2><span class="muted">آخر ' + rangeLabel(state.range) + '</span></div>' +
+        chart(data.series, [{ key: 'revenue', type: 'bar', color: '#F5F5F3', label: 'الإيرادات (ج.م)' }]) +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø­Ø±ÙƒØ© Ø§Ù„Ø²ÙˆØ§Ø±</h2><span class="muted">Ø§Ù„Ø¬Ù„Ø³Ø§Øª ÙˆØ§Ù„Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</span></div>' +
+      '<section class="card"><div class="card-head"><h2>حركة الزوار</h2><span class="muted">الجلسات والمشاهدات</span></div>' +
         chart(data.series, [
-          { key: 'sessions', type: 'line', color: '#8A8A8A', label: 'Ø§Ù„Ø¬Ù„Ø³Ø§Øª' },
-          { key: 'views', type: 'line', color: '#FFFFFF', label: 'Ø§Ù„Ù…Ø´Ø§Ù‡Ø¯Ø§Øª' }
+          { key: 'sessions', type: 'line', color: '#8A8A8A', label: 'الجلسات' },
+          { key: 'views', type: 'line', color: '#FFFFFF', label: 'المشاهدات' }
         ]) +
       '</section>' +
     '</div>' +
     '<div class="grid-2 even">' +
-      '<section class="card"><div class="card-head"><h2>Ù‚Ù…Ø¹ Ø§Ù„ØªØ­ÙˆÙŠÙ„ (Funnel)</h2><span class="muted">Ù…Ù† Ø§Ù„Ø²ÙŠØ§Ø±Ø© Ø­ØªÙ‰ Ø§Ù„Ø´Ø±Ø§Ø¡</span></div>' +
+      '<section class="card"><div class="card-head"><h2>قمع التحويل (Funnel)</h2><span class="muted">من الزيارة حتى الشراء</span></div>' +
         '<div class="funnel">' + funnel.map(([label, value], idx) => {
           const val = Number(value) || 0;
           const wide = Math.max(4, Math.round(val / funnelMax * 100));
@@ -2137,30 +2137,30 @@ async function renderAnalytics() {
             '<span class="f-val">' + num(val) + '<span class="muted tiny">' + rate + '</span></span></div>';
         }).join('') + '</div>' +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø·Ø±Ù‚ Ø§Ù„Ø¯ÙØ¹ ÙˆØ§Ù„Ø£Ø¬Ù‡Ø²Ø©</h2><span class="muted">ØªÙˆØ²ÙŠØ¹ Ø§Ù„Ø¬Ù…Ù‡ÙˆØ±</span></div>' +
+      '<section class="card"><div class="card-head"><h2>طرق الدفع والأجهزة</h2><span class="muted">توزيع الجمهور</span></div>' +
         paymentRows +
         '<div style="height:12px"></div>' + deviceRows +
         '<div style="height:10px"></div>' + countryRows +
       '</section>' +
     '</div>' +
-    '<section class="card" style="margin-bottom:14px"><div class="card-head"><h2>Ø£Ø¯Ø§Ø¡ ÙƒÙ„ Ø¹Ø·Ø± Ø¹Ù„Ù‰ Ø§Ù„Ù…ÙˆÙ‚Ø¹</h2><span class="muted">Ø§Ù„Ù…Ø´Ø§Ù‡Ø¯Ø§Øª Ù…Ù‚Ø§Ø¨Ù„ Ø§Ù„Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø³Ù„Ø© ÙˆØ§Ù„Ù…Ø¨ÙŠØ¹Ø§Øª</span></div>' +
-      '<div class="table-scroll"><table class="data"><thead><tr><th>Ø§Ù„Ø¹Ø·Ø±</th><th class="num">Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</th><th class="num">Ø¥Ø¶Ø§ÙØ© Ù„Ù„Ø³Ù„Ø©</th><th class="num">Ø§Ù„Ù…Ø¨Ø§Ø¹</th><th class="num">Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª</th><th class="num">Ù†Ø³Ø¨Ø© Ø§Ù„Ø´Ø±Ø§Ø¡</th></tr></thead><tbody>' +
+    '<section class="card" style="margin-bottom:14px"><div class="card-head"><h2>أداء كل عطر على الموقع</h2><span class="muted">المشاهدات مقابل الإضافة للسلة والمبيعات</span></div>' +
+      '<div class="table-scroll"><table class="data"><thead><tr><th>العطر</th><th class="num">مشاهدات</th><th class="num">إضافة للسلة</th><th class="num">المباع</th><th class="num">الإيرادات</th><th class="num">نسبة الشراء</th></tr></thead><tbody>' +
         prodStatRows +
       '</tbody></table></div>' +
     '</section>' +
     '<div class="grid-3">' +
-      '<section class="card"><div class="card-head"><h2>Ù…ØµØ§Ø¯Ø± Ø§Ù„Ø²ÙŠØ§Ø±Ø§Øª</h2></div>' +
-        '<div class="table-scroll"><table class="data"><thead><tr><th>Ø§Ù„Ù…ØµØ¯Ø±</th><th class="num">Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</th><th class="num">Ø²ÙˆØ§Ø±</th></tr></thead><tbody>' + referrerRows + '</tbody></table></div>' +
+      '<section class="card"><div class="card-head"><h2>مصادر الزيارات</h2></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>المصدر</th><th class="num">مشاهدات</th><th class="num">زوار</th></tr></thead><tbody>' + referrerRows + '</tbody></table></div>' +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø­Ù…Ù„Ø§Øª Ø§Ù„Ø¥Ø¹Ù„Ø§Ù†Ø§Øª (UTM)</h2></div>' +
-        '<div class="table-scroll"><table class="data"><thead><tr><th>Ø§Ù„Ø­Ù…Ù„Ø©</th><th class="num">Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</th><th class="num">Ø²ÙˆØ§Ø±</th></tr></thead><tbody>' + campaignRows + '</tbody></table></div>' +
+      '<section class="card"><div class="card-head"><h2>حملات الإعلانات (UTM)</h2></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>الحملة</th><th class="num">مشاهدات</th><th class="num">زوار</th></tr></thead><tbody>' + campaignRows + '</tbody></table></div>' +
       '</section>' +
-      '<section class="card"><div class="card-head"><h2>Ø£ÙƒØ«Ø± Ø§Ù„ØµÙØ­Ø§Øª Ø²ÙŠØ§Ø±Ø©</h2></div>' +
-        '<div class="table-scroll"><table class="data"><thead><tr><th>Ø§Ù„ØµÙØ­Ø©</th><th class="num">Ù…Ø´Ø§Ù‡Ø¯Ø§Øª</th><th class="num">Ø²ÙˆØ§Ø±</th></tr></thead><tbody>' + pageRows + '</tbody></table></div>' +
+      '<section class="card"><div class="card-head"><h2>أكثر الصفحات زيارة</h2></div>' +
+        '<div class="table-scroll"><table class="data"><thead><tr><th>الصفحة</th><th class="num">مشاهدات</th><th class="num">زوار</th></tr></thead><tbody>' + pageRows + '</tbody></table></div>' +
       '</section>' +
     '</div>' +
-    '<section class="card"><div class="card-head"><h2>Ø§Ù„Ù†Ø´Ø§Ø· Ø§Ù„Ø­ÙŠ Ø¹Ù„Ù‰ Ø§Ù„Ù…ÙˆÙ‚Ø¹</h2><span class="muted">Ø¢Ø®Ø± 20 Ø­Ø±ÙƒØ© Ù…Ø³Ø¬Ù„Ø©</span></div>' +
-      '<div class="table-scroll"><table class="data"><thead><tr><th>Ø§Ù„Ø­Ø¯Ø«</th><th>Ø§Ù„ØµÙØ­Ø©</th><th>Ø§Ù„ØªÙØ§ØµÙŠÙ„</th><th>Ø§Ù„Ø¬Ù‡Ø§Ø² ÙˆØ§Ù„Ø¯ÙˆÙ„Ø©</th><th>Ø§Ù„ÙˆÙ‚Øª</th></tr></thead><tbody>' +
+    '<section class="card"><div class="card-head"><h2>النشاط الحي على الموقع</h2><span class="muted">آخر 20 حركة مسجلة</span></div>' +
+      '<div class="table-scroll"><table class="data"><thead><tr><th>الحدث</th><th>الصفحة</th><th>التفاصيل</th><th>الجهاز والدولة</th><th>الوقت</th></tr></thead><tbody>' +
         activityRows +
       '</tbody></table></div>' +
     '</section>';
@@ -2170,14 +2170,14 @@ async function renderAnalytics() {
 }
 
 /* =====================================================================
-   8. Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª (SETTINGS â€” ØªØ­ÙƒÙ… ÙƒØ§Ù…Ù„ ÙÙŠ Ø§Ù„Ù…ØªØ¬Ø±)
+   8. الإعدادات (SETTINGS — تحكم كامل في المتجر)
    ===================================================================== */
 async function renderSettings() {
-  $('#view').innerHTML = loading('Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øªâ€¦');
+  $('#view').innerHTML = loading('جاري تحميل الإعدادات…');
   const data = await api('/api/admin/settings');
   state.settings = data.settings || {};
   const s = state.settings;
-  setTopActions('<button class="btn ghost small" type="button" id="settings-signout">ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬</button>');
+  setTopActions('<button class="btn ghost small" type="button" id="settings-signout">تسجيل الخروج</button>');
 
   const settingField = (label, key, type, hint, ltr) =>
     '<div class="field"><label>' + esc(label) + '</label>' +
@@ -2187,58 +2187,58 @@ async function renderSettings() {
   $('#view').innerHTML =
     '<div class="settings-grid">' +
       '<section class="card">' +
-        '<div class="section-title"><h2>Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…ØªØ¬Ø± ÙˆØ§Ù„Ø¥Ø¹Ù„Ø§Ù† Ø§Ù„Ø¹Ù„ÙˆÙŠ</h2></div>' +
+        '<div class="section-title"><h2>بيانات المتجر والإعلان العلوي</h2></div>' +
         '<div class="form-grid">' +
-          settingField('Ø§Ø³Ù… Ø§Ù„Ù…ØªØ¬Ø±', 'store_name') +
-          settingField('Ø¨Ø±ÙŠØ¯ Ø§Ù„Ù…ØªØ¬Ø±', 'store_email', 'email', '', true) +
-          settingField('Ø±Ù‚Ù… Ø§Ù„ØªÙˆØ§ØµÙ„', 'support_phone', 'text', '', true) +
-          settingField('Ø­Ø³Ø§Ø¨ Ø¥Ù†Ø³ØªØ¬Ø±Ø§Ù…', 'instagram', 'text', 'Ø¨Ø¯ÙˆÙ† @', true) +
-          settingField('Ø¹Ù†ÙˆØ§Ù† InstaPay', 'instapay_address', 'text', 'ÙŠØ¸Ù‡Ø± ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ ÙÙŠ ØµÙØ­Ø© Ø§Ù„Ø¯ÙØ¹', true) +
-          settingField('Ø§Ù„Ø¹Ù…Ù„Ø©', 'currency', 'text', 'EGP', true) +
-          '<div class="field full"><label>Ø´Ø±ÙŠØ· Ø§Ù„Ø¥Ø¹Ù„Ø§Ù† Ø§Ù„Ø¹Ù„ÙˆÙŠ Ø¨Ø§Ù„Ù…ÙˆÙ‚Ø¹ (Ø§Ø®ØªÙŠØ§Ø±ÙŠ)</label>' +
-            '<textarea rows="2" data-setting="announcement" placeholder="Ø§ØªØ±ÙƒÙ‡ ÙØ§Ø±ØºÙ‹Ø§ Ù„Ø¥Ø®ÙØ§Ø¡ Ø§Ù„Ø´Ø±ÙŠØ·ØŒ Ø£Ùˆ Ø§ÙƒØªØ¨ Ù…Ø«Ù„Ù‹Ø§: Free Shipping on 2+ Bottles">' + esc(s.announcement || '') + '</textarea>' +
-            '<span class="hint">ÙŠØ¸Ù‡Ø± ÙÙˆØ±Ù‹Ø§ ÙƒØ´Ø±ÙŠØ· Ø¹Ù„ÙˆÙŠ Ø£Ù†ÙŠÙ‚ ÙÙŠ Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ© Ø¹Ù†Ø¯ ÙƒØªØ§Ø¨Ø© Ù†Øµ ÙÙŠÙ‡.</span></div>' +
+          settingField('اسم المتجر', 'store_name') +
+          settingField('بريد المتجر', 'store_email', 'email', '', true) +
+          settingField('رقم التواصل', 'support_phone', 'text', '', true) +
+          settingField('حساب إنستجرام', 'instagram', 'text', 'بدون @', true) +
+          settingField('عنوان InstaPay', 'instapay_address', 'text', 'يظهر تلقائيًا في صفحة الدفع', true) +
+          settingField('العملة', 'currency', 'text', 'EGP', true) +
+          '<div class="field full"><label>شريط الإعلان العلوي بالموقع (اختياري)</label>' +
+            '<textarea rows="2" data-setting="announcement" placeholder="اتركه فارغًا لإخفاء الشريط، أو اكتب مثلًا: Free Shipping on 2+ Bottles">' + esc(s.announcement || '') + '</textarea>' +
+            '<span class="hint">يظهر فورًا كشريط علوي أنيق في الصفحة الرئيسية عند كتابة نص فيه.</span></div>' +
         '</div>' +
       '</section>' +
 
       '<section class="card">' +
-        '<div class="section-title"><h2>Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø´Ø­Ù† ÙˆØ§Ù„Ù…Ø®Ø²ÙˆÙ†</h2></div>' +
+        '<div class="section-title"><h2>إعدادات الشحن والمخزون</h2></div>' +
         '<div class="form-grid">' +
-          settingField('Ø³Ø¹Ø± Ø§Ù„Ø´Ø­Ù† Ø§Ù„Ø«Ø§Ø¨Øª (Ø¬.Ù…)', 'shipping_fee', 'number', 'Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ 100 Ø¬.Ù…') +
-          settingField('Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ Ù…Ù† Ø¹Ø¯Ø¯ Ù‚Ø·Ø¹', 'free_shipping_min_qty', 'number', 'Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ 2 (Ø¶Ø¹ 0 Ù„Ø¥Ù„ØºØ§Ø¦Ù‡)') +
-          settingField('Ø´Ø­Ù† Ù…Ø¬Ø§Ù†ÙŠ ÙÙˆÙ‚ Ù…Ø¨Ù„Øº (Ø¬.Ù…)', 'free_shipping_threshold', 'number', '0 = Ù…Ø¹Ø·Ù„') +
-          settingField('ØªÙ†Ø¨ÙŠÙ‡ Ù‚Ø±Ø¨ Ù†ÙØ§Ø¯ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†', 'low_stock_threshold', 'number', 'ÙŠØ¸Ù‡Ø± ØªÙ†Ø¨ÙŠÙ‡ Ø¹Ù†Ø¯ Ù‡Ø°Ø§ Ø§Ù„Ø¹Ø¯Ø¯ ÙØ£Ù‚Ù„') +
+          settingField('سعر الشحن الثابت (ج.م)', 'shipping_fee', 'number', 'الافتراضي 100 ج.م') +
+          settingField('شحن مجاني من عدد قطع', 'free_shipping_min_qty', 'number', 'الافتراضي 2 (ضع 0 لإلغائه)') +
+          settingField('شحن مجاني فوق مبلغ (ج.م)', 'free_shipping_threshold', 'number', '0 = معطل') +
+          settingField('تنبيه قرب نفاد المخزون', 'low_stock_threshold', 'number', 'يظهر تنبيه عند هذا العدد فأقل') +
         '</div>' +
-        '<div class="notice info tiny" style="margin-top:14px">Ø£ÙŠ ØªØ¹Ø¯ÙŠÙ„ Ù‡Ù†Ø§ ÙŠØªØ·Ø¨Ù‚ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ø³Ù„Ø©ØŒ ØµÙØ­Ø© Ø§Ù„Ø¯ÙØ¹ØŒ ÙˆØ­Ø³Ø§Ø¨ Ø§Ù„Ø³ÙŠØ±ÙØ± Ø¨Ø¯ÙˆÙ† Ø£ÙŠ ØªØ¹Ø¯ÙŠÙ„ ÙÙŠ Ø§Ù„ÙƒÙˆØ¯.</div>' +
+        '<div class="notice info tiny" style="margin-top:14px">أي تعديل هنا يتطبق تلقائيًا على السلة، صفحة الدفع، وحساب السيرفر بدون أي تعديل في الكود.</div>' +
         '<div class="modal-actions" style="border-top:0;padding-top:10px">' +
-          '<button class="btn" type="button" id="save-settings">Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</button>' +
+          '<button class="btn" type="button" id="save-settings">حفظ الإعدادات</button>' +
         '</div>' +
       '</section>' +
 
       '<section class="card">' +
-        '<div class="section-title"><h2>ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ù…Ø±ÙˆØ± Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©</h2></div>' +
+        '<div class="section-title"><h2>تغيير كلمة مرور الإدارة</h2></div>' +
         '<div class="form-grid" style="grid-template-columns:1fr">' +
-          '<div class="field"><label>ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠØ©</label><input type="password" id="pw-current" autocomplete="current-password"></div>' +
-          '<div class="field"><label>ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="8 Ø£Ø­Ø±Ù Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„"></div>' +
-          '<div class="field"><label>ØªØ£ÙƒÙŠØ¯ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©</label><input type="password" id="pw-confirm" autocomplete="new-password"></div>' +
+          '<div class="field"><label>كلمة المرور الحالية</label><input type="password" id="pw-current" autocomplete="current-password"></div>' +
+          '<div class="field"><label>كلمة المرور الجديدة</label><input type="password" id="pw-new" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>' +
+          '<div class="field"><label>تأكيد كلمة المرور الجديدة</label><input type="password" id="pw-confirm" autocomplete="new-password"></div>' +
         '</div>' +
         '<div class="modal-actions" style="border-top:0;padding-top:10px">' +
-          '<button class="btn" type="button" id="change-password">ØªØ­Ø¯ÙŠØ« ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±</button>' +
+          '<button class="btn" type="button" id="change-password">تحديث كلمة المرور</button>' +
         '</div>' +
       '</section>' +
 
       '<section class="card">' +
-        '<div class="section-title"><h2>Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù… ÙˆØ§Ù„Ø£Ù…Ø§Ù†</h2></div>' +
-        '<div class="stat-row"><span>Ø±Ø§Ø¨Ø· Ù„ÙˆØ­Ø© Ø§Ù„ØªØ­ÙƒÙ…</span><b class="mono tiny">/admin.html</b></div>' +
-        '<div class="stat-row"><span>Ù…Ø¯Ø© Ø§Ù„Ø¬Ù„Ø³Ø©</span><b>7 Ø£ÙŠØ§Ù…</b></div>' +
-        '<div class="stat-row"><span>Ø§Ù„Ø­Ù…Ø§ÙŠØ© Ù…Ù† Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø§Øª</span><b>5 Ù…Ø­Ø§ÙˆÙ„Ø§Øª / 15 Ø¯Ù‚ÙŠÙ‚Ø©</b></div>' +
-        '<div class="stat-row"><span>Ø¸Ù‡ÙˆØ± Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ù„Ù„Ø¹Ù…Ù„Ø§Ø¡</span><b>Ù…Ø®ÙÙŠ ØªÙ…Ø§Ù…Ù‹Ø§</b></div>' +
-        '<div class="stat-row"><span>Ø§Ù„ØªØªØ¨Ø¹ Ø§Ù„Ù†Ø´Ø·</span><b>D1 + Meta + TikTok Pixel</b></div>' +
+        '<div class="section-title"><h2>معلومات النظام والأمان</h2></div>' +
+        '<div class="stat-row"><span>رابط لوحة التحكم</span><b class="mono tiny">/admin.html</b></div>' +
+        '<div class="stat-row"><span>مدة الجلسة</span><b>7 أيام</b></div>' +
+        '<div class="stat-row"><span>الحماية من المحاولات</span><b>5 محاولات / 15 دقيقة</b></div>' +
+        '<div class="stat-row"><span>ظهور المخزون للعملاء</span><b>مخفي تمامًا</b></div>' +
+        '<div class="stat-row"><span>التتبع النشط</span><b>D1 + Meta + TikTok Pixel</b></div>' +
       '</section>' +
     '</div>' +
     '<div class="page-actions" style="margin-top:16px">' +
       '<div class="spacer"></div>' +
-      '<button class="btn" type="button" id="save-settings-bottom">Ø­ÙØ¸ ÙƒÙ„ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª</button>' +
+      '<button class="btn" type="button" id="save-settings-bottom">حفظ كل الإعدادات</button>' +
     '</div>';
 
   const collect = () => {
@@ -2249,11 +2249,11 @@ async function renderSettings() {
 
   const save = async (button) => {
     const original = button.textContent;
-    button.disabled = true; button.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„Ø­ÙØ¸â€¦';
+    button.disabled = true; button.textContent = 'جاري الحفظ…';
     try {
       await api('/api/admin/settings', { method: 'PUT', body: JSON.stringify(collect()) });
       state.settings = Object.assign({}, state.settings, collect());
-      toast('ØªÙ… Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØªØ·Ø¨ÙŠÙ‚Ù‡Ø§ Ø¹Ù„Ù‰ Ø§Ù„Ù…ØªØ¬Ø±.');
+      toast('تم حفظ الإعدادات وتطبيقها على المتجر.');
     } catch (err) { toast(err.message, 'error'); }
     finally { button.disabled = false; button.textContent = original; }
   };
@@ -2266,20 +2266,20 @@ async function renderSettings() {
     const current = $('#pw-current').value;
     const next = $('#pw-new').value;
     const confirmValue = $('#pw-confirm').value;
-    if (!current) { toast('Ø£Ø¯Ø®Ù„ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠØ©.', 'error'); return; }
-    if (next.length < 8) { toast('ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø© ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† 8 Ø£Ø­Ø±Ù Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„.', 'error'); return; }
-    if (next !== confirmValue) { toast('ØªØ£ÙƒÙŠØ¯ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± Ù…Ø·Ø§Ø¨Ù‚.', 'error'); return; }
-    const btn = $('#change-password'); btn.disabled = true; btn.textContent = 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØºÙŠÙŠØ±â€¦';
+    if (!current) { toast('أدخل كلمة المرور الحالية.', 'error'); return; }
+    if (next.length < 8) { toast('كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.', 'error'); return; }
+    if (next !== confirmValue) { toast('تأكيد كلمة المرور غير مطابق.', 'error'); return; }
+    const btn = $('#change-password'); btn.disabled = true; btn.textContent = 'جاري التغيير…';
     try {
       await api('/api/admin/password', { method: 'POST', body: JSON.stringify({ currentPassword: current, newPassword: next }) });
       $('#pw-current').value = ''; $('#pw-new').value = ''; $('#pw-confirm').value = '';
-      toast('ØªÙ… ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø¨Ù†Ø¬Ø§Ø­.');
+      toast('تم تغيير كلمة المرور بنجاح.');
     } catch (err) { toast(err.message, 'error'); }
-    finally { btn.disabled = false; btn.textContent = 'ØªØ­Ø¯ÙŠØ« ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±'; }
+    finally { btn.disabled = false; btn.textContent = 'تحديث كلمة المرور'; }
   });
 }
 
-/* ---------- Ø§Ù„ØªØ´ØºÙŠÙ„ ---------- */
+/* ---------- التشغيل ---------- */
 (async function boot() {
   try {
     const res = await fetch('/api/admin/session', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
@@ -2291,7 +2291,7 @@ async function renderSettings() {
       showLogin();
     }
   } catch (err) {
-    showLogin('ØªØ¹Ø°Ø± Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ø§Ù„Ø³ÙŠØ±ÙØ±. ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø§ØªØµØ§Ù„ ÙˆØ­Ø§ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰.');
+    showLogin('تعذر الاتصال بالسيرفر. تحقق من الاتصال وحاول مرة أخرى.');
   }
 })();
 </script>
