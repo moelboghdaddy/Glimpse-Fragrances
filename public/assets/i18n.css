@@ -130,7 +130,7 @@ html[lang="ar"] [style*="sans-serif"]{ font-family:'Manrope','Cairo',sans-serif 
 
 /* --- Store navbar / cart RTL --- */
 html[dir="rtl"] .cart-panel{ right:auto; left:0; }
-html[dir="rtl"] .cart-badge{ right:auto; left:-6px; }
+html[dir="rtl"] .cart-badge{ right:auto !important; left:-6px !important; }
 html[dir="rtl"] .cart-item{ padding-right:0; padding-left:18px; }
 html[dir="rtl"] .cart-remove{ right:auto; left:0; }
 html[dir="rtl"] .est-stamp{ margin-left:0; margin-right:10px; }
@@ -144,7 +144,7 @@ html[dir="rtl"] .nav-links a:hover,html[dir="rtl"] .nav-cta:hover{ color:inherit
   .lang-btn{ height:34px; min-width:34px; padding:0 8px; }
   .lang-btn .lang-long{ display:none; }
   .lang-btn .lang-short{ display:inline; }
-  html[dir="rtl"] .cart-panel{ right:auto; left:-60px; }
+  html[dir="rtl"] .cart-panel{ left:12px; right:12px; margin-left:12px; margin-right:auto; }
   html[dir="rtl"] .cart-badge{ left:-4px !important; right:auto !important; }
   html[dir="rtl"] .login-card > .lang-btn{ top:14px; left:14px; }
 }

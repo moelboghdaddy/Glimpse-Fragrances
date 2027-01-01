@@ -9,7 +9,8 @@
 (function () {
   'use strict';
 
-  var LANG_KEY = 'glimpse_lang';
+  var IS_ADMIN = /admin\.html(?:[?#]|$)/.test(location.pathname);
+  var LANG_KEY = IS_ADMIN ? 'glimpse_admin_lang' : 'glimpse_lang';
   var DICT = {
     /* ---------- Shared / nav ---------- */
     'Home': 'الرئيسية',
@@ -460,6 +461,20 @@
   /* Fix a typo-safe alias */
   DICT['Orders'] = 'الطلبات';
 
+  /* New cart / free-shipping / trust-bar phrases */
+  DICT['Free shipping on 2+ bottles'] = 'شحن مجاني على 2+ زجاجة';
+  DICT['Free Shipping on 2+ bottles'] = 'شحن مجاني على 2+ زجاجة';
+  DICT['100 EGP flat shipping · Free on 2+ bottles'] = '100 ج.م شحن ثابت · مجاني عند 2+ زجاجة';
+  DICT['3-Day return · 14-day exchange'] = 'استرجاع خلال 3 أيام · استبدال خلال 14 يومًا';
+  DICT['COD & InstaPay across Egypt'] = 'الدفع عند الاستلام وإنستا باي في كل مصر';
+  DICT['Free shipping on'] = 'شحن مجاني على';
+  DICT['Free Shipping'] = 'شحن مجاني';
+  DICT['on 2+ bottles'] = 'على 2+ زجاجة';
+  DICT['3-Day'] = '3 أيام';
+  DICT['return · 14-day exchange'] = 'استرجاع · استبدال خلال 14 يومًا';
+  DICT['Verified Feedback'] = 'آراء موثّقة';
+  DICT['Verified Customer'] = 'عميل موثّق';
+
   /* Long-form paragraph translations (whitespace-normalized keys) */
   DICT['Glimpse was founded in 2025 to bring Egyptian customers an international, luxurious fragrance experience — premium, high-concentration Eau de Parfums made with the highest-quality oils sourced in the Middle East, blended by professional perfumers using English alcohol at precisely the right percentages. The result is the best experience we can offer, at prices that make sense.'] = 'تأسست Glimpse عام 2025 لتقدّم للعملاء في مصر تجربة عطرية عالمية فاخرة — أو دو بارفان عالي التركيز مصنوع من أجود الزيوت المستخلصة من الشرق الأوسط، وممزوجة بواسطة خبراء عطورين باستخدام كحول إنجليزي بنسب مدروسة بدقة. النتيجة هي أفضل تجربة نستطيع تقديمها بأسعار منطقية.';
   DICT['Our customers are special as our products, so anyone can refund the order after 3 days of receiving the order and get the perfume’s value back, or exchange it within 14 days and pay for the shipping only.'] = 'عملاؤنا مميزون مثل منتجاتنا، لذا يمكن لأي شخص استرجاع الطلب بعد 3 أيام من استلامه والحصول على قيمة العطر، أو استبداله خلال 14 يومًا مع دفع رسوم الشحن فقط.';
@@ -476,48 +491,384 @@
     [' and our own wear testing.', ' واختباراتنا الخاصة.']
   ];
 
+
+  /* Admin is natively Arabic (RTL); reverse map switches it to English without
+     changing the RTL layout. */
+  var ADMIN_REV = {
+    'لوحة إدارة المتجر': 'Store admin',
+    'مرحبًا بعودتك': 'Welcome back',
+    'سجّل الدخول لإدارة المنتجات، الطلبات، المخزون، أكواد الخصم، وتحليلات الموقع بالكامل.': 'Sign in to manage products, orders, stock, discount codes and full website analytics.',
+    'كلمة مرور الإدارة': 'Admin password',
+    'أدخل كلمة المرور': 'Enter your password',
+    'تسجيل الدخول': 'Sign in',
+    'تسجيل الخروج': 'Sign out',
+    '⏻ تسجيل الخروج': '⏻ Sign out',
+    '↗ فتح المتجر الرئيسي': '↗ View storefront',
+    'Glimpse Parfums · للاستخدام الداخلي فقط': 'Glimpse Parfums · Internal use only',
+    'Glimpse — لوحة التحكم': 'Glimpse — Admin',
+    'إغلاق': 'Close',
+    'إلغاء': 'Cancel',
+    'حفظ': 'Save',
+    'حفظ التعديلات': 'Save changes',
+    'حفظ الإعدادات': 'Save settings',
+    'حفظ كل الإعدادات': 'Save all settings',
+    'إضافة': 'Add',
+    'تعديل': 'Edit',
+    'حذف': 'Delete',
+    'تحديث': 'Refresh',
+    'تحديث البيانات': 'Update',
+    'نسخ': 'Copy',
+    'معاينة': 'Preview',
+    'بحث': 'Search',
+    'عرض الكل': 'View all',
+    'الكل': 'All',
+    'الرئيسية': 'Dashboard',
+    'الطلبات': 'Orders',
+    'المنتجات': 'Products',
+    'المخزون': 'Inventory',
+    'أكواد الخصم': 'Discounts',
+    'العملاء': 'Customers',
+    'تحليلات الموقع': 'Analytics',
+    'تحليلات الموقع الشاملة': 'Full site analytics',
+    'إعدادات المتجر': 'Store settings',
+    'لوحة التحكم': 'Dashboard',
+    'الإدارة': 'Manage',
+    'الإعدادات': 'Settings',
+    'القائمة': 'Menu',
+    'ملخص سريع لأداء المتجر والمبيعات': 'Quick overview of store performance and sales',
+    'متابعة كل طلبات الموقع والطلبات اليدوية وحالات الشحن': 'Track all website orders, manual orders and shipping statuses',
+    'إضافة وتعديل وترتيب ونشر عطور المتجر': 'Create, edit, reorder and publish your fragrances',
+    'إدارة الكميات المخفية — العملاء يرون فقط متوفر أو نفد': 'Manage hidden stock — customers only see in stock or out of stock',
+    'إنشاء وإدارة الكوبونات والعروض عند الدفع': 'Create and manage coupon codes and checkout offers',
+    'سجل كل عملاء المتجر وتفاصيل طلباتهم': 'Record of every customer and their order details',
+    'متابعة كل حركة وزيارة وتحويل على الموقع الرئيسي': 'Track every event, visit and conversion on the storefront',
+    'الشحن، الشحن المجاني، إنستا باي، الإعلان، والأمان': 'Shipping, free shipping, InstaPay, announcement and security',
+    'معلومات النظام والأمان': 'System and security info',
+    'بيانات المتجر والإعلان العلوي': 'Store details and top announcement',
+    'إعدادات الشحن والمخزون': 'Shipping and stock settings',
+    'الأداء والثبات والمقارنة': 'Performance, longevity and comparison',
+    'الهرم العطري والأجواء': 'Fragrance pyramid and vibe',
+    'النشر والترتيب': 'Publishing and ordering',
+    'التسعير': 'Pricing',
+    'التفاصيل': 'Details',
+    'الاستخدام': 'Usage',
+    'إجراءات': 'Actions',
+    'إجراءات إضافية': 'More actions',
+    'إجراءات سريعة': 'Quick actions',
+    'الأولى هي الرئيسية': 'First image is the main image',
+    'الترتيب': 'Order',
+    'الحالة': 'Status',
+    'الاسم': 'Name',
+    'الاسم ثلاثي': 'Full name',
+    'التاريخ': 'Date',
+    'الوقت': 'Time',
+    'اليوم': 'Today',
+    'أول طلب': 'First order',
+    'آخر طلب': 'Last order',
+    'الموبايل': 'Mobile',
+    'الهاتف': 'Phone',
+    'رقم آخر': 'Alternative number',
+    'العنوان': 'Address',
+    'الشارع، العمارة، الدور، المنطقة، المحافظة': 'Street, building, floor, area, city',
+    'المدينة': 'City',
+    'الدفع': 'Payment',
+    'طريقة الدفع': 'Payment method',
+    'الشحن': 'Shipping',
+    'شحن مجاني': 'Free shipping',
+    'المجموع الفرعي': 'Subtotal',
+    'الخصم': 'Discount',
+    'الإجمالي': 'Total',
+    'السعر': 'Price',
+    'السعر القديم': 'Old price',
+    'القيمة': 'Value',
+    'الكود': 'Code',
+    'المعرف': 'ID',
+    'الطلب': 'Order',
+    'رقم الطلب': 'Order number',
+    'العطر': 'Fragrance',
+    'المنتج': 'Product',
+    'العميل': 'Customer',
+    'المباع': 'Sold',
+    'المتبقي': 'Remaining',
+    'باقي': 'Left',
+    'نفد': 'Out of stock',
+    'متاح': 'In stock',
+    'جديد': 'New',
+    'نشط': 'Active',
+    'مؤكد': 'Confirmed',
+    'تم الشحن': 'Shipped',
+    'تم التسليم': 'Delivered',
+    'مكتمل الاستخدام': 'Used up',
+    'ملغي': 'Cancelled',
+    'مسودة': 'Draft',
+    'مؤرشف': 'Archived',
+    'متوقف': 'Paused',
+    'شغّال': 'Active',
+    'مخفي تمامًا': 'Completely hidden',
+    'مخفي عن العملاء': 'Hidden from customers',
+    'منتهي': 'Expired',
+    'بدون انتهاء': 'No expiry',
+    'لا يوجد': 'None',
+    'غير معروف': 'Unknown',
+    'غير مصرح': 'Unauthorized',
+    'موبايل': 'Mobile',
+    'تابلت': 'Tablet',
+    'كمبيوتر': 'Desktop',
+    'زيارة صفحة': 'Page view',
+    'مشاهدة عطر': 'Product view',
+    'إضافة للسلة': 'Add to cart',
+    'ضغط Upsell بالسلة': 'Cart upsell click',
+    'بدء الدفع': 'Checkout started',
+    'إتمام شراء': 'Purchase',
+    'إتمام الشراء': 'Purchase',
+    'مدة البقاء': 'Dwell time',
+    'مدة الجلسة': 'Session duration',
+    'الجلسات': 'Sessions',
+    'الجلسات والمشاهدات': 'Sessions and views',
+    'المشاهدات': 'Views',
+    'مشاهدات الصفحات': 'Page views',
+    'الزوار': 'Visitors',
+    'زوار': 'Visitors',
+    'الزيارات': 'Visits',
+    'زيارات الموقع': 'Site visits',
+    'الإيرادات (ج.م)': 'Revenue (EGP)',
+    'إجمالي الإنفاق': 'Total spent',
+    'متوسط الطلب': 'Average order',
+    'عدد الطلبات': 'Number of orders',
+    'نسبة الشراء': 'Conversion rate',
+    'من الزيارة حتى الشراء': 'Visit to purchase',
+    'توزيع الجمهور': 'Audience breakdown',
+    'الجهاز والدولة': 'Device and country',
+    'أكثر الصفحات زيارة': 'Top pages',
+    'مصادر الزيارات': 'Traffic sources',
+    'حملات الإعلانات (UTM)': 'Ad campaigns (UTM)',
+    'الصفحة': 'Page',
+    'الحدث': 'Event',
+    'زجاجة مباعة': 'Bottles sold',
+    'إجمالي': 'Total',
+    'ج.م': 'EGP',
+    'صنف': 'item',
+    'طلب': 'orders',
+    'عميل': 'customers',
+    'زائر': 'visitors',
+    'متوسط': 'Average',
+    'مقارنة بآخر': 'Compared with previous',
+    'آخر': 'Last',
+    'إضافة عطر جديد': 'New product',
+    'إضافة عطر آخر': 'Add another product',
+    'إضافة طلب يدوي': 'Create manual order',
+    'طلب يدوي': 'Manual order',
+    'منتج جديد': 'New product',
+    'كود خصم جديد': 'New discount',
+    'تعديل بيانات العطر': 'Edit product',
+    'تعديل كود الخصم': 'Edit discount',
+    'إنشاء المنتج': 'Create product',
+    'إنشاء الكود': 'Create discount',
+    'إنشاء خصم': 'Create discount',
+    'حذف المنتج': 'Delete product',
+    'حذف الطلب': 'Delete order',
+    'حذف كود الخصم': 'Delete discount code',
+    'إعادة فتح الطلب': 'Reopen order',
+    'إلغاء وإرجاع المخزون': 'Cancel and restock',
+    'تعيين كرئيسية': 'Set as main',
+    'حفظ الطلب': 'Save order',
+    'تحديث كلمة المرور': 'Update password',
+    'تغيير كلمة مرور الإدارة': 'Change admin password',
+    'أدخل كلمة المرور الحالية.': 'Enter your current password.',
+    'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.': 'New password must be at least 8 characters.',
+    'تأكيد كلمة المرور غير مطابق.': 'New passwords do not match.',
+    '8 أحرف على الأقل': 'At least 8 characters',
+    'تصدير CSV': 'Export CSV',
+    'تصدير Excel (CSV)': 'Export Excel (CSV)',
+    'تحليل كامل': 'Full analytics',
+    'التحليلات التفصيلية ←': 'Detailed analytics ←',
+    '→ العودة للمنتجات': '→ Back to products',
+    '→ لوحة التحكم': '→ Dashboard',
+    'تحريك': 'Move',
+    'تحريك لأعلى': 'Move up',
+    'تحريك لأسفل': 'Move down',
+    'نص شارة المقارنة': 'Comparison badge text',
+    'ترتيب العرض': 'Sort order',
+    'اسم العطر': 'Product name',
+    'اسم المنتج مطلوب.': 'Product name is required.',
+    'سطر الحجم والتركيز': 'Size and concentration line',
+    'مستوحى من': 'Inspired by',
+    'السعر يجب أن يكون أكبر من 0.': 'Price must be greater than 0.',
+    'القيمة يجب أن تكون أكبر من 0.': 'Value must be greater than 0.',
+    'النسبة لا يمكن أن تزيد عن 100%.': 'Percentage cannot exceed 100.',
+    'نسبة (1–100) أو مبلغ بالجنيه.': 'Percentage (1–100) or amount in EGP.',
+    'افصل النوتات بفاصلة (,)': 'Separate notes with a comma (,)',
+    'افصل بين الفقرات بسطر فارغ.': 'Separate paragraphs with a blank line.',
+    'افصل بين القيم بفاصلة (,)': 'Separate values with a comma (,)',
+    'رابط صورة مباشر أو assets/file.webp': 'Direct image URL or assets/file.webp',
+    'اختر صور من جهازك': 'Choose images from your device',
+    'يُولّد تلقائيًا من الاسم': 'Auto-generated from the name',
+    'يظهر فورًا كشريط علوي أنيق في الصفحة الرئيسية عند كتابة نص فيه.': 'Appears immediately as an elegant top bar on the homepage when filled in.',
+    'اتركه فارغًا لإخفاء الشريط، أو اكتب مثلًا: Free Shipping on 2+ Bottles': 'Leave empty to hide the bar, or e.g. Free Shipping on 2+ Bottles',
+    'شريط الإعلان العلوي بالموقع (اختياري)': 'Top announcement bar (optional)',
+    'أضف UTM لروابط الإعلانات (مثل utm_source=meta) لمتابعة كل حملة هنا.': 'Add UTM to ad links (e.g. utm_source=meta) to track each campaign here.',
+    'أي تعديل هنا يتطبق تلقائيًا على السلة، صفحة الدفع، وحساب السيرفر بدون أي تعديل في الكود.': 'Changes here apply automatically to the cart, checkout and server without code edits.',
+    'الأرقام دي سرية تمامًا ومبتظهرش للعملاء — العميل بيشوف بس هل العطر متوفر ولا Out of Stock. زود «حد المخزون» لما تنزل دفعة جديدة.': 'These numbers are strictly internal and never shown to customers — they only see in stock or Out of Stock. Raise the stock limit when a new batch arrives.',
+    'الشحن المجاني يُطبق أوتوماتيك عند قطعتين فأكتر (والمخزون يُخصم تلقائيًا).': 'Free shipping applies automatically on 2+ items (and stock is deducted automatically).',
+    '0 = بدون حد أقصى.': '0 = unlimited.',
+    'تأكيد عبر واتساب': 'WhatsApp confirmation',
+    'ملاحظات الشحن أو المتابعة مع العميل…': 'Shipping notes or customer follow-up…',
+    'أوردر من رسائل إنستجرام / واتساب…': 'Order from Instagram / WhatsApp messages…',
+    'ابحث برقم الطلب أو الاسم أو الموبايل…': 'Search order number, name or phone…',
+    'ابحث باسم العطر أو المستوحى منه…': 'Search products…',
+    'ابحث بالاسم أو رقم الموبايل…': 'Search name or phone…',
+    'إلغاء الطلب وإرجاع القطع إلى المخزون؟': 'Cancel this order and return its items to stock?',
+    'حذف هذا الطلب نهائيًا؟ سيتم إرجاع المخزون إذا لم يكن ملغيًا.': 'Delete this order permanently? Stock will be returned if it was not cancelled.',
+    'يرجى إدخال اسم العميل ورقم الموبايل والعنوان.': 'Please enter the customer name, mobile number and address.',
+    'يرجى إدخال كود الخصم.': 'Discount code is required.',
+    'انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.': 'Your session expired. Please sign in again.',
+    'تعذر الاتصال بالسيرفر. تحقق من الاتصال وحاول مرة أخرى.': 'Could not reach the server. Check your connection.',
+    'تعذر النسخ.': 'Could not copy.',
+    'تعذر قراءة الصورة.': 'Could not read that image.',
+    'فشل رفع الصورة': 'Upload failed',
+    'تم تسجيل الطلب وخصم المخزون بنجاح.': 'Order created and stock deducted.',
+    'تم إلغاء الطلب وإرجاع المخزون.': 'Order cancelled — stock returned.',
+    'تم تحديث الطلب بنجاح.': 'Order updated.',
+    'تم حذف الطلب.': 'Order deleted.',
+    'تم تحديث المخزون بنجاح.': 'Stock updated.',
+    'تم إنشاء المنتج بنجاح.': 'Product created.',
+    'تم حفظ تعديلات المنتج.': 'Product saved.',
+    'تم حذف المنتج.': 'Product deleted.',
+    'تمت أرشفة المنتج.': 'Product archived.',
+    'تمت استعادة المنتج.': 'Product restored.',
+    'المنتج غير موجود.': 'Product not found.',
+    'تم إنشاء كود الخصم.': 'Discount created.',
+    'تم تفعيل الكود.': 'Discount activated.',
+    'تم إيقاف الكود.': 'Discount paused.',
+    'تم حذف كود الخصم.': 'Discount deleted.',
+    'تم تغيير كلمة المرور بنجاح.': 'Password changed.',
+    'كلمة المرور غير صحيحة.': 'Sign in failed.',
+    'تم حفظ الإعدادات وتطبيقها على المتجر.': 'Settings saved and applied to the store.',
+    'تم نسخ الرقم.': 'Phone number copied.',
+    'تم تصدير المنتجات.': 'Products exported.',
+    'تم تصدير قائمة العملاء.': 'Customers exported.',
+    'تم تصدير ملف الطلبات بنجاح.': 'Orders exported.',
+    'لا توجد أكواد خصم بعد. أنشئ أول كود خصم الآن.': 'No discounts yet. Create your first discount now.',
+    'لا توجد بيانات دفع بعد.': 'No payment data yet.',
+    'لا توجد بيانات دول بعد.': 'No country data yet.',
+    'لا توجد بيانات عطور بعد في هذه الفترة.': 'No product data for this period.',
+    'لا توجد بيانات في هذه الفترة بعد.': 'No data for this period yet.',
+    'لا توجد زيارات صفحات بعد.': 'No page views yet.',
+    'لا توجد صور بعد.': 'No images yet.',
+    'لا توجد طلبات بعد.': 'No orders yet.',
+    'لا توجد طلبات حتى الآن.': 'No orders yet.',
+    'لا توجد طلبات مطابقة لهذا الفلتر.': 'No orders match this filter.',
+    'لا توجد مبيعات في هذه الفترة بعد.': 'No sales in this period yet.',
+    'لا توجد مصادر مسجلة بعد.': 'No sources recorded yet.',
+    'لا توجد منتجات مسجلة.': 'No products recorded.',
+    'لا توجد منتجات مطابقة.': 'No matching products.',
+    'لا يوجد عملاء بعد.': 'No customers yet.',
+    'لا يوجد نشاط مسجل حتى الآن.': 'No activity recorded yet.',
+    'المخزون مستقر تمامًا حاليًا.': 'Stock is perfectly stable right now.',
+    'حدث خطأ غير متوقع.': 'Something went wrong.',
+    'فشل الطلب (': 'Request failed (',
+    'جاري تحميل لوحة التحكم…': 'Loading dashboard…',
+    'جاري تحميل الطلبات…': 'Loading orders…',
+    'جاري تحميل المنتجات…': 'Loading products…',
+    'جاري تحميل بيانات المنتج…': 'Loading product…',
+    'جاري تحميل المخزون…': 'Loading inventory…',
+    'جاري تحميل أكواد الخصم…': 'Loading discounts…',
+    'جاري تحميل بيانات العملاء…': 'Loading customers…',
+    'جاري تحليل بيانات الموقع…': 'Loading analytics…',
+    'جاري تحميل الإعدادات…': 'Loading settings…',
+    'جاري تحميل تفاصيل الطلب…': 'Loading order…',
+    'جاري الدخول…': 'Signing in…',
+    'جاري الحفظ…': 'Saving…',
+    'جاري التغيير…': 'Changing…',
+    'جاري ضغط ورفع': 'Compressing & uploading',
+    'جاري التحميل…': 'Loading…',
+    'جاري…': 'Working…',
+    '24 ساعة': '24 hours',
+    '7 أيام': '7 days',
+    '30 يوم': '30 days',
+    '90 يوم': '90 days',
+    'سنة': '12 months',
+    '0 ث': '0 sec',
+    'ث': 's',
+    'د': 'm',
+    '5 محاولات / 15 دقيقة': '5 attempts / 15 minutes',
+    'الحماية من المحاولات': 'Brute-force protection',
+    'التتبع النشط': 'Active tracking',
+    'ظهور المخزون للعملاء': 'Customer stock visibility',
+    '+ طلب يدوي': '+ Manual order',
+    '+ منتج جديد': '+ New product',
+  };
+  var ADMIN_PREFIX_RULES = [
+    ['فشل الطلب (', 'Request failed (']
+  ];
+  var REV = {};
+  Object.keys(DICT).forEach(function (en) {
+    var ar = DICT[en];
+    if (ar && !REV[ar]) REV[ar] = en;
+  });
+  Object.keys(ADMIN_REV).forEach(function (ar) { REV[ar] = ADMIN_REV[ar]; });
+
   var origText = new WeakMap();
   var origAttr = new WeakMap();
   var lang = 'en';
   var applying = false;
 
   function getStored() {
-    try { return localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; }
+    try {
+      var v = localStorage.getItem(LANG_KEY);
+      if (IS_ADMIN) return v === 'en' ? 'en' : 'ar';
+      return v === 'ar' ? 'ar' : 'en';
+    } catch (e) { return IS_ADMIN ? 'ar' : 'en'; }
   }
   function setStored(v) {
     try { localStorage.setItem(LANG_KEY, v); } catch (e) {}
+  }
+
+  var SRC_RE = IS_ADMIN ? /[\u0600-\u06FF]/ : /[A-Za-z]/;
+
+  function lookup(source, attr) {
+    var normalized = source.replace(/\s+/g, ' ').trim();
+    var trimmed = source.trim();
+    if (IS_ADMIN) {
+      if (lang !== 'en') return source;
+      if (REV[normalized]) return REV[normalized];
+      if (REV[trimmed]) return source.replace(trimmed, REV[trimmed]);
+      for (var a = 0; a < ADMIN_PREFIX_RULES.length; a++) {
+        if (normalized.indexOf(ADMIN_PREFIX_RULES[a][0]) === 0) {
+          return source.replace(ADMIN_PREFIX_RULES[a][0], ADMIN_PREFIX_RULES[a][1]);
+        }
+      }
+      return source;
+    }
+    if (lang !== 'ar') return source;
+    var map = attr ? null : DICT;
+    if (map && map[normalized]) return map[normalized];
+    if (DICT[trimmed]) return source.replace(trimmed, DICT[trimmed]);
+    if (attr) return source;
+    var base = source;
+    for (var s = 0; s < SUFFIX_RULES.length; s++) {
+      if (normalized.slice(-SUFFIX_RULES[s][0].length) === SUFFIX_RULES[s][0]) {
+        base = base.slice(0, -SUFFIX_RULES[s][0].length) + SUFFIX_RULES[s][1];
+      }
+    }
+    for (var p = 0; p < PREFIX_RULES.length; p++) {
+      if (normalized.indexOf(PREFIX_RULES[p][0]) === 0) {
+        return base.replace(PREFIX_RULES[p][0], PREFIX_RULES[p][1]);
+      }
+    }
+    return source;
   }
 
   function translateTextNode(node) {
     var cur = node.nodeValue;
     if (!cur) return;
     var rec = origText.get(node);
-    if (!rec && !/[A-Za-z]/.test(cur)) return;
+    if (!rec && !SRC_RE.test(cur)) return;
     if (!rec || cur !== rec.applied) {
       rec = { source: cur, applied: cur };
       origText.set(node, rec);
     }
-    var next = rec.source;
-    if (lang === 'ar') {
-      var normalized = rec.source.replace(/\s+/g, ' ').trim();
-      var trimmed = rec.source.trim();
-      if (DICT[normalized]) next = DICT[normalized];
-      else if (DICT[trimmed]) next = rec.source.replace(trimmed, DICT[trimmed]);
-      else {
-        var base = rec.source;
-        for (var s = 0; s < SUFFIX_RULES.length; s++) {
-          if (normalized.slice(-SUFFIX_RULES[s][0].length) === SUFFIX_RULES[s][0]) {
-            base = base.slice(0, -SUFFIX_RULES[s][0].length) + SUFFIX_RULES[s][1];
-          }
-        }
-        for (var p = 0; p < PREFIX_RULES.length; p++) {
-          if (normalized.indexOf(PREFIX_RULES[p][0]) === 0) {
-            next = base.replace(PREFIX_RULES[p][0], PREFIX_RULES[p][1]);
-            break;
-          }
-        }
-      }
-    }
+    var next = lookup(rec.source, false);
     if (next !== cur) {
       rec.applied = next;
       node.nodeValue = next;
@@ -528,19 +879,14 @@
     var cur = el.getAttribute(attr);
     if (!cur) return;
     var map = origAttr.get(el);
-    if (!map && !/[A-Za-z]/.test(cur)) return;
+    if (!map && !SRC_RE.test(cur)) return;
     if (!map) { map = {}; origAttr.set(el, map); }
     var rec = map[attr];
     if (!rec || cur !== rec.applied) {
       rec = { source: cur, applied: cur };
       map[attr] = rec;
     }
-    var next = rec.source;
-    if (lang === 'ar') {
-      var normalized = rec.source.replace(/\s+/g, ' ').trim();
-      if (DICT[normalized]) next = DICT[normalized];
-      else if (DICT[rec.source.trim()]) next = rec.source.replace(rec.source.trim(), DICT[rec.source.trim()]);
-    }
+    var next = lookup(rec.source, true);
     if (next !== cur) {
       rec.applied = next;
       el.setAttribute(attr, next);
@@ -579,7 +925,9 @@
     try {
       walk(document.documentElement);
       var title = document.title.trim();
-      if (lang === 'ar') {
+      if (IS_ADMIN) {
+        document.title = lang === 'en' ? (REV[origTitle] || origTitle) : origTitle;
+      } else if (lang === 'ar') {
         if (DICT[title]) {
           origTitle = title;
           document.title = DICT[title];
@@ -650,7 +998,8 @@
     lang = nextLang === 'ar' ? 'ar' : 'en';
     setStored(lang);
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    // Admin layout is natively RTL in both languages; only the store flips dir.
+    document.documentElement.dir = (IS_ADMIN || lang === 'ar') ? 'rtl' : 'ltr';
     ensureButton();
     translateAll();
   }
@@ -658,8 +1007,9 @@
   function toggle() { apply(lang === 'ar' ? 'en' : 'ar'); }
 
   function translated(str) {
-    if (lang !== 'ar') return str;
     var s = String(str == null ? '' : str).trim();
+    if (IS_ADMIN) return lang === 'en' ? (REV[s] || String(str)) : String(str);
+    if (lang !== 'ar') return String(str);
     return DICT[s] || String(str);
   }
 
