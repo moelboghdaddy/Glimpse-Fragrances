@@ -1,0 +1,174 @@
+/* =========================================================================
+   Glimpse Arabic (RTL) layer
+   Arabic glyphs are mapped onto the exact same font roles used in English:
+     Manrope (body sans)          -> Cairo
+     Fraunces / Playfair (serif)  -> Amiri
+     Caveat (handwritten accent)  -> Aref Ruqaa
+   Unicode-range aliasing means existing font CSS needs no changes and the
+   English/Arabic typographic identity stays identical on every page.
+   ========================================================================= */
+
+/* --- Arabic glyph faces aliased to the English font families --- */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/cairo-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-400-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-700-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-400-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-700-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/arefruqaa-400-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/assets/fonts/arefruqaa-700-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Didot';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-400-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: 'Bodoni MT';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/assets/fonts/amiri-400-ar.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* --- Language toggle button (matches the monochrome luxury style) --- */
+.lang-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; height:36px; min-width:42px; padding:0 11px;
+  border:1px solid rgba(255,255,255,.32); border-radius:2px;
+  background:transparent; color:var(--ivory,#F5F5F3);
+  font-family:inherit; font-size:11px; font-weight:700; line-height:1;
+  letter-spacing:.04em; white-space:nowrap; flex:0 0 auto; cursor:pointer;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.lang-btn:hover,.lang-btn:focus-visible{ background:#fff; color:#050505; border-color:#fff; outline:none; }
+.lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:13px; font-weight:700; }
+.lang-btn .lang-short{ display:none; }
+html[lang="ar"] .lang-btn .lang-long{ display:none; }
+html[lang="ar"] .lang-btn .lang-short{ display:inline; }
+html[lang="ar"] .lang-btn{ font-family:'Manrope','Cairo',sans-serif; }
+
+/* Admin login screen: keep the toggle out of the form flow */
+.login-card{ position:relative; }
+.login .login-card > .lang-btn,
+.login-card > .lang-btn{
+  position:absolute; top:16px; right:16px;
+  width:auto; height:34px; min-width:42px; margin:0; padding:0 11px;
+  background:transparent; color:var(--ivory,#F5F5F3);
+  border:1px solid rgba(255,255,255,.32); border-radius:2px;
+  font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:none;
+  line-height:1;
+}
+.login .login-card > .lang-btn:hover,.login-card > .lang-btn:hover{
+  background:#fff; color:#050505; border-color:#fff;
+}
+html[dir="rtl"] .login-card > .lang-btn{ right:auto; left:16px; }
+
+/* --- Arabic typography adjustments --- */
+html[lang="ar"] *{ letter-spacing:normal !important; }
+html[lang="ar"] body{ line-height:1.7; }
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{ line-height:1.25 !important; }
+html[lang="ar"] [style*="font-family: serif"],
+html[lang="ar"] [style*="font-family: Didot"],
+html[lang="ar"] [style*="font-family:'Didot'"],
+html[lang="ar"] [style*="font-family:'Playfair"],
+html[lang="ar"] [style*="font-family:'Fraunces'"]{
+  font-family:'Fraunces','Amiri',serif !important;
+}
+html[lang="ar"] [style*="sans-serif"]{ font-family:'Manrope','Cairo',sans-serif !important; }
+
+/* --- Store navbar / cart RTL --- */
+html[dir="rtl"] .cart-panel{ right:auto; left:0; }
+html[dir="rtl"] .cart-badge{ right:auto; left:-6px; }
+html[dir="rtl"] .cart-item{ padding-right:0; padding-left:18px; }
+html[dir="rtl"] .cart-remove{ right:auto; left:0; }
+html[dir="rtl"] .est-stamp{ margin-left:0; margin-right:10px; }
+html[dir="rtl"] .gallery-arrow.prev{ left:auto; right:16px; }
+html[dir="rtl"] .gallery-arrow.next{ right:auto; left:16px; }
+html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{ text-align:right; }
+html[dir="rtl"] .nav-links a:hover,html[dir="rtl"] .nav-cta:hover{ color:inherit; }
+
+@media (max-width:860px){
+  .nav-actions{ gap:12px; }
+  .lang-btn{ height:34px; min-width:34px; padding:0 8px; }
+  .lang-btn .lang-long{ display:none; }
+  .lang-btn .lang-short{ display:inline; }
+  html[dir="rtl"] .cart-panel{ right:auto; left:-60px; }
+  html[dir="rtl"] .cart-badge{ left:-4px !important; right:auto !important; }
+  html[dir="rtl"] .login-card > .lang-btn{ top:14px; left:14px; }
+}
+
+@media (max-width:420px){
+  .nav-actions{ gap:8px; }
+  .nav-cta{ padding:7px 9px !important; }
+}
+
+/* --- Admin shell RTL --- */
+html[dir="rtl"] .sidebar{
+  inset:0 0 0 auto;
+  border-right:0; border-left:1px solid var(--line-soft);
+}
+html[dir="rtl"] .main{ margin-left:0; margin-right:var(--sidebar); }
+html[dir="rtl"] .nav-item .count{ margin-left:0; margin-right:auto; }
+html[dir="rtl"] .side-foot a,html[dir="rtl"] .side-foot button{ text-align:right; }
+html[dir="rtl"] .top-actions{ margin-left:0; margin-right:auto; }
+html[dir="rtl"] .right{ text-align:left; }
+@media (max-width:860px){
+  html[dir="rtl"] .sidebar{ transform:translateX(100%); }
+  html[dir="rtl"] body.side-open .sidebar{ transform:none; }
+  html[dir="rtl"] .main{ margin-right:0; }
+}
+@media (max-width:560px){
+  html[dir="rtl"] .topbar{ padding:14px 12px; gap:10px; }
+}
