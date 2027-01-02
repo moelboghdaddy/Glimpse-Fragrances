@@ -86,13 +86,17 @@
 .lang-btn{
   display:inline-flex; align-items:center; justify-content:center;
   gap:6px; height:36px; min-width:42px; padding:0 11px;
-  border:1px solid rgba(255,255,255,.32); border-radius:2px;
-  background:transparent; color:var(--ivory,#F5F5F3);
+  border:1px solid #1A1A1A; border-radius:2px;
+  background:#1A1A1A; color:#FFFFFF;
   font-family:inherit; font-size:11px; font-weight:700; line-height:1;
   letter-spacing:.04em; white-space:nowrap; flex:0 0 auto; cursor:pointer;
   transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
-.lang-btn:hover,.lang-btn:focus-visible{ background:#fff; color:#050505; border-color:#fff; outline:none; }
+.lang-btn:hover,.lang-btn:focus-visible{ background:#000000; color:#FFFFFF; border-color:#000000; outline:none; }
+/* Admin surfaces are near-black: outline the dark button so its shape stays clear */
+body.login .lang-btn,.topbar .lang-btn{ border-color:rgba(255,255,255,.45); }
+body.login .lang-btn:hover,.topbar .lang-btn:hover,
+body.login .lang-btn:focus-visible,.topbar .lang-btn:focus-visible{ border-color:#FFFFFF; }
 .lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:13px; font-weight:700; }
 .lang-btn .lang-short{ display:none; }
 html[lang="ar"] .lang-btn .lang-long{ display:none; }
@@ -105,13 +109,14 @@ html[lang="ar"] .lang-btn{ font-family:'Manrope','Cairo',sans-serif; }
 .login-card > .lang-btn{
   position:absolute; top:16px; right:16px;
   width:auto; height:34px; min-width:42px; margin:0; padding:0 11px;
-  background:transparent; color:var(--ivory,#F5F5F3);
-  border:1px solid rgba(255,255,255,.32); border-radius:2px;
+  background:#1A1A1A; color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.45); border-radius:2px;
   font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:none;
   line-height:1;
 }
-.login .login-card > .lang-btn:hover,.login-card > .lang-btn:hover{
-  background:#fff; color:#050505; border-color:#fff;
+.login .login-card > .lang-btn:hover,.login-card > .lang-btn:hover,
+.login .login-card > .lang-btn:focus-visible,.login-card > .lang-btn:focus-visible{
+  background:#000000; color:#FFFFFF; border-color:#FFFFFF;
 }
 html[dir="rtl"] .login-card > .lang-btn{ right:auto; left:16px; }
 
