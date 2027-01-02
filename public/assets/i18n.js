@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var IS_ADMIN = /admin\.html(?:[?#]|$)/.test(location.pathname);
+  var IS_ADMIN = /^\/admin(?:\.html|\/)?$/i.test(location.pathname);
   var LANG_KEY = IS_ADMIN ? 'glimpse_admin_lang' : 'glimpse_lang';
   var DICT = {
     /* ---------- Shared / nav ---------- */
