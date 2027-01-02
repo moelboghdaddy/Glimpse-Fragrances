@@ -499,6 +499,11 @@
   DICT['Good to know — the Ambroxan Effect:'] = 'من الجيد أن تعرف — تأثير الأمبروكسان:';
   DICT['Cold Fire relies heavily on ambroxan, so some people experience anosmia (nose-blindness) to it over time — meaning you might stop smelling it on yourself while others around you can still detect a strong scent trail.'] = 'يعتمد كولد فاير بشكل كبير على الأمبروكسان، لذلك قد يصاب بعض الأشخاص بـ«عمى الأنف» تجاهه مع الوقت — أي أنك قد تتوقف عن شمّه على نفسك بينما يظل من حولك يلتقطون أثرًا عطريًا قويًا.';
   DICT['Oud — the dominant character'] = 'العود — الطابع الغالب';
+  DICT['Add another'] = 'أضف منتجًا آخر';
+  DICT['Order Confirmed'] = 'تم تأكيد طلبك';
+  DICT['Transfer your order total to the account below:'] = 'حوّل إجمالي طلبك إلى الحساب أدناه:';
+  DICT['Copy'] = 'نسخ';
+  DICT['Copied'] = 'تم النسخ';
   DICT['Close cart'] = 'إغلاق السلة';
   DICT['Tap to zoom'] = 'اضغط للتكبير';
   DICT['5 out of 5 stars'] = '5 من 5 نجوم';
@@ -513,6 +518,13 @@
   ['Tropical Chill', 'Oud Al-Ameer', 'Chilled Apple', 'Bold & Sweet', 'Portofino', 'Cold Fire'].forEach(function (name) {
     DICT['Add ' + name + ' to cart'] = 'أضف ' + name + ' إلى السلة';
   });
+
+  DICT["For the first 3–5 hours it projects at a moderate, noticeable level, leaving a fresh citrus-spicy trail around you, before settling into a soft, clean skin scent built on ambroxan and black tea."] = "خلال أول 3–5 ساعات يفوح بدرجة متوسطة وملحوظة، تاركًا أثرًا منعشًا من الحمضيات والتوابل من حولك، قبل أن يستقر على رائحة بشرة ناعمة ونظيفة مبنية على الأمبروكسان والشاي الأسود.";
+  DICT["Projects at a moderate level for the first 3–5 hours, filling an airy \"scent bubble\" of mint, citrus, and blackcurrant around you."] = "يفوح بدرجة متوسطة خلال أول 3–5 ساعات، مكوّنًا «فقاعة عطرية» خفيفة من النعناع والحمضيات والكشمش الأسود من حولك.";
+  DICT["Projects at a strong level for 8–9 hours — noticeable without being overly loud, and performs especially well in warm weather."] = "يفوح بدرجة قوية لمدة 8–9 ساعات — ملحوظ من دون أن يكون صاخبًا، ويعمل بشكل مميز خاصة في الطقس الدافئ.";
+  DICT["Projects for 5–9 hours — a noticeable oud-and-fruit trail that stays present well into the wear, then settles into a warm amber-vanilla skin scent."] = "يفوح لمدة 5–9 ساعات — أثر واضح من العود والفاكهة يبقى حاضرًا معظم أيام ارتدائه، ثم يستقر على رائحة بشرة دافئة من العنبر والفانيلا.";
+  DICT["For the first 5–7 hours it projects at a moderate, noticeable level, before settling into a soft, clean skin scent built on apple, vanilla and clean woods."] = "خلال أول 5–7 ساعات يفوح بدرجة متوسطة وملحوظة، قبل أن يستقر على رائحة بشرة ناعمة ونظيفة مبنية على التفاح والفانيلا والأخشاب النظيفة.";
+  DICT["For the first 5–7 hours it projects at a moderate, noticeable level, before settling into a soft, creamy skin scent built on vanilla, praline and soft woods."] = "خلال أول 5–7 ساعات يفوح بدرجة متوسطة وملحوظة، قبل أن يستقر على رائحة بشرة ناعمة وكريمية مبنية على الفانيلا والبرالين والأخشاب الناعمة.";
 
   var SUFFIX_RULES = [
     [' and our own wear testing.', ' واختباراتنا الخاصة.']
