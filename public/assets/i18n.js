@@ -495,8 +495,84 @@
     ['Based on aggregated reviews of the original fragrance (', 'بناءً على مراجعات العطر الأصلي ('],
     ['Projects for ', 'يفوح لمدة ']
   ];
+  /* Final leftovers: split heading, Ambroxan tip, ingredient note, accessibility labels */
+  DICT['Good to know — the Ambroxan Effect:'] = 'من الجيد أن تعرف — تأثير الأمبروكسان:';
+  DICT['Cold Fire relies heavily on ambroxan, so some people experience anosmia (nose-blindness) to it over time — meaning you might stop smelling it on yourself while others around you can still detect a strong scent trail.'] = 'يعتمد كولد فاير بشكل كبير على الأمبروكسان، لذلك قد يصاب بعض الأشخاص بـ«عمى الأنف» تجاهه مع الوقت — أي أنك قد تتوقف عن شمّه على نفسك بينما يظل من حولك يلتقطون أثرًا عطريًا قويًا.';
+  DICT['Oud — the dominant character'] = 'العود — الطابع الغالب';
+  DICT['Close cart'] = 'إغلاق السلة';
+  DICT['Tap to zoom'] = 'اضغط للتكبير';
+  DICT['5 out of 5 stars'] = '5 من 5 نجوم';
+  DICT['Previous image'] = 'الصورة السابقة';
+  DICT['Next image'] = 'الصورة التالية';
+  DICT['Decrease quantity'] = 'تقليل الكمية';
+  DICT['Increase quantity'] = 'زيادة الكمية';
+  DICT['Go to image 1'] = 'الانتقال إلى الصورة 1';
+  DICT['Go to image 2'] = 'الانتقال إلى الصورة 2';
+  DICT['Go to image 3'] = 'الانتقال إلى الصورة 3';
+  DICT['Add to cart'] = 'أضف إلى السلة';
+  ['Tropical Chill', 'Oud Al-Ameer', 'Chilled Apple', 'Bold & Sweet', 'Portofino', 'Cold Fire'].forEach(function (name) {
+    DICT['Add ' + name + ' to cart'] = 'أضف ' + name + ' إلى السلة';
+  });
+
   var SUFFIX_RULES = [
     [' and our own wear testing.', ' واختباراتنا الخاصة.']
+  ];
+
+  /* Remaining storefront phrases visible in Arabic (fragments & dynamic data) */
+  DICT['FREE SHIPPING'] = 'شحن مجاني';
+  DICT['FREE shipping'] = 'شحن مجاني';
+  DICT['Street, building, floor, city, governorate...'] = 'الشارع، العمارة، الدور، المدينة، المحافظة...';
+  DICT['What our'] = 'ماذا يقول';
+  DICT['clients'] = 'عملاؤنا';
+  DICT['say.'] = 'عنّا.';
+  DICT['say'] = 'عنّا';
+  DICT['like'] = ' ';
+  DICT['Instagram'] = 'إنستابجرام';
+
+  /* Phrase-level replacements for split inline nodes and JS-generated text.
+     Perfume names and 'Eau de Parfum' are intentionally left untouched. */
+  var SUBSTRING_RULES = [
+    ['on 2+ bottles (100 EGP single bottle)', 'على 2+ زجاجة (100 ج.م للزجاجة الواحدة)'],
+    ['Free shipping on 2+ bottles', 'شحن مجاني على 2+ زجاجة'],
+    ['Free shipping applied', 'تم تطبيق الشحن المجاني'],
+    ['Free shipping 2+', 'شحن مجاني عند 2+'],
+    ['Free shipping on', 'شحن مجاني على'],
+    ['Free shipping', 'شحن مجاني'],
+    ['FREE SHIPPING', 'شحن مجاني'],
+    ['FREE shipping', 'شحن مجاني'],
+    ['more bottles', 'زجاجات إضافية'],
+    ['more bottle', 'زجاجة إضافية'],
+    ['2+ bottles', '2+ زجاجة'],
+    ['100 EGP flat shipping · Free on 2+ bottles', '100 ج.م شحن ثابت · مجاني عند 2+ زجاجة'],
+    ['100 EGP flat shipping', '100 ج.م شحن ثابت'],
+    ['EGP shipping · Free on 2+ bottles', 'ج.م شحن · مجاني عند 2+ زجاجة'],
+    ['EGP shipping at checkout', 'ج.م شحن عند إتمام الطلب'],
+    ['3-Day Return · 14-Day Exchange · 2–4 Days Delivery Across Egypt', 'استرجاع خلال 3 أيام · استبدال خلال 14 يومًا · توصيل خلال 2–4 أيام في كل مصر'],
+    ['& 14-day exchange guarantee', 'واستبدال خلال 14 يومًا بضمان'],
+    ['3-day return', 'استرجاع خلال 3 أيام'],
+    ['Cash on Delivery & InstaPay · 2–4 days delivery across Egypt', 'الدفع عند الاستلام وإنستاباي · توصيل خلال 2–4 أيام في كل مصر'],
+    ['Cash on Delivery & InstaPay', 'الدفع عند الاستلام وإنستاباي'],
+    ['Pay in cash when your order arrives — no extra fees.', 'ادفع نقدًا عند وصول طلبك — بدون رسوم إضافية.'],
+    ['We stand behind every bottle. You can return your order', 'نضمن جودة كل زجاجة. يمكنك استرجاع طلبك'],
+    ['of delivery for a full refund of the perfume’s value, or exchange it', 'من الاستلام للحصول على استرداد كامل لقيمة العطر، أو استبداله'],
+    ['(shipping fee only).', '(برسوم الشحن فقط).'],
+    ['within 3 days', 'خلال 3 أيام'],
+    ['within 14 days', 'خلال 14 يومًا'],
+    ['Simply message us on Instagram', 'ما عليك سوى مراسلتنا على إنستابجرام'],
+    ['with a photo showing the bottle has been lightly tested and remains in its original packaging.', 'بصورة تُظهر أن الزجاجة جُرّبت بشكل خفيف وما زالت في عبوتها الأصلية.'],
+    ['90%+ Smell Similarity', 'تشابه 90%+ في الرائحة'],
+    ['Longevity & Projection Similarity to the original fragrance', 'تشابه الثبات والفوحان مع العطر الأصلي'],
+    ['— the dominant character', '— الطابع الغالب'],
+    ['Perfect for special occasions', 'مثالي للمناسبات الخاصة'],
+    ['Second Phone (Optional)', 'رقم هاتف بديل (اختياري)'],
+    ['Browse perfumes', 'تصفّح العطور'],
+    ['50 ML', '50 مل'],
+    ['Unisex', 'للجنسين'],
+    ['For Him', 'للرجال'],
+    [' HRS', ' ساعات'],
+    [' EGP', ' ج.م'],
+    ['Add ', 'أضف '],
+    [' for ', ' للحصول على '],
   ];
 
 
@@ -850,8 +926,8 @@
     }
     if (lang !== 'ar') return source;
     var map = attr ? null : DICT;
-    if (map && map[normalized]) return map[normalized];
-    if (DICT[trimmed]) return source.replace(trimmed, DICT[trimmed]);
+    if (map && Object.prototype.hasOwnProperty.call(map, normalized)) return map[normalized];
+    if (Object.prototype.hasOwnProperty.call(DICT, trimmed)) return source.replace(trimmed, DICT[trimmed]);
     if (attr) return source;
     var base = source;
     for (var s = 0; s < SUFFIX_RULES.length; s++) {
@@ -861,15 +937,19 @@
     }
     for (var p = 0; p < PREFIX_RULES.length; p++) {
       if (normalized.indexOf(PREFIX_RULES[p][0]) === 0) {
-        return base.replace(PREFIX_RULES[p][0], PREFIX_RULES[p][1]);
+        base = base.replace(PREFIX_RULES[p][0], PREFIX_RULES[p][1]);
+        break;
       }
     }
-    return source;
+    for (var k = 0; k < SUBSTRING_RULES.length; k++) {
+      base = base.split(SUBSTRING_RULES[k][0]).join(SUBSTRING_RULES[k][1]);
+    }
+    return base;
   }
 
   function translateTextNode(node) {
     var cur = node.nodeValue;
-    if (!cur) return;
+    if (cur === null || cur === undefined) return;
     var rec = origText.get(node);
     if (!rec && !SRC_RE.test(cur)) return;
     if (!rec || cur !== rec.applied) {
@@ -904,7 +984,7 @@
   function skipNode(node) {
     var el = node.nodeType === 1 ? node : node.parentElement;
     if (!el) return true;
-    if (el.closest('script,style,noscript,svg,code,pre,[data-no-i18n],[aria-hidden="true"]')) return true;
+    if (el.closest('script,style,noscript,svg,code,pre,[data-no-i18n],[aria-hidden="true"]:not(#sticky-atc)')) return true;
     return false;
   }
 
@@ -961,7 +1041,7 @@
   function updateButtons() {
     var btns = document.querySelectorAll('[data-lang-toggle]');
     var markup = buttonMarkup();
-    var aria = lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية';
+    var aria = lang === 'ar' ? 'التبديل إلى الإنجليزية' : 'التبديل إلى العربية';
     var title = lang === 'ar' ? 'English' : 'العربية';
     for (var i = 0; i < btns.length; i++) {
       var b = btns[i];
@@ -1041,6 +1121,9 @@
           if (!skipNode(r.target)) translateTextNode(r.target);
         } else if (r.type === 'attributes') {
           var el = r.target;
+          if (el && r.attributeName === 'aria-hidden' && el.id === 'sticky-atc' && el.getAttribute('aria-hidden') !== 'true') {
+            walk(el);
+          }
           if (el && !skipNode(el) && !el.hasAttribute('data-lang-toggle')) {
             translateAttr(el, r.attributeName);
           }
@@ -1063,7 +1146,7 @@
       subtree: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['placeholder', 'aria-label', 'title']
+      attributeFilter: ['placeholder', 'aria-label', 'title', 'aria-hidden']
     });
   }
 
