@@ -93,6 +93,7 @@
   transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
 .lang-btn:hover,.lang-btn:focus-visible{ background:#121212; color:#FFFFFF; border-color:#121212; outline:none; }
+html[lang="en"] .lang-btn{ line-height:1.15; }
 /* Admin is dark: mirror the same outlined CTA using the admin's light "ghost" button palette */
 body.login .lang-btn,.topbar .lang-btn{
   border-color:rgba(255,255,255,.35); color:var(--ivory,#F5F5F3);
@@ -102,7 +103,7 @@ body.login .lang-btn:hover,.topbar .lang-btn:hover,
 body.login .lang-btn:focus-visible,.topbar .lang-btn:focus-visible{
   background:#FFFFFF; color:#050505; border-color:#FFFFFF;
 }
-.lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:14px; font-weight:600; }
+.lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:13px; font-weight:600; line-height:1; }
 .lang-btn .lang-short{ display:none; }
 html[lang="ar"] .lang-btn .lang-long{ display:none; }
 html[lang="ar"] .lang-btn .lang-short{ display:inline; }
