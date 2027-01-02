@@ -82,22 +82,27 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
 }
 
-/* --- Language toggle button (matches the monochrome luxury style) --- */
+/* --- Language toggle button (same outline style as the "Shop Now" navbar CTA) --- */
 .lang-btn{
   display:inline-flex; align-items:center; justify-content:center;
-  gap:6px; height:36px; min-width:42px; padding:0 11px;
-  border:1px solid #1A1A1A; border-radius:2px;
-  background:#1A1A1A; color:#FFFFFF;
-  font-family:inherit; font-size:11px; font-weight:700; line-height:1;
-  letter-spacing:.04em; white-space:nowrap; flex:0 0 auto; cursor:pointer;
+  gap:6px; padding:9px 20px;
+  border:1px solid #121212; border-radius:2px;
+  background:transparent; color:#121212;
+  font-family:inherit; font-size:13px; font-weight:400; line-height:inherit;
+  letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; flex:0 0 auto; cursor:pointer;
   transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
-.lang-btn:hover,.lang-btn:focus-visible{ background:#000000; color:#FFFFFF; border-color:#000000; outline:none; }
-/* Admin surfaces are near-black: outline the dark button so its shape stays clear */
-body.login .lang-btn,.topbar .lang-btn{ border-color:rgba(255,255,255,.45); }
+.lang-btn:hover,.lang-btn:focus-visible{ background:#121212; color:#FFFFFF; border-color:#121212; outline:none; }
+/* Admin is dark: mirror the same outlined CTA using the admin's light "ghost" button palette */
+body.login .lang-btn,.topbar .lang-btn{
+  border-color:rgba(255,255,255,.35); color:var(--ivory,#F5F5F3);
+  border-radius:4px; padding:8px 14px !important; font-size:12px; font-weight:700;
+}
 body.login .lang-btn:hover,.topbar .lang-btn:hover,
-body.login .lang-btn:focus-visible,.topbar .lang-btn:focus-visible{ border-color:#FFFFFF; }
-.lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:13px; font-weight:700; }
+body.login .lang-btn:focus-visible,.topbar .lang-btn:focus-visible{
+  background:#FFFFFF; color:#050505; border-color:#FFFFFF;
+}
+.lang-btn .lang-ar-glyph{ font-family:'Cairo','Manrope',sans-serif; font-size:14px; font-weight:600; }
 .lang-btn .lang-short{ display:none; }
 html[lang="ar"] .lang-btn .lang-long{ display:none; }
 html[lang="ar"] .lang-btn .lang-short{ display:inline; }
@@ -108,15 +113,14 @@ html[lang="ar"] .lang-btn{ font-family:'Manrope','Cairo',sans-serif; }
 .login .login-card > .lang-btn,
 .login-card > .lang-btn{
   position:absolute; top:16px; right:16px;
-  width:auto; height:34px; min-width:42px; margin:0; padding:0 11px;
-  background:#1A1A1A; color:#FFFFFF;
-  border:1px solid rgba(255,255,255,.45); border-radius:2px;
-  font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:none;
-  line-height:1;
+  width:auto; margin:0; padding:8px 14px !important;
+  background:transparent; color:var(--ivory,#F5F5F3);
+  border:1px solid rgba(255,255,255,.35); border-radius:4px;
+  font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:none;
 }
 .login .login-card > .lang-btn:hover,.login-card > .lang-btn:hover,
 .login .login-card > .lang-btn:focus-visible,.login-card > .lang-btn:focus-visible{
-  background:#000000; color:#FFFFFF; border-color:#FFFFFF;
+  background:#FFFFFF; color:#050505; border-color:#FFFFFF;
 }
 html[dir="rtl"] .login-card > .lang-btn{ right:auto; left:16px; }
 
@@ -142,11 +146,12 @@ html[dir="rtl"] .est-stamp{ margin-left:0; margin-right:10px; }
 html[dir="rtl"] .gallery-arrow.prev{ left:auto; right:16px; }
 html[dir="rtl"] .gallery-arrow.next{ right:auto; left:16px; }
 html[dir="rtl"] input,html[dir="rtl"] textarea,html[dir="rtl"] select{ text-align:right; }
-html[dir="rtl"] .nav-links a:hover,html[dir="rtl"] .nav-cta:hover{ color:inherit; }
+html[dir="rtl"] .nav-links a:hover{ color:inherit; }
+html[dir="rtl"] .nav-cta:hover{ color:#FFFFFF; }
 
 @media (max-width:860px){
   .nav-actions{ gap:12px; }
-  .lang-btn{ height:34px; min-width:34px; padding:0 8px; }
+  .lang-btn{ padding:7px 12px; font-size:10.5px; }
   .lang-btn .lang-long{ display:none; }
   .lang-btn .lang-short{ display:inline; }
   html[dir="rtl"] .cart-panel{ left:12px; right:12px; margin-left:12px; margin-right:auto; }
@@ -157,6 +162,7 @@ html[dir="rtl"] .nav-links a:hover,html[dir="rtl"] .nav-cta:hover{ color:inherit
 @media (max-width:420px){
   .nav-actions{ gap:8px; }
   .nav-cta{ padding:7px 9px !important; }
+  .lang-btn{ padding:7px 9px !important; }
 }
 
 /* --- Admin shell RTL --- */
