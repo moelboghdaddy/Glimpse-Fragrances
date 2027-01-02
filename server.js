@@ -45,8 +45,17 @@ app.use((err, req, res, next) => {
 });
 
 // Serve static files from public & root
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(__dirname));
+// Use a content-based ETag (no Last-Modified) so redeploys with a frozen build
+// mtime never produce a stale 304 for returning browsers.
+const staticOpts = {
+  etag: 'strong',
+  lastModified: false,
+  setHeaders(res) {
+    res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+  }
+};
+app.use(express.static(path.join(__dirname, 'public'), staticOpts));
+app.use(express.static(__dirname, staticOpts));
 
 // Analytics Router
 const analyticsRouter = require('./routes/analytics');
